@@ -1357,9 +1357,7 @@ async function loadStudents() {
 
   message.textContent = "Loading students...";
 
-  let query = db
-    .from("students")
-     const studentFields = currentProfile?.role === "admin"
+  const studentFields = currentProfile?.role === "admin"
     ? `
       id,
       student_name,
