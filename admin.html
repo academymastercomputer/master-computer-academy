@@ -360,6 +360,97 @@ hr {
   padding: 15px;
 }
 
+/* Student Login Management Popup */
+#studentLoginModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0,0,0,0.65);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#studentLoginModal .student-login-box {
+  background: #fff;
+  width: 100%;
+  max-width: 430px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#studentLoginModal h2 {
+  color: #b00020;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+#studentLoginModal .login-subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+#studentLoginModal .login-field {
+  margin-bottom: 15px;
+}
+
+#studentLoginModal .login-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+#studentLoginModal .login-field input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+#studentLoginModal .login-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+#studentLoginModal .login-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#studentLoginModal .login-modal-actions button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#studentLoginModal .login-save-btn {
+  background: #b00020;
+  color: #fff;
+}
+
+#studentLoginModal .login-cancel-btn {
+  background: #eee;
+  color: #333;
+}
 #branchLoginModal .modal-box {
   width: 100%;
   max-width: 480px;
@@ -573,6 +664,65 @@ hr {
 
   </div>
 </div>
+    <!-- STUDENT LOGIN MANAGEMENT MODAL -->
+
+<div id="studentLoginModal">
+  <div class="student-login-box">
+
+    <h2>Student Login Management</h2>
+    <p class="login-subtitle">MASTER COMPUTER ACADEMY</p>
+
+    <div class="login-field">
+      <label>Student Name</label>
+      <input type="text" id="studentLoginName" readonly>
+    </div>
+
+    <div class="login-field">
+      <label>Student Login ID (Registration No.)</label>
+      <input type="text" id="studentLoginId" readonly>
+    </div>
+
+    <div class="login-field">
+      <label>Create / Change Password</label>
+      <input type="password" id="studentLoginPassword"
+             placeholder="Minimum 8 characters">
+      <small style="color:#777;">
+        नया Login बनाते समय Password जरूरी है।
+        Password बदलना हो तभी नया Password डालें।
+      </small>
+    </div>
+
+    <div class="login-status">
+      <strong>Enable Student Login</strong>
+      <input type="checkbox" id="studentLoginEnabled">
+    </div>
+
+    <p id="studentLoginStatus"
+       style="font-size:13px;color:#555;">
+      Login Status: Not Created
+    </p>
+
+    <p id="studentLoginMessage"
+       style="font-size:13px;"></p>
+
+    <div class="login-modal-actions">
+      <button type="button"
+              id="saveStudentLogin"
+              class="login-save-btn">
+        Save Login
+      </button>
+
+      <button type="button"
+              id="closeStudentLogin"
+              class="login-cancel-btn">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- END STUDENT LOGIN MODAL -->
     <!-- STUDENTS MANAGEMENT -->
 
     <div id="studentsManagementSection">
@@ -702,6 +852,136 @@ function openBranchLogin(branch, existingLogin = null) {
   document.getElementById("branchLoginMessage").textContent = "";
 
   document.getElementById("branchLoginModal").style.display = "flex";
+}
+  // SELECTED STUDENT FOR LOGIN MANAGEMENT
+let selectedStudentForLogin = null;
+
+
+// OPEN STUDENT LOGIN MODAL
+
+function openStudentLogin(student) {
+  // CLOSE STUDENT LOGIN MODAL
+
+document.getElementById("closeStudentLogin").onclick = () => {
+  document.getElementById("studentLoginModal").style.display = "none";
+  selectedStudentForLogin = null;
+};
+
+
+// SAVE STUDENT LOGIN
+
+document.getElementById("saveStudentLogin").onclick = async () => {
+
+  if (!selectedStudentForLogin) {
+    alert("Please select a student.");
+    return;
+  }
+
+  const student = selectedStudentForLogin;
+
+  const password =
+    document.getElementById("studentLoginPassword").value.trim();
+
+  const loginEnabled =
+    document.getElementById("studentLoginEnabled").checked;
+
+  const message =
+    document.getElementById("studentLoginMessage");
+
+  const saveBtn =
+    document.getElementById("saveStudentLogin");
+
+  if (!student.registration_no) {
+    message.style.color = "#b00020";
+    message.textContent = "Registration Number is missing. Please add it first.";
+    return;
+  }
+
+  if (loginEnabled && !student.auth_user_id && password.length < 8) {
+    message.style.color = "#b00020";
+    message.textContent = "New Login ke liye minimum 8 characters ka password zaroori hai.";
+    return;
+  }
+
+  if (password && password.length < 8) {
+    message.style.color = "#b00020";
+    message.textContent = "Password must be at least 8 characters.";
+    return;
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Saving...";
+
+  try {
+
+    const { data, error } = await db.functions.invoke(
+      "student-login-management",
+      {
+        body: {
+          action: "manage_login",
+          student_id: student.id,
+          password: password,
+          login_enabled: loginEnabled
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    message.style.color = "#247443";
+    message.textContent = data.message || "Student Login Updated Successfully!";
+
+    await loadStudents();
+
+    setTimeout(() => {
+      document.getElementById("studentLoginModal").style.display = "none";
+      selectedStudentForLogin = null;
+    }, 1200);
+
+  } catch (error) {
+
+    message.style.color = "#b00020";
+    message.textContent = error.message || "Something went wrong.";
+
+  } finally {
+
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save Login";
+  }
+};
+  selectedStudentForLogin = student;
+
+  document.getElementById("studentLoginName").value =
+    student.student_name || "";
+
+  document.getElementById("studentLoginId").value =
+    student.registration_no || "";
+
+  document.getElementById("studentLoginPassword").value = "";
+
+  const loginCreated = !!student.auth_user_id;
+  const loginEnabled = loginCreated && student.login_enabled === true;
+
+  document.getElementById("studentLoginEnabled").checked =
+    loginEnabled;
+
+  const status = document.getElementById("studentLoginStatus");
+
+  if (!loginCreated) {
+    status.textContent = "Login Status: Not Created";
+    status.style.color = "#b77900";
+  } else if (loginEnabled) {
+    status.textContent = "Login Status: Active";
+    status.style.color = "#247443";
+  } else {
+    status.textContent = "Login Status: Disabled";
+    status.style.color = "#b00020";
+  }
+
+  document.getElementById("studentLoginMessage").textContent = "";
+
+  document.getElementById("studentLoginModal").style.display = "flex";
 }
   // SAVE BRANCH LOGIN
 
@@ -1079,7 +1359,27 @@ async function loadStudents() {
 
   let query = db
     .from("students")
-    .select(`
+     const studentFields = currentProfile?.role === "admin"
+    ? `
+      id,
+      student_name,
+      father_name,
+      mother_name,
+      mobile,
+      email,
+      course_name,
+      status,
+      photo_path,
+      enrollment_no,
+      registration_no,
+      auth_user_id,
+      login_enabled,
+      dob,
+      admission_date,
+      branch_id,
+      created_at
+    `
+    : `
       id,
       student_name,
       father_name,
@@ -1095,7 +1395,11 @@ async function loadStudents() {
       admission_date,
       branch_id,
       created_at
-    `);
+    `;
+
+  let query = db
+    .from("students")
+    .select(studentFields);
 
   if (currentProfile?.role === "branch") {
     query = query.eq("branch_id", currentProfile.branch_id);
@@ -1699,17 +2003,36 @@ async function loadStudents() {
       loadStudents();
     };
 
-    // BUTTON ORDER: VIEW, EDIT, DELETE
+    // STUDENT LOGIN BUTTON (ADMIN ONLY)
 
-    actionTd.append(viewBtn, editBtn, deleteBtn, statusSelect);
+if (currentProfile?.role === "admin") {
 
-    tr.appendChild(actionTd);
-    list.appendChild(tr);
-  }
+  const loginBtn = document.createElement("button");
 
-  message.textContent = "Total Students: " + students.length;
+  loginBtn.textContent = "Student Login";
+  loginBtn.className = "action-view";
+
+  loginBtn.style.background = "#b00020";
+  loginBtn.style.color = "#fff";
+  loginBtn.style.margin = "3px";
+
+  loginBtn.onclick = () => {
+    openStudentLogin(student);
+  };
+
+  actionTd.appendChild(loginBtn);
 }
 
+// BUTTON ORDER: VIEW, EDIT, STUDENT LOGIN, DELETE
+
+actionTd.append(viewBtn, editBtn, deleteBtn, statusSelect);
+
+tr.appendChild(actionTd);
+list.appendChild(tr);
+}
+
+message.textContent = "Total Students: " + students.length;
+}
 
 // ==============================
 // STUDENT SEARCH
