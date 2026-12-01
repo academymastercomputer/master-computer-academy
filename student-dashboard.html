@@ -459,7 +459,22 @@ async function loadStudent() {
   showText("mobile", student.mobile);
   showText("email", student.email);
   showText("course", student.course_name);
-  showText("branch", student.branch_id);
+  // Get Branch Name
+let branchName = "Not available";
+
+if (student.branch_id) {
+  const { data: branchData, error: branchError } = await db
+    .from("branches")
+    .select("name")
+    .eq("id", student.branch_id)
+    .maybeSingle();
+
+  if (!branchError && branchData) {
+    branchName = branchData.name;
+  }
+}
+
+showText("branch", branchName);
   showText("admissionDate", student.created_at ?
     new Date(student.created_at).toLocaleDateString() : null);
   showText("dob", student.dob);
