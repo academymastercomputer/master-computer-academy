@@ -1,3 +1,223 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login - Master Computer Academy</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background: #fff;
+  padding: 15px 20px;
+  text-align: center;
+  border-bottom: 3px solid #c62828;
+}
+
+header img {
+  max-width: 180px;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+.academy-name {
+  color: #c62828;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.tagline {
+  color: #555;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.container {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  border-top: 5px solid #c62828;
+}
+
+.icon {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+h1 {
+  text-align: center;
+  color: #c62828;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+  margin-bottom: 18px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #c62828;
+  box-shadow: 0 0 4px rgba(198,40,40,0.2);
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #a51f1f;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.security {
+  background: #fff8e1;
+  color: #7b5b00;
+  border: 1px solid #ffe082;
+  padding: 12px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.contact {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+footer {
+  background: #fff;
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  color: #666;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+
+  .academy-name {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo original.jpg" alt="Master Computer Academy Logo"
+       onerror="this.style.display='none'">
+  <div class="academy-name">MASTER COMPUTER ACADEMY</div>
+  <div class="tagline">LEARN • PRACTICE • GROW</div>
+</header>
+
+<div class="container">
+  <div class="login-card">
+
+    <div class="icon">🎓</div>
+    <h1>Student Login</h1>
+    <p class="subtitle">Login to your Student Portal</p>
+
+    <form id="studentLoginForm">
+
+      <label for="registrationNo">Registration Number</label>
+      <input
+        type="text"
+        id="registrationNo"
+        placeholder="Enter Registration Number"
+        required
+        autocomplete="username">
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+        autocomplete="current-password">
+
+      <button type="submit">Login to Student Portal</button>
+
+    </form>
+
+    <div class="security">
+      🔒 Your information is safe with Master Computer Academy.
+    </div>
+
+    <div class="contact">
+      Need help with login?<br>
+      Contact: <strong>9571944905</strong>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Master Computer Academy. All Rights Reserved.
+</footer>
+
 <script>
 const SUPABASE_URL = "https://qzzrmmefdpckwblicaod.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYQJJxfMdg_R_5b-596";
@@ -138,7 +358,6 @@ form.addEventListener("submit", async function(event) {
   button.textContent = "Please wait...";
 
   try {
-    // Resolve Registration Number
     const resolveResponse = await fetch(
       `${SUPABASE_URL}/functions/v1/student-login-management`,
       {
@@ -160,7 +379,6 @@ form.addEventListener("submit", async function(event) {
       throw new Error(resolved.error || "Student login not found.");
     }
 
-    // Student login
     const { data, error } = await db.auth.signInWithPassword({
       email: resolved.email,
       password: password
@@ -185,3 +403,6 @@ form.addEventListener("submit", async function(event) {
   }
 });
 </script>
+
+</body>
+</html>
