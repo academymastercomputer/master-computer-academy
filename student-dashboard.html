@@ -442,9 +442,9 @@ async function loadStudent() {
     .eq("auth_user_id", user.id)
     .maybeSingle();
 
-  if (error || !student) {
+ if (error || !student) {
     document.getElementById("profileMessage").textContent =
-      "Unable to load student profile. Please contact the academy.";
+      error ? error.message : "Student record not found.";
 
     document.getElementById("profileMessage").style.color =
       "#b00020";
