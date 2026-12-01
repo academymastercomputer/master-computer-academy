@@ -1,67 +1,185 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Login | Master Computer Academy</title>
-<meta name="description" content="Student portal login for Master Computer Academy.">
-<style>
-:root{--red:#d92332;--red-dark:#b51d2a;--yellow:#ffca42;--light:#f7f7f9;--white:#fff;--text:#293241;--muted:#687386;--border:#e5e7eb}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;color:var(--text);background:var(--light);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-header{background:#fff;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);border-bottom:3px solid var(--red)}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
-.brand img{width:58px;height:58px;object-fit:contain}
-.brand-name{font-size:19px;font-weight:900;color:var(--red);line-height:1.2}
-.brand-name small{display:block;color:#555;font-size:10px;letter-spacing:2px;margin-top:5px}
-header a.back{color:var(--red);font-weight:700;text-decoration:none}
-main{width:min(100% - 32px,460px);margin:55px auto;flex:1}
-.login-card{background:#fff;padding:34px;border:1px solid var(--border);border-top:5px solid var(--red);border-radius:17px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.icon{width:68px;height:68px;margin:0 auto 14px;border-radius:18px;background:#fff1f1;display:grid;place-items:center;font-size:32px}
-h1{text-align:center;font-size:27px;color:#30343b;margin-bottom:5px}
-.subtitle{text-align:center;color:var(--muted);font-size:14px;margin-bottom:26px}
-label{display:block;font-size:14px;font-weight:700;margin:15px 0 7px}
-input{width:100%;padding:13px;border:1px solid #d7dbe1;border-radius:9px;font-size:15px;outline:none}
-input:focus{border-color:var(--red);box-shadow:0 0 0 3px #d923321c}
-button{width:100%;margin-top:22px;padding:14px;background:var(--red);color:#fff;border:0;border-radius:9px;font-weight:800;font-size:16px;cursor:pointer}
-button:hover{background:var(--red-dark)}
-.notice{margin-top:18px;padding:12px;background:#fff8e8;border:1px solid #f4dfaa;border-radius:9px;color:#6d5418;font-size:13px;text-align:center}
-.help{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
-.help a{color:var(--red);font-weight:700;text-decoration:none}
-footer{text-align:center;padding:22px 15px;background:#30343b;color:#eee;font-size:13px;border-top:4px solid var(--red)}
-@media(max-width:520px){header{padding:10px 14px}.brand img{width:48px;height:48px}.brand-name{font-size:15px}.login-card{padding:26px 20px}main{margin:32px auto}}
-</style>
-</head>
-<body>
-<header>
-  <a href="index.html" class="brand">
-    <img src="logo%20original.jpg" alt="Master Computer Academy Logo">
-    <span class="brand-name">MASTER COMPUTER ACADEMY<small>LEARN • PRACTICE • GROW</small></span>
-  </a>
-  <a class="back" href="index.html">← Home</a>
-</header>
-<main>
-  <section class="login-card">
-    <div class="icon">🎓</div>
-    <h1>Student Login</h1>
-    <p class="subtitle">Access your Master Computer Academy student portal</p>
-    <form id="studentLoginForm">
-      <label for="registrationNo">Registration Number</label>
-      <input id="registrationNo" name="registration_no" type="text" placeholder="Enter your Registration No." autocomplete="username" required>
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-      <button type="submit">Login to Student Portal</button>
+const SUPABASE_URL = "https://qzzrmmefdpckwblicaod.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYQJJxfMdg_R_5b-596";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("studentLoginForm");
+const loginCard = document.querySelector(".login-card");
+
+function showMessage(message, color = "#b00020") {
+  let box = document.getElementById("studentMessage");
+
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "studentMessage";
+    box.style.cssText =
+      "margin-top:15px;padding:11px;border-radius:8px;font-size:14px;text-align:center;";
+    form.appendChild(box);
+  }
+
+  box.style.color = color;
+  box.textContent = message;
+}
+
+function showPasswordChange() {
+  loginCard.innerHTML = `
+    <div class="icon">🔐</div>
+    <h1>Change Your Password</h1>
+    <p class="subtitle">
+      For your security, please create your personal password.
+    </p>
+
+    <form id="changePasswordForm">
+      <label for="newPassword">New Password</label>
+      <input id="newPassword" type="password"
+        placeholder="Enter new password" minlength="8" required>
+
+      <label for="confirmPassword">Confirm New Password</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Confirm new password" minlength="8" required>
+
+      <button type="submit">Save New Password</button>
+      <p id="passwordMessage"
+        style="margin-top:14px;text-align:center;font-size:14px;"></p>
     </form>
-    <div class="notice">Student portal login is being set up. Secure account verification will be activated in the next development stage.</div>
-    <p class="help">Need help? Contact the Academy: <a href="tel:9571944905">9571944905</a></p>
-  </section>
-</main>
-<footer>© 2026 Master Computer Academy. All Rights Reserved.</footer>
-<script>
-document.getElementById("studentLoginForm").addEventListener("submit", function(event){
+  `;
+
+  document.getElementById("changePasswordForm")
+    .addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const newPassword =
+        document.getElementById("newPassword").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      const message = document.getElementById("passwordMessage");
+      const button = this.querySelector("button");
+
+      if (newPassword.length < 8) {
+        message.style.color = "#b00020";
+        message.textContent = "Password must be at least 8 characters.";
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        message.style.color = "#b00020";
+        message.textContent = "Passwords do not match.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Please wait...";
+      message.textContent = "";
+
+      try {
+        const { data: sessionData } = await db.auth.getSession();
+        const session = sessionData.session;
+
+        if (!session) {
+          throw new Error("Session expired. Please login again.");
+        }
+
+        const response = await fetch(
+          `${SUPABASE_URL}/functions/v1/student-login-management`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_KEY,
+              "Authorization": `Bearer ${session.access_token}`
+            },
+            body: JSON.stringify({
+              action: "complete_password_change",
+              new_password: newPassword
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.error) {
+          throw new Error(result.error || "Password change failed.");
+        }
+
+        message.style.color = "#247443";
+        message.textContent = "Password changed successfully!";
+
+        setTimeout(() => {
+          window.location.href = "student-dashboard.html";
+        }, 1000);
+
+      } catch (error) {
+        message.style.color = "#b00020";
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Save New Password";
+      }
+    });
+}
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
-  alert("Student login is not activated yet. Please contact Master Computer Academy.");
+
+  const registrationNo =
+    document.getElementById("registrationNo").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const button = form.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    // Resolve Registration Number
+    const resolveResponse = await fetch(
+      `${SUPABASE_URL}/functions/v1/student-login-management`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          action: "resolve_login",
+          registration_no: registrationNo
+        })
+      }
+    );
+
+    const resolved = await resolveResponse.json();
+
+    if (!resolveResponse.ok || resolved.error) {
+      throw new Error(resolved.error || "Student login not found.");
+    }
+
+    // Student login
+    const { data, error } = await db.auth.signInWithPassword({
+      email: resolved.email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    const mustChange =
+      data.user?.app_metadata?.must_change_password === true;
+
+    if (mustChange) {
+      showPasswordChange();
+      return;
+    }
+
+    window.location.href = "student-dashboard.html";
+
+  } catch (error) {
+    showMessage(error.message);
+    button.disabled = false;
+    button.textContent = "Login to Student Portal";
+  }
 });
-</script>
-</body>
-</html>
