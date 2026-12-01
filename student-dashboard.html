@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Master Computer Academy</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background: white;
+  padding: 15px 20px;
+  border-bottom: 3px solid #c62828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  color: #c62828;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.brand small {
+  display: block;
+  color: #555;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.logout-btn {
+  background: #c62828;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 90px);
+}
+
+.sidebar {
+  width: 240px;
+  background: white;
+  padding: 20px 12px;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin-bottom: 8px;
+  border: none;
+  background: #f5f5f5;
+  border-radius: 7px;
+  cursor: pointer;
+  color: #333;
+  font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #c62828;
+  color: white;
+}
+
+main {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+.welcome {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  border-left: 5px solid #c62828;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  margin: 0 0 10px;
+  color: #c62828;
+  font-size: 25px;
+}
+
+.welcome p {
+  margin: 0;
+  color: #666;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  color: #c62828;
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.profile-item {
+  background: #f7f7f7;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.profile-item label {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.profile-item div {
+  font-weight: bold;
+  word-break: break-word;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.action-btn {
+  background: #c62828;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 30px 15px;
+  color: #666;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  background: white;
+  padding: 15px;
+  color: #666;
+  border-top: 1px solid #ddd;
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .sidebar button {
+    margin: 0;
+    font-size: 13px;
+    padding: 11px 8px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  .welcome h1 {
+    font-size: 21px;
+  }
+
+  header {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    MASTER COMPUTER ACADEMY
+    <small>LEARN • PRACTICE • GROW</small>
+  </div>
+
+  <button class="logout-btn" id="logoutBtn">Logout</button>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <button class="active" data-section="profileSection">👤 My Profile</button>
+    <button data-section="materialSection">📚 Study Material</button>
+    <button data-section="certificateSection">🎓 Certificate Download</button>
+    <button data-section="noticeSection">📢 Notices & Updates</button>
+    <button data-section="passwordSection">🔐 Change Password</button>
+  </aside>
+
+  <main>
+
+    <div class="welcome">
+      <h1>Student Dashboard</h1>
+      <p>Welcome to Master Computer Academy Student Portal.</p>
+      <p id="studentWelcome" style="margin-top:10px;font-weight:bold;"></p>
+    </div>
+
+    <section class="section active" id="profileSection">
+      <div class="card">
+        <h2>My Profile</h2>
+
+        <div class="profile-grid">
+          <div class="profile-item">
+            <label>Student Name</label>
+            <div id="studentName">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Registration Number</label>
+            <div id="regNo">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Father Name</label>
+            <div id="fatherName">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Mother Name</label>
+            <div id="motherName">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Mobile</label>
+            <div id="mobile">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Email</label>
+            <div id="email">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Course</label>
+            <div id="course">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Branch</label>
+            <div id="branch">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Admission Date</label>
+            <div id="admissionDate">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Date of Birth</label>
+            <div id="dob">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Qualification</label>
+            <div id="qualification">Loading...</div>
+          </div>
+
+          <div class="profile-item">
+            <label>Enrollment Number</label>
+            <div id="enrollmentNo">Loading...</div>
+          </div>
+        </div>
+
+        <p id="profileMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section class="section" id="materialSection">
+      <div class="card">
+        <h2>Study Material</h2>
+        <div class="placeholder">
+          <p>Study materials will be available here.</p>
+          <p>Please contact your academy for course material.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certificateSection">
+      <div class="card">
+        <h2>Certificate Download</h2>
+        <div class="placeholder">
+          <p>Your certificates will be available here when issued by the academy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="noticeSection">
+      <div class="card">
+        <h2>Notices & Updates</h2>
+        <div class="placeholder">
+          <p>Academy notices and updates will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="passwordSection">
+      <div class="card">
+        <h2>Change Password</h2>
+
+        <form id="passwordForm">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword"
+            minlength="8" placeholder="Enter new password" required>
+
+          <label for="confirmPassword">Confirm New Password</label>
+          <input type="password" id="confirmPassword"
+            minlength="8" placeholder="Confirm new password" required>
+
+          <button class="action-btn" type="submit" id="changeBtn">
+            Change Password
+          </button>
+        </form>
+
+        <p id="passwordMessage" class="message"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 Master Computer Academy. All Rights Reserved.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://qzzrmmefdpckwblicaod.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYJJJxfMdg_R_5b-596";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showText(id, value) {
+  document.getElementById(id).textContent =
+    value || "Not available";
+}
+
+// Sidebar navigation
+document.querySelectorAll(".sidebar button").forEach(button => {
+  button.addEventListener("click", function() {
+    document.querySelectorAll(".sidebar button")
+      .forEach(b => b.classList.remove("active"));
+
+    document.querySelectorAll(".section")
+      .forEach(s => s.classList.remove("active"));
+
+    this.classList.add("active");
+
+    document.getElementById(this.dataset.section)
+      .classList.add("active");
+  });
+});
+
+// Load student profile
+async function loadStudent() {
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  const session = sessionData?.session;
+
+  if (sessionError || !session) {
+    window.location.replace("student-login.html");
+    return;
+  }
+
+  const user = session.user;
+
+  document.getElementById("studentWelcome").textContent =
+    "Logged in successfully";
+
+  const { data: student, error } = await db
+    .from("students")
+    .select("*")
+    .eq("auth_user_id", user.id)
+    .maybeSingle();
+
+  if (error || !student) {
+    document.getElementById("profileMessage").textContent =
+      "Unable to load student profile. Please contact the academy.";
+
+    document.getElementById("profileMessage").style.color =
+      "#b00020";
+
+    return;
+  }
+
+  showText("studentName", student.student_name);
+  showText("regNo", student.registration_no);
+  showText("fatherName", student.father_name);
+  showText("motherName", student.mother_name);
+  showText("mobile", student.mobile);
+  showText("email", student.email);
+  showText("course", student.course_name);
+  showText("branch", student.branch_id);
+  showText("admissionDate", student.created_at ?
+    new Date(student.created_at).toLocaleDateString() : null);
+  showText("dob", student.dob);
+  showText("qualification", student.qualification);
+  showText("enrollmentNo", student.enrollment_no);
+
+  document.getElementById("studentWelcome").textContent =
+    "Welcome, " + (student.student_name || "Student");
+}
+
+// Logout
+document.getElementById("logoutBtn")
+  .addEventListener("click", async function() {
+    await db.auth.signOut();
+    window.location.replace("student-login.html");
+  });
+
+// Change password
+document.getElementById("passwordForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const newPassword =
+      document.getElementById("newPassword").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    const message =
+      document.getElementById("passwordMessage");
+
+    const button =
+      document.getElementById("changeBtn");
+
+    if (newPassword.length < 8) {
+      message.style.color = "#b00020";
+      message.textContent =
+        "Password must be at least 8 characters.";
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      message.style.color = "#b00020";
+      message.textContent = "Passwords do not match.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    try {
+      const { error } = await db.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) throw error;
+
+      message.style.color = "#247443";
+      message.textContent = "Password changed successfully.";
+
+      document.getElementById("passwordForm").reset();
+
+    } catch (error) {
+      message.style.color = "#b00020";
+      message.textContent = error.message;
+    }
+
+    button.disabled = false;
+    button.textContent = "Change Password";
+  });
+
+loadStudent();
+</script>
+
+</body>
+</html>
