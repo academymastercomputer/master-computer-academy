@@ -194,9 +194,35 @@ main {
 }
 
 .profile-item {
-  background: #f7f7f7;
-  padding: 14px;
-  border-radius: 8px;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #eeeeee;
+  border-left: 4px solid #c92332;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+.profile-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.09);
+}
+
+.profile-item strong {
+  display: block;
+  color: #777777;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.profile-item span {
+  color: #292929;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .profile-item label {
