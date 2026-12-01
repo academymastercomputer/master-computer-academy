@@ -230,6 +230,87 @@ footer {
     padding: 12px;
   }
 }
+/* Professional Academy Header */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 25px;
+  background: #ffffff;
+  border-bottom: 3px solid #d92332;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.top-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-header .brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.top-header .brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.top-header .brand-text strong {
+  color: #c92332;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.top-header .brand-text small {
+  color: #666666;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.top-header .logout-btn {
+  background: #c92332;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.top-header .logout-btn:hover {
+  background: #a71927;
+}
+
+@media (max-width: 600px) {
+  .top-header {
+    padding: 10px 12px;
+  }
+
+  .top-header .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .top-header .brand-text strong {
+    font-size: 14px;
+  }
+
+  .top-header .brand-text small {
+    font-size: 9px;
+  }
+
+  .top-header .logout-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
 </style>
 </head>
 
