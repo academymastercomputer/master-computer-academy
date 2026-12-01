@@ -682,7 +682,24 @@ async function loadStudent() {
 
     return;
   }
+  // Load Student Photo from Supabase Storage
+  const photoElement = document.getElementById("studentPhoto");
 
+  photoElement.style.display = "none";
+
+  if (student.photo_path) {
+    const { data: photoData, error: photoError } = await db
+      .storage
+      .from("student-photos")
+      .createSignedUrl(student.photo_path, 3600);
+
+    if (!photoError && photoData?.signedUrl) {
+      photoElement.src = photoData.signedUrl;
+      photoElement.style.display = "block";
+    } else {
+      console.error("Student photo error:", photoError);
+    }
+  }
   showText("studentName", student.student_name);
   showText("regNo", student.registration_no);
   showText("fatherName", student.father_name);
