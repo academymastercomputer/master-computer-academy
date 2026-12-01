@@ -682,22 +682,29 @@ async function loadStudent() {
 
     return;
   }
-  // Load Student Photo from Supabase Storage
+  // Student Photo Diagnostic
   const photoElement = document.getElementById("studentPhoto");
+  const profileMessage = document.getElementById("profileMessage");
 
   photoElement.style.display = "none";
 
-  if (student.photo_path) {
+  if (!student.photo_path) {
+    profileMessage.textContent = "Student Photo Path is missing in database.";
+    profileMessage.style.color = "#b00020";
+  } else {
     const { data: photoData, error: photoError } = await db
       .storage
       .from("student-photos")
       .createSignedUrl(student.photo_path, 3600);
 
-    if (!photoError && photoData?.signedUrl) {
+    if (photoError) {
+      profileMessage.textContent = "Photo Error: " + photoError.message;
+      profileMessage.style.color = "#b00020";
+      console.error(photoError);
+    } else {
       photoElement.src = photoData.signedUrl;
       photoElement.style.display = "block";
-    } else {
-      console.error("Student photo error:", photoError);
+      profileMessage.textContent = "";
     }
   }
   showText("studentName", student.student_name);
