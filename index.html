@@ -32,8 +32,13 @@ nav a{font-size:14px;font-weight:700;color:#343943;transition:.2s}
 nav a:hover{color:var(--red)}
 nav .nav-btn{background:var(--red);color:#fff;padding:9px 15px;border-radius:7px}
 .hero{
- background:linear-gradient(115deg,#c81727 0%,#e32635 62%,#f04442 100%);
- color:#fff;padding:48px 6% 68px;position:relative;overflow:hidden;min-height:440px
+ background:
+   url("hero-background.png") center center / cover no-repeat;
+ color:#fff;
+ padding:48px 6% 68px;
+ position:relative;
+ overflow:hidden;
+ min-height:440px;
 }
 .hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06);left:-180px;top:-220px}
 .hero:after{content:"";position:absolute;right:-100px;bottom:-250px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
