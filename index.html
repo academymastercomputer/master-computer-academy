@@ -47,8 +47,25 @@ nav .nav-btn{background:var(--red);color:#fff;padding:9px 15px;border-radius:7px
 .btn{display:inline-block;padding:14px 24px;border-radius:9px;background:var(--yellow);color:#382b00;font-weight:800;font-size:15px;border:2px solid var(--yellow);cursor:pointer;transition:.25s;box-shadow:0 5px 15px rgba(0,0,0,.12)}
 .btn:hover{transform:translateY(-3px);filter:brightness(1.04)}
 .btn-white{background:#fff;color:var(--red);border-color:#fff}
-.hero-visual{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-width:0}
-.hero-visual img{display:block;width:100%;max-width:620px;max-height:405px;object-fit:contain;object-position:center bottom;mix-blend-mode:normal;border-radius:10px}
+.hero-visual{
+  align-self:stretch;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+}
+
+.hero-visual img{
+  display:block;
+  width:110%;
+  max-width:680px;
+  max-height:470px;
+  object-fit:contain;
+  object-position:center;
+  mix-blend-mode:normal;
+  border-radius:10px;
+  transform:translateY(-20px);
+}
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1150px;margin:-35px auto 0;padding:0 20px;position:relative;z-index:2}
 .feature{background:#fff;padding:28px 23px;text-align:center;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);border:1px solid var(--border);border-bottom:4px solid var(--red);transition:.25s}
 .feature:hover{transform:translateY(-6px);box-shadow:0 13px 30px rgba(0,0,0,.12)}
