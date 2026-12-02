@@ -58,6 +58,25 @@ section{padding:70px 7%}
 .courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px;margin:auto}
 .course{background:#fff;padding:18px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.07);border:1px solid var(--border);border-top:4px solid var(--red);transition:.25s;overflow:hidden}
 .course:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.course-special{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:300px;background:linear-gradient(145deg,#fff,#fff7e5);border:2px dashed #efc24d;border-top:5px solid var(--yellow)}
+.course-special .special-icon{width:82px;height:82px;border-radius:22px;background:#fff0bd;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:18px}
+.course-special h3{color:#30343b}
+.course-special .course-btn{background:var(--yellow);color:#382b00}
+.highlights-section{background:#fff}
+.highlights-grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.highlight-card{background:#fff;padding:25px 18px;border:1px solid var(--border);border-radius:15px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.05)}
+.highlight-card strong{display:block;color:var(--red);font-size:18px;margin:8px 0}
+.highlight-card p{font-size:14px;color:var(--muted)}
+.about-section{background:#fff8f1}
+.about-wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.about-copy h2{font-size:clamp(26px,3vw,36px);color:#30343b;margin-bottom:15px}
+.about-copy h2 span{color:var(--red)}
+.about-copy p{color:#586273;margin:0 0 13px;line-height:1.9}
+.about-panel{background:#fff;border-radius:18px;padding:28px;border-left:5px solid var(--yellow);box-shadow:0 8px 25px rgba(0,0,0,.07)}
+.about-panel h3{color:var(--red);margin-bottom:10px}
+.about-panel ul{padding-left:20px;color:#52647b;line-height:2}
+.other-course-note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-wrap{grid-template-columns:1fr}}
 .course-image{width:100%;height:175px;object-fit:cover;display:block;border-radius:10px;margin-bottom:16px;background:#f2f2f2}
 .course h3{font-size:17px;color:#30343b;line-height:1.5}
 .course p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
@@ -174,6 +193,7 @@ footer strong{color:var(--yellow)}
 <nav>
   <a href="#home">Home</a>
   <a href="#courses">Courses</a>
+  <a href="#about">About</a>
   <a href="#registration">Admission</a>
   <a href="#contact">Contact</a>
   <a href="student-login.html">Students</a>
@@ -296,8 +316,56 @@ footer strong{color:var(--yellow)}
     <button class="course-btn" onclick="openCourse('digital-marketing')">View Details</button>
   </div>
 
+  <div class="course course-special">
+    <div class="special-icon">💻</div>
+    <h3>Basic Computer Course</h3>
+    <p>Start learning computers from the basics.</p>
+    <button class="course-btn" onclick="openCourse('basic-computer')">View Details</button>
+  </div>
+
+  <div class="course course-special">
+    <div class="special-icon">📚</div>
+    <h3>Other Course(s)</h3>
+    <p>More courses are also available at the Academy.</p>
+    <button class="course-btn" onclick="openCourse('other-courses')">View Details</button>
+    <div class="other-course-note">Contact us for course information.</div>
+  </div>
+
 </div>
 </section>
+<section class="highlights-section">
+  <div class="section-heading">
+    <h2>Why Choose <span>Master Computer Academy?</span></h2>
+    <p>Build practical knowledge and develop useful computer skills with supportive guidance.</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="highlight-card"><div class="feature-icon">🧑‍🏫</div><strong>Guided Learning</strong><p>Learn step by step with proper guidance.</p></div>
+    <div class="highlight-card"><div class="feature-icon">⌨️</div><strong>Practical Focus</strong><p>Improve your skills through hands-on practice.</p></div>
+    <div class="highlight-card"><div class="feature-icon">🎯</div><strong>Career Skills</strong><p>Explore skills useful for education and work.</p></div>
+    <div class="highlight-card"><div class="feature-icon">🤝</div><strong>Student Support</strong><p>Get assistance during your learning journey.</p></div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-wrap">
+    <div class="about-copy">
+      <h2>About <span>Our Academy</span></h2>
+      <p>Master Computer Academy is committed to helping learners develop computer knowledge and practical digital skills.</p>
+      <p>Our aim is to make computer education accessible through structured courses, practical learning and student guidance.</p>
+      <p><strong>LEARN • PRACTICE • GROW</strong> — learn new skills, practise with confidence and grow towards your goals.</p>
+    </div>
+    <div class="about-panel">
+      <h3>Learning at Master Computer Academy</h3>
+      <ul>
+        <li>Computer education for different learning levels</li>
+        <li>Practical computer training</li>
+        <li>Multiple professional course options</li>
+        <li>Guidance for student learning and development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="registration-section" id="registration">
   <div class="section-heading">
     <h2>Online Student <span>Registration</span></h2>
@@ -483,6 +551,7 @@ footer strong{color:var(--yellow)}
 <footer class="main-footer">
   <div class="footer-content">
     <h3>MASTER COMPUTER ACADEMY</h3>
+    <p class="footer-tagline">LEARN • PRACTICE • GROW</p>
     <p class="footer-tagline">Learn Today, Lead Tomorrow!</p>
 
     <div class="footer-divider"></div>
@@ -822,6 +891,31 @@ const courseDetails = {
       "Email Marketing",
       "Website Analytics",
       "Practical Marketing Projects"
+    ]
+  },
+
+  "basic-computer": {
+    title: "Basic Computer Course",
+    description: "Build a foundation in computer use, typing and everyday digital skills.",
+    duration: "Please contact the Academy",
+    syllabus: [
+      "Introduction to Computers",
+      "Computer Parts and Basic Operations",
+      "Keyboard and Mouse Practice",
+      "Typing Practice",
+      "Introduction to Operating System",
+      "Basic Word Processing",
+      "Internet and Email Basics"
+    ]
+  },
+
+  "other-courses": {
+    title: "Other Course(s)",
+    description: "Master Computer Academy also offers additional course options. Please contact the Academy for the current course list, duration and details.",
+    duration: "As per selected course",
+    syllabus: [
+      "Additional courses are available",
+      "Contact the Academy for course information"
     ]
   }
 
