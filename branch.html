@@ -98,7 +98,7 @@ th{background:#eaf2fc;color:#173c68}
 </tr>
 </thead>
 <tbody id="studentRows">
-<tr><td colspan="7">Loading...</td></tr>
+<tr><td colspan="9">Loading...</td></tr>
 </tbody>
 </table>
 </div>
@@ -313,7 +313,7 @@ currentStudents.filter(s=>s.status==="Rejected").length;
 const rows = document.getElementById("studentRows");
 
 if(currentStudents.length===0){
-rows.innerHTML='<tr><td colspan="7">No students found.</td></tr>';
+rows.innerHTML='<tr><td colspan="9">No students found.</td></tr>';
 }else{
 rows.innerHTML=currentStudents.map(s=>`
 <tr>
@@ -325,6 +325,7 @@ ${s.photoUrl
 <td>${escapeHTML(s.student_name)}</td>
 <td>${escapeHTML(s.father_name)}</td>
 <td>${escapeHTML(s.mobile)}</td>
+<td>${escapeHTML(s.address)}</td>
 <td>${escapeHTML(s.course_name)}</td>
 <td class="status">${escapeHTML(s.status)}</td>
 <td>${s.created_at
