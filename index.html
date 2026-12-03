@@ -427,6 +427,14 @@
             <label>Student Name *</label>
             <input type="text" name="student_name" required>
           </div>
+          <div class="form-group full">
+  <label>Full Address *</label>
+  <textarea name="address" rows="3"
+    placeholder="Enter complete address"
+    required
+    style="width:100%;padding:13px;border:1px solid #d7dbe1;border-radius:9px;font-size:14px;font-family:Arial,sans-serif;resize:vertical;">
+  </textarea>
+</div>
           <div class="form-group">
             <label>Admission Date *</label>
             <input type="date" name="admission_date" required>
@@ -690,6 +698,7 @@
               mother_name: value("mother_name") || null,
               mobile: value("mobile"),
               email: value("email") || null,
+              address: value("address"),
               course_name: value("course_name"),
               course_code: value("course_code") || null,
               qualification: value("qualification") || null,
