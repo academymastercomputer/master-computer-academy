@@ -1510,6 +1510,7 @@ async function loadStudents() {
       student.student_name,
       student.father_name,
       student.mobile,
+      student.address,
       student.dob,
       student.admission_date,
       studentBranch?.name || "-",
@@ -1523,7 +1524,7 @@ async function loadStudents() {
       const td = document.createElement("td");
       td.textContent = value || "-";
 
-      if (index === 10) {
+      if (index === 11) {
         statusCell = td;
       }
 
