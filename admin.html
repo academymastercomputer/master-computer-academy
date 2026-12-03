@@ -1302,8 +1302,47 @@ async function loadBranches() {
       openBranchLogin(branch, branchLogin || null);
     };
 
-    // ADD BUTTONS
-    actionTd.append(editBtn, loginBtn);
+    // DELETE BRANCH
+const deleteBtn = document.createElement("button");
+deleteBtn.textContent = "Delete";
+deleteBtn.className = "branch-action-btn branch-delete-btn";
+
+deleteBtn.onclick = async () => {
+  const confirmed = confirm(
+    `Are you sure you want to delete "${branch.name}"?\n\nA branch with students cannot be deleted. Its branch login will also be removed.`
+  );
+
+  if (!confirmed) return;
+
+  deleteBtn.disabled = true;
+  deleteBtn.textContent = "Deleting...";
+
+  try {
+    const { data, error } = await db.functions.invoke(
+      "branch-user-management",
+      {
+        body: {
+          action: "delete",
+          branch_id: branch.id
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    alert(data?.message || "Branch deleted successfully.");
+    await loadBranches();
+
+  } catch (err) {
+    alert("Branch Delete Failed: " + (err.message || "Unknown error"));
+    deleteBtn.disabled = false;
+    deleteBtn.textContent = "Delete";
+  }
+};
+
+// ADD BUTTONS
+actionTd.append(editBtn, loginBtn, deleteBtn);
 
     // ADD ALL SIX COLUMNS
     tr.append(
