@@ -187,7 +187,7 @@ tr:hover {
 }
 
 #studentTableWrap table {
-  min-width: 1680px;
+  min-width: 2060px;
   table-layout: fixed;
   border-spacing: 0;
 }
@@ -213,8 +213,13 @@ tr:hover {
 #studentTableWrap th:nth-child(5),
 #studentTableWrap td:nth-child(5) { width: 105px; }
 
+/* Address */
 #studentTableWrap th:nth-child(6),
-#studentTableWrap td:nth-child(6) { width: 100px; }
+#studentTableWrap td:nth-child(6) {
+  width: 210px;
+  white-space: normal;
+  line-height: 1.4;
+}
 
 #studentTableWrap th:nth-child(7),
 #studentTableWrap td:nth-child(7) { width: 105px; }
@@ -222,18 +227,28 @@ tr:hover {
 #studentTableWrap th:nth-child(8),
 #studentTableWrap td:nth-child(8) { width: 120px; }
 
+/* Branch Name */
 #studentTableWrap th:nth-child(9),
-#studentTableWrap td:nth-child(9) { width: 85px; }
+#studentTableWrap td:nth-child(9) {
+  width: 135px;
+  white-space: normal;
+}
 
+/* Branch Code */
 #studentTableWrap th:nth-child(10),
 #studentTableWrap td:nth-child(10) {
-  width: 220px;
+  width: 150px;
   white-space: normal;
   line-height: 1.4;
 }
 
+/* Course */
 #studentTableWrap th:nth-child(11),
-#studentTableWrap td:nth-child(11) { width: 125px; }
+#studentTableWrap td:nth-child(11) {
+  width: 230px;
+  white-space: normal;
+  line-height: 1.4;
+}
 
 #studentTableWrap th:nth-child(12),
 #studentTableWrap td:nth-child(12) { width: 115px; }
@@ -241,12 +256,17 @@ tr:hover {
 #studentTableWrap th:nth-child(13),
 #studentTableWrap td:nth-child(13) { width: 90px; }
 
+/* Status */
 #studentTableWrap th:nth-child(14),
-#studentTableWrap td:nth-child(14) { width: 250px; }
+#studentTableWrap td:nth-child(14) { width: 90px; }
+
+/* Action */
+#studentTableWrap th:nth-child(15),
+#studentTableWrap td:nth-child(15) { width: 310px; }
 
 #studentList td:last-child {
-  white-space: nowrap;
-  min-width: 250px;
+  white-space: normal;
+  min-width: 310px;
 }
 
 #studentList td:last-child button {
@@ -260,8 +280,9 @@ tr:hover {
 
 #studentList td:last-child select {
   display: block;
-  width: 100%;
-  margin-top: 7px;
+  width: 150px;
+  max-width: 100%;
+  margin: 7px 2px 2px;
   padding: 8px;
   font-size: 12px;
 }
