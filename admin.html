@@ -1499,6 +1499,7 @@ async function loadStudents() {
       mother_name,
       mobile,
       email,
+      address,
       course_name,
       status,
       photo_path,
@@ -2149,6 +2150,7 @@ message.textContent = "Total Students: " + students.length;
 }
 
 // ==============================
+// ==============================
 // STUDENT RECORD EXPORT (EXCEL / PDF / WORD)
 // ==============================
 
@@ -2173,41 +2175,99 @@ const exportColumns = [
 
 function exportDate(value) {
   if (!value) return "";
+
+  // Date-only values को timezone shift से बचाएँ।
+  const text = String(value);
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const [year, month, day] = text.split("-");
+    return `${day}/${month}/${year}`;
+  }
+
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString("en-IN");
+  return Number.isNaN(date.getTime())
+    ? text
+    : date.toLocaleDateString("en-IN");
 }
 
 async function getStudentExportRows() {
-  if (!currentProfile || !["admin", "branch"].includes(currentProfile.role)) {
+  if (
+    !currentProfile ||
+    !["admin", "branch"].includes(currentProfile.role)
+  ) {
     throw new Error("आपको Student Records डाउनलोड करने की अनुमति नहीं है।");
   }
 
-  // Password, auth_user_id, login_enabled और photo_path जानबूझकर शामिल नहीं हैं।
-  const fields = [
-    "student_name", "father_name", "mother_name", "mobile", "email",
-    "address", "dob", "admission_date", "qualification", "course_name",
-    "enrollment_no", "registration_no", "status", "branch_id", "created_at"
-  ].join(",");
-
-  let query = db.from("students").select(fields);
-
-  // Branch users are restricted to their own branch at query level.
-  if (currentProfile.role === "branch") {
-    query = query.eq("branch_id", currentProfile.branch_id);
+  if (
+    currentProfile.role === "branch" &&
+    !currentProfile.branch_id
+  ) {
+    throw new Error("आपकी Branch ID उपलब्ध नहीं है।");
   }
 
-  const { data: students, error } = await query.order("created_at", { ascending: false });
-  if (error) throw error;
+  // Password और Login Credentials जानबूझकर शामिल नहीं हैं।
+  const fields = [
+    "student_name",
+    "father_name",
+    "mother_name",
+    "mobile",
+    "email",
+    "address",
+    "dob",
+    "admission_date",
+    "qualification",
+    "course_name",
+    "enrollment_no",
+    "registration_no",
+    "status",
+    "branch_id",
+    "created_at"
+  ].join(",");
 
+  const pageSize = 500;
+  let allStudents = [];
+  let from = 0;
+
+  // सभी रिकॉर्ड Pagination के साथ प्राप्त करें।
+  while (true) {
+    let query = db
+      .from("students")
+      .select(fields);
+
+    // Branch Login केवल अपनी Branch के रिकॉर्ड प्राप्त करेगा।
+    if (currentProfile.role === "branch") {
+      query = query.eq("branch_id", currentProfile.branch_id);
+    }
+
+    const { data, error } = await query
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: true })
+      .range(from, from + pageSize - 1);
+
+    if (error) throw error;
+
+    const page = data || [];
+    allStudents.push(...page);
+
+    if (page.length < pageSize) break;
+
+    from += pageSize;
+  }
+
+  // Branch Name और Code प्राप्त करें।
   const { data: branches, error: branchError } = await db
     .from("branches")
     .select("id, name, code");
+
   if (branchError) throw branchError;
 
-  const branchMap = new Map((branches || []).map(branch => [branch.id, branch]));
+  const branchMap = new Map(
+    (branches || []).map(branch => [branch.id, branch])
+  );
 
-  return (students || []).map((student, index) => {
+  return allStudents.map((student, index) => {
     const branch = branchMap.get(student.branch_id);
+
     return {
       serial: index + 1,
       student_name: student.student_name || "",
@@ -2217,7 +2277,9 @@ async function getStudentExportRows() {
       email: student.email || "",
       address: student.address || "",
       dob: exportDate(student.dob),
-      admission_date: exportDate(student.admission_date || student.created_at),
+      admission_date: exportDate(
+        student.admission_date || student.created_at
+      ),
       qualification: student.qualification || "",
       branch_name: branch?.name || "",
       branch_code: branch?.code || "",
@@ -2231,6 +2293,7 @@ async function getStudentExportRows() {
 
 function setExportMessage(text, isError = false) {
   const el = document.getElementById("exportMessage");
+
   if (el) {
     el.textContent = text;
     el.style.color = isError ? "#b00020" : "#247443";
@@ -2240,105 +2303,269 @@ function setExportMessage(text, isError = false) {
 function getExportMatrix(rows) {
   return [
     exportColumns.map(column => column.label),
-    ...rows.map(row => exportColumns.map(column => row[column.key] ?? ""))
+    ...rows.map(row =>
+      exportColumns.map(column => row[column.key] ?? "")
+    )
   ];
 }
 
 async function runStudentExport(format) {
-  const buttons = ["exportStudentsExcel", "exportStudentsPDF", "exportStudentsWord"]
-    .map(id => document.getElementById(id));
-  buttons.forEach(button => { button.disabled = true; });
-  setExportMessage("Student Records तैयार किए जा रहे हैं...");
+  const buttons = [
+    "exportStudentsExcel",
+    "exportStudentsPDF",
+    "exportStudentsWord"
+  ].map(id => document.getElementById(id));
+
+  buttons.forEach(button => {
+    button.disabled = true;
+  });
+
+  setExportMessage("सभी Student Records प्राप्त किए जा रहे हैं...");
 
   try {
     const rows = await getStudentExportRows();
+
     if (!rows.length) {
-      setExportMessage("डाउनलोड करने के लिए कोई Student Record नहीं मिला।", true);
+      setExportMessage(
+        "डाउनलोड करने के लिए कोई Student Record नहीं मिला।",
+        true
+      );
       return;
     }
 
     const matrix = getExportMatrix(rows);
-    const roleLabel = currentProfile.role === "admin" ? "All_Branches" : "Branch_Records";
+
+    const roleLabel =
+      currentProfile.role === "admin"
+        ? "All_Branches"
+        : "Branch_Records";
+
     const dateStamp = new Date().toISOString().slice(0, 10);
-    const baseName = `MCA_Student_Records_${roleLabel}_${dateStamp}`;
+
+    const baseName =
+      `MCA_Student_Records_${roleLabel}_${dateStamp}`;
 
     if (format === "excel") {
-      if (!window.XLSX) throw new Error("Excel Export Library लोड नहीं हुई। पेज Refresh करके फिर प्रयास करें।");
+      if (!window.XLSX) {
+        throw new Error("Excel Library लोड नहीं हुई।");
+      }
+
       const workbook = XLSX.utils.book_new();
       const worksheet = XLSX.utils.aoa_to_sheet(matrix);
-      worksheet["!cols"] = exportColumns.map(column => ({ wch: Math.max(14, Math.min(30, column.label.length + 4)) }));
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Student Records");
+
+      worksheet["!cols"] = exportColumns.map(column => ({
+        wch: Math.max(
+          14,
+          Math.min(30, column.label.length + 4)
+        )
+      }));
+
+      XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Student Records"
+      );
+
       XLSX.writeFile(workbook, `${baseName}.xlsx`);
+
     } else if (format === "pdf") {
-      if (!window.jspdf?.jsPDF) throw new Error("PDF Export Library लोड नहीं हुई। पेज Refresh करके फिर प्रयास करें।");
-      const pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "pt", format: "a3" });
+      if (!window.jspdf?.jsPDF) {
+        throw new Error("PDF Library लोड नहीं हुई।");
+      }
+
+      const pdf = new window.jspdf.jsPDF({
+        orientation: "landscape",
+        unit: "pt",
+        format: "a3"
+      });
+
       pdf.setFontSize(15);
-      pdf.text("MASTER COMPUTER ACADEMY - STUDENT RECORDS", 40, 30);
+      pdf.text(
+        "MASTER COMPUTER ACADEMY - STUDENT RECORDS",
+        40,
+        30
+      );
+
       pdf.setFontSize(9);
-      pdf.text(`Total Students: ${rows.length} | Generated: ${new Date().toLocaleDateString("en-IN")}`, 40, 47);
-      if (typeof pdf.autoTable !== "function") throw new Error("PDF Table Plugin लोड नहीं हुआ। पेज Refresh करके फिर प्रयास करें।");
+      pdf.text(
+        `Total Students: ${rows.length} | Generated: ${new Date().toLocaleDateString("en-IN")}`,
+        40,
+        47
+      );
+
+      if (typeof pdf.autoTable !== "function") {
+        throw new Error("PDF Table Plugin लोड नहीं हुआ।");
+      }
+
       pdf.autoTable({
         head: [matrix[0]],
         body: matrix.slice(1),
         startY: 60,
         theme: "grid",
-        styles: { fontSize: 6, cellPadding: 3, overflow: "linebreak" },
-        headStyles: { fillColor: [176, 0, 32] },
-        margin: { left: 25, right: 25 }
+        styles: {
+          fontSize: 6,
+          cellPadding: 3,
+          overflow: "linebreak"
+        },
+        headStyles: {
+          fillColor: [176, 0, 32]
+        },
+        margin: {
+          left: 25,
+          right: 25
+        }
       });
+
       pdf.save(`${baseName}.pdf`);
+
     } else if (format === "word") {
-      if (!window.docx?.Document || !window.docx?.Packer) throw new Error("Word Export Library लोड नहीं हुई। पेज Refresh करके फिर प्रयास करें।");
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType } = window.docx;
+      if (!window.docx?.Document || !window.docx?.Packer) {
+        throw new Error("Word Library लोड नहीं हुई।");
+      }
+
+      const {
+        Document,
+        Packer,
+        Paragraph,
+        TextRun,
+        Table,
+        TableRow,
+        TableCell,
+        WidthType,
+        AlignmentType
+      } = window.docx;
+
       const headerRow = new TableRow({
         tableHeader: true,
-        children: matrix[0].map(label => new TableCell({
-          children: [new Paragraph({ children: [new TextRun({ text: label, bold: true, color: "FFFFFF", size: 14 })] })],
-          shading: { fill: "B00020" }
-        }))
+        children: matrix[0].map(label =>
+          new TableCell({
+            children: [
+              new Paragraph({
+                children: [
+                  new TextRun({
+                    text: label,
+                    bold: true,
+                    color: "FFFFFF",
+                    size: 14
+                  })
+                ]
+              })
+            ],
+            shading: { fill: "B00020" }
+          })
+        )
       });
-      const dataRows = matrix.slice(1).map(values => new TableRow({
-        children: values.map(value => new TableCell({
-          children: [new Paragraph({ children: [new TextRun({ text: String(value ?? ""), size: 13 })] })]
-        }))
-      }));
+
+      const dataRows = matrix.slice(1).map(values =>
+        new TableRow({
+          children: values.map(value =>
+            new TableCell({
+              children: [
+                new Paragraph({
+                  children: [
+                    new TextRun({
+                      text: String(value ?? ""),
+                      size: 13
+                    })
+                  ]
+                })
+              ]
+            })
+          )
+        })
+      );
+
       const table = new Table({
         rows: [headerRow, ...dataRows],
-        width: { size: 100, type: WidthType.PERCENTAGE }
+        width: {
+          size: 100,
+          type: WidthType.PERCENTAGE
+        }
       });
+
       const doc = new Document({
         sections: [{
-          properties: { page: { size: { orientation: "landscape" }, margin: { top: 500, right: 500, bottom: 500, left: 500 } } },
+          properties: {
+            page: {
+              size: { orientation: "landscape" },
+              margin: {
+                top: 500,
+                right: 500,
+                bottom: 500,
+                left: 500
+              }
+            }
+          },
           children: [
-            new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "MASTER COMPUTER ACADEMY", bold: true, size: 28, color: "B00020" })] }),
-            new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Student Records | Total Students: ${rows.length} | Generated: ${new Date().toLocaleDateString("en-IN")}`, size: 18 })] }),
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              children: [
+                new TextRun({
+                  text: "MASTER COMPUTER ACADEMY",
+                  bold: true,
+                  size: 28,
+                  color: "B00020"
+                })
+              ]
+            }),
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              children: [
+                new TextRun({
+                  text: `Student Records | Total Students: ${rows.length} | Generated: ${new Date().toLocaleDateString("en-IN")}`,
+                  size: 18
+                })
+              ]
+            }),
             table
           ]
         }]
       });
+
       const blob = await Packer.toBlob(doc);
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
+
       link.href = url;
       link.download = `${baseName}.docx`;
+
       document.body.appendChild(link);
       link.click();
       link.remove();
+
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    setExportMessage(`${rows.length} Student Records डाउनलोड के लिए तैयार हैं।`);
+    setExportMessage(
+      `${rows.length} Student Records डाउनलोड के लिए तैयार हैं।`
+    );
+
   } catch (error) {
     console.error("Student export failed:", error);
-    setExportMessage(error.message || "Student Records डाउनलोड नहीं हो पाए।", true);
+
+    setExportMessage(
+      error.message || "Student Records डाउनलोड नहीं हो पाए।",
+      true
+    );
+
   } finally {
-    buttons.forEach(button => { button.disabled = false; });
+    buttons.forEach(button => {
+      button.disabled = false;
+    });
   }
 }
 
-document.getElementById("exportStudentsExcel").addEventListener("click", () => runStudentExport("excel"));
-document.getElementById("exportStudentsPDF").addEventListener("click", () => runStudentExport("pdf"));
-document.getElementById("exportStudentsWord").addEventListener("click", () => runStudentExport("word"));
+document
+  .getElementById("exportStudentsExcel")
+  .addEventListener("click", () => runStudentExport("excel"));
+
+document
+  .getElementById("exportStudentsPDF")
+  .addEventListener("click", () => runStudentExport("pdf"));
+
+document
+  .getElementById("exportStudentsWord")
+  .addEventListener("click", () => runStudentExport("word"));
 
 // ==============================
 // STUDENT SEARCH
