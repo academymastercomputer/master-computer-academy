@@ -662,7 +662,13 @@ async function loadStudent() {
     return;
   }
 
-  const user = session.user;
+   const user = session.user;
+
+  // SECURITY: Force password change before opening dashboard
+  if (user.app_metadata?.must_change_password === true) {
+    window.location.replace("student-login.html");
+    return;
+  }
 
   document.getElementById("studentWelcome").textContent =
     "Logged in successfully";
