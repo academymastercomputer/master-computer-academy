@@ -360,12 +360,13 @@ hr {
 }
 
 .branch-login-btn {
-  .branch-delete-btn {
-  background: #fde9eb;
-  color: #b42335;
-}
   background: #e8f1ff;
   color: #2456a6;
+}
+
+.branch-delete-btn {
+  background: #fde9eb;
+  color: #b42335;
 }
 
 .branch-id {
@@ -697,175 +698,32 @@ hr {
     <h2>Student Login Management</h2>
     <p class="login-subtitle">MASTER COMPUTER ACADEMY</p>
 
-    जगह यह लगाएँ:
-// SELECTED STUDENT FOR LOGIN MANAGEMENT
-let selectedStudentForLogin = null;
-
-// OPEN STUDENT LOGIN MODAL
-function openStudentLogin(student) {
-
-  const modal = document.getElementById("studentLoginModal");
-  const tempPassword = document.getElementById("studentTemporaryPassword");
-  const message = document.getElementById("studentLoginMessage");
-
-  selectedStudentForLogin = student;
-
-  // Close modal
-  document.getElementById("closeStudentLogin").onclick = () => {
-    modal.style.display = "none";
-    selectedStudentForLogin = null;
-    tempPassword.value = "";
-    tempPassword.type = "password";
-  };
-
-  // Student details
-  document.getElementById("studentLoginName").value =
-    student.student_name || "";
-
-  document.getElementById("studentLoginId").value =
-    student.registration_no || "";
-
-  // Clear previous temporary password
-  tempPassword.value = "";
-  tempPassword.type = "password";
-
-  document.getElementById("toggleStudentTempPassword").textContent = "Show";
-  message.textContent = "";
-
-  // Login status
-  const loginCreated = !!student.auth_user_id;
-  const loginEnabled = loginCreated && student.login_enabled === true;
-
-  document.getElementById("studentLoginEnabled").checked = loginEnabled;
-
-  const status = document.getElementById("studentLoginStatus");
-
-  if (!loginCreated) {
-    status.textContent = "Login Status: Not Created";
-    status.style.color = "#b77900";
-  } else if (loginEnabled) {
-    status.textContent = "Login Status: Active";
-    status.style.color = "#247443";
-  } else {
-    status.textContent = "Login Status: Disabled";
-    status.style.color = "#b00020";
-  }
-
-  // Show / Hide temporary password
-  document.getElementById("toggleStudentTempPassword").onclick = function () {
-    if (tempPassword.type === "password") {
-      tempPassword.type = "text";
-      this.textContent = "Hide";
-    } else {
-      tempPassword.type = "password";
-      this.textContent = "Show";
-    }
-  };
-
-  // Copy temporary password
-  document.getElementById("copyStudentTempPassword").onclick = async function () {
-    if (!tempPassword.value) {
-      message.style.color = "#b00020";
-      message.textContent = "पहले Student Login बनाइए या Reset कीजिए।";
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(tempPassword.value);
-      message.style.color = "#247443";
-      message.textContent = "Temporary Password copied successfully!";
-    } catch (error) {
-      tempPassword.type = "text";
-      tempPassword.select();
-      document.execCommand("copy");
-      message.style.color = "#247443";
-      message.textContent = "Password copy करने की कोशिश की गई।";
-    }
-  };
-
-  // SAVE STUDENT LOGIN
-  document.getElementById("saveStudentLogin").onclick = async () => {
-
-    if (!selectedStudentForLogin) {
-      alert("Please select a student.");
-      return;
-    }
-
-    const loginEnabled =
-      document.getElementById("studentLoginEnabled").checked;
-
-    const saveBtn =
-      document.getElementById("saveStudentLogin");
-
-    if (!student.registration_no) {
-      message.style.color = "#b00020";
-      message.textContent =
-        "Registration Number is missing. Please add it first.";
-      return;
-    }
-
-    saveBtn.disabled = true;
-    saveBtn.textContent = "Please wait...";
-    message.textContent = "";
-
-    // Clear old password before generating a new one
-    tempPassword.value = "";
-    tempPassword.type = "password";
-
-    try {
-      const { data, error } = await db.functions.invoke(
-        "student-login-management",
-        {
-          body: {
-            action: "manage_login",
-            student_id: student.id,
-            login_enabled: loginEnabled
-          }
-        }
-      );
-
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
-
-      if (data?.temporary_password) {
-        tempPassword.value = data.temporary_password;
-        tempPassword.type = "text";
-
-        document.getElementById("toggleStudentTempPassword").textContent = "Hide";
-
-        message.style.color = "#247443";
-        message.textContent =
-          "Login तैयार है। Temporary Password Copy करके विद्यार्थी को दे दें।";
-
-      } else {
-        message.style.color = "#247443";
-        message.textContent =
-          data.message || "Student Login Updated Successfully!";
-      }
-
-      // Update login status
-      if (!loginEnabled) {
-        status.textContent = "Login Status: Disabled";
-        status.style.color = "#b00020";
-      } else {
-        status.textContent = "Login Status: Active";
-        status.style.color = "#247443";
-      }
-
-      await loadStudents();
-
-    } catch (error) {
-      message.style.color = "#b00020";
-      message.textContent = error.message || "Something went wrong.";
-
-    } finally {
-      saveBtn.disabled = false;
-      saveBtn.textContent = "Create / Reset Login";
-    }
-  };
-
-  modal.style.display = "flex";
-}
+    <div class="login-field">
+      <label>Temporary Password</label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input
+          type="password"
+          id="studentTemporaryPassword"
+          placeholder="Login बनने के बाद यहाँ दिखेगा"
+          readonly
+          style="flex:1;min-width:0;"
+        >
+        <button
+          type="button"
+          id="toggleStudentTempPassword"
+          style="padding:10px 12px;margin:0;background:#eee;color:#333;"
+        >Show</button>
+      </div>
+      <button
+        type="button"
+        id="copyStudentTempPassword"
+        style="margin-top:8px;background:#247443;"
+      >Copy Password</button>
+      <small style="display:block;color:#777;margin-top:7px;line-height:1.4;">
+        यह Password केवल Login बनाने या Reset करने के तुरंत बाद दिखेगा।
+        इसे विद्यार्थी को देने से पहले Copy कर लें।
+      </small>
+    </div>
 
     <div class="login-status">
       <strong>Enable Student Login</strong>
@@ -1029,120 +887,30 @@ function openBranchLogin(branch, existingLogin = null) {
 
   document.getElementById("branchLoginModal").style.display = "flex";
 }
-  // SELECTED STUDENT FOR LOGIN MANAGEMENT
+// SELECTED STUDENT FOR LOGIN MANAGEMENT
 let selectedStudentForLogin = null;
 
-
 // OPEN STUDENT LOGIN MODAL
-
 function openStudentLogin(student) {
-  // CLOSE STUDENT LOGIN MODAL
-
-document.getElementById("closeStudentLogin").onclick = () => {
-  document.getElementById("studentLoginModal").style.display = "none";
-  selectedStudentForLogin = null;
-};
-
-
-// SAVE STUDENT LOGIN
-
-document.getElementById("saveStudentLogin").onclick = async () => {
-
-  if (!selectedStudentForLogin) {
-    alert("Please select a student.");
-    return;
-  }
-
-  const student = selectedStudentForLogin;
-
-  const password =
-    document.getElementById("studentLoginPassword").value.trim();
-
-  const loginEnabled =
-    document.getElementById("studentLoginEnabled").checked;
-
-  const message =
-    document.getElementById("studentLoginMessage");
-
-  const saveBtn =
-    document.getElementById("saveStudentLogin");
-
-  if (!student.registration_no) {
-    message.style.color = "#b00020";
-    message.textContent = "Registration Number is missing. Please add it first.";
-    return;
-  }
-
-  if (loginEnabled && !student.auth_user_id && password.length < 8) {
-    message.style.color = "#b00020";
-    message.textContent = "New Login ke liye minimum 8 characters ka password zaroori hai.";
-    return;
-  }
-
-  if (password && password.length < 8) {
-    message.style.color = "#b00020";
-    message.textContent = "Password must be at least 8 characters.";
-    return;
-  }
-
-  saveBtn.disabled = true;
-  saveBtn.textContent = "Saving...";
-
-  try {
-
-    const { data, error } = await db.functions.invoke(
-      "student-login-management",
-      {
-        body: {
-          action: "manage_login",
-          student_id: student.id,
-          password: password,
-          login_enabled: loginEnabled
-        }
-      }
-    );
-
-    if (error) throw error;
-    if (data?.error) throw new Error(data.error);
-
-    message.style.color = "#247443";
-    message.textContent = data.message || "Student Login Updated Successfully!";
-
-    await loadStudents();
-
-    setTimeout(() => {
-      document.getElementById("studentLoginModal").style.display = "none";
-      selectedStudentForLogin = null;
-    }, 1200);
-
-  } catch (error) {
-
-    message.style.color = "#b00020";
-    message.textContent = error.message || "Something went wrong.";
-
-  } finally {
-
-    saveBtn.disabled = false;
-    saveBtn.textContent = "Save Login";
-  }
-};
   selectedStudentForLogin = student;
 
-  document.getElementById("studentLoginName").value =
-    student.student_name || "";
+  const modal = document.getElementById("studentLoginModal");
+  const tempPassword = document.getElementById("studentTemporaryPassword");
+  const message = document.getElementById("studentLoginMessage");
+  const status = document.getElementById("studentLoginStatus");
+  const saveBtn = document.getElementById("saveStudentLogin");
 
-  document.getElementById("studentLoginId").value =
-    student.registration_no || "";
-
-  document.getElementById("studentLoginPassword").value = "";
+  // Clear any password from a previous student/session.
+  tempPassword.value = "";
+  tempPassword.type = "password";
+  document.getElementById("toggleStudentTempPassword").textContent = "Show";
+  message.textContent = "";
+  saveBtn.disabled = false;
+  saveBtn.textContent = "Create / Reset Login";
 
   const loginCreated = !!student.auth_user_id;
   const loginEnabled = loginCreated && student.login_enabled === true;
-
-  document.getElementById("studentLoginEnabled").checked =
-    loginEnabled;
-
-  const status = document.getElementById("studentLoginStatus");
+  document.getElementById("studentLoginEnabled").checked = loginEnabled;
 
   if (!loginCreated) {
     status.textContent = "Login Status: Not Created";
@@ -1155,10 +923,129 @@ document.getElementById("saveStudentLogin").onclick = async () => {
     status.style.color = "#b00020";
   }
 
-  document.getElementById("studentLoginMessage").textContent = "";
-
-  document.getElementById("studentLoginModal").style.display = "flex";
+  modal.style.display = "flex";
 }
+
+// SHOW / HIDE TEMPORARY PASSWORD
+document.getElementById("toggleStudentTempPassword").addEventListener("click", function () {
+  const tempPassword = document.getElementById("studentTemporaryPassword");
+  if (tempPassword.type === "password") {
+    tempPassword.type = "text";
+    this.textContent = "Hide";
+  } else {
+    tempPassword.type = "password";
+    this.textContent = "Show";
+  }
+});
+
+// COPY TEMPORARY PASSWORD
+document.getElementById("copyStudentTempPassword").addEventListener("click", async function () {
+  const tempPassword = document.getElementById("studentTemporaryPassword");
+  const message = document.getElementById("studentLoginMessage");
+
+  if (!tempPassword.value) {
+    message.style.color = "#b00020";
+    message.textContent = "पहले Student Login बनाइए या Reset कीजिए।";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(tempPassword.value);
+    message.style.color = "#247443";
+    message.textContent = "Temporary Password Copy हो गया!";
+  } catch (error) {
+    tempPassword.type = "text";
+    tempPassword.select();
+    const copied = document.execCommand("copy");
+    message.style.color = copied ? "#247443" : "#b00020";
+    message.textContent = copied
+      ? "Temporary Password Copy हो गया!"
+      : "Copy नहीं हो पाया। Password को manually select करके copy करें।";
+  }
+});
+
+// CLOSE STUDENT LOGIN MODAL
+document.getElementById("closeStudentLogin").addEventListener("click", function () {
+  document.getElementById("studentLoginModal").style.display = "none";
+  document.getElementById("studentTemporaryPassword").value = "";
+  document.getElementById("studentTemporaryPassword").type = "password";
+  document.getElementById("studentLoginMessage").textContent = "";
+  document.getElementById("toggleStudentTempPassword").textContent = "Show";
+  selectedStudentForLogin = null;
+});
+
+// CREATE / RESET / DISABLE STUDENT LOGIN
+document.getElementById("saveStudentLogin").addEventListener("click", async function () {
+  const student = selectedStudentForLogin;
+  const message = document.getElementById("studentLoginMessage");
+  const saveBtn = document.getElementById("saveStudentLogin");
+  const tempPassword = document.getElementById("studentTemporaryPassword");
+  const status = document.getElementById("studentLoginStatus");
+
+  if (!student) {
+    message.style.color = "#b00020";
+    message.textContent = "पहले Student चुनें।";
+    return;
+  }
+
+  const loginEnabled = document.getElementById("studentLoginEnabled").checked;
+
+  if (!student.registration_no) {
+    message.style.color = "#b00020";
+    message.textContent = "Registration Number missing है। पहले इसे Student Record में जोड़ें।";
+    return;
+  }
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Please wait...";
+  message.textContent = "";
+  tempPassword.value = "";
+  tempPassword.type = "password";
+  document.getElementById("toggleStudentTempPassword").textContent = "Show";
+
+  try {
+    const { data, error } = await db.functions.invoke("student-login-management", {
+      body: {
+        action: "manage_login",
+        student_id: student.id,
+        login_enabled: loginEnabled
+      }
+    });
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    if (data?.temporary_password) {
+      tempPassword.value = data.temporary_password;
+      tempPassword.type = "text";
+      document.getElementById("toggleStudentTempPassword").textContent = "Hide";
+      message.style.color = "#247443";
+      message.textContent = "Login तैयार है। Temporary Password अभी Copy करके विद्यार्थी को दे दें।";
+    } else {
+      message.style.color = "#247443";
+      message.textContent = data?.message || "Student Login Updated Successfully!";
+    }
+
+    if (loginEnabled) {
+      status.textContent = "Login Status: Active";
+      status.style.color = "#247443";
+    } else {
+      status.textContent = "Login Status: Disabled";
+      status.style.color = "#b00020";
+    }
+
+    // Keep the student row data in sync after the server confirms the change.
+    await loadStudents();
+
+  } catch (error) {
+    message.style.color = "#b00020";
+    message.textContent = error.message || "Student Login update नहीं हो पाया।";
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = loginEnabled ? "Create / Reset Login" : "Update Login Status";
+  }
+});
+
   // SAVE BRANCH LOGIN
 
 document.getElementById("saveBranchLogin").addEventListener("click", async function () {
