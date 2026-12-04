@@ -88,10 +88,57 @@
     .course-special h3{color:#30343b}
     .course-special .course-btn{background:var(--yellow);color:#382b00}
     .highlights-section{background:#fff}
-    .highlights-grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-    .highlight-card{background:#fff;padding:25px 18px;border:1px solid var(--border);border-radius:15px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.05)}
-    .highlight-card strong{display:block;color:var(--red);font-size:18px;margin:8px 0}
-    .highlight-card p{font-size:14px;color:var(--muted)}
+     .highlights-grid{
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.highlight-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 5px 18px rgba(0,0,0,.07);
+  overflow:hidden;
+  transition:.25s;
+}
+
+.highlight-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+
+.highlight-card img{
+  width:100%;
+  height:175px;
+  object-fit:cover;
+  display:block;
+}
+
+.highlight-card-content{
+  padding:18px 15px 22px;
+}
+
+.highlight-card strong{
+  display:block;
+  color:var(--red);
+  font-size:18px;
+  margin:0 0 8px;
+}
+
+.highlight-card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+  .highlight-card img{
+    height:190px;
+  }
+}
     .about-section{background:#fff8f1}
     .about-wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
     .about-copy h2{font-size:clamp(26px,3vw,36px);color:#30343b;margin-bottom:15px}
@@ -390,25 +437,61 @@
     and skill development programs available
     at Master Computer Academy.
   </p>
-
   <button class="course-btn"
     onclick="openCourse('other-courses')">
     View Details
   </button>
 </div>
-    </section>
-
+      </div>
+    </section
     <section class="highlights-section">
       <div class="section-heading">
         <h2>Why Choose <span>Master Computer Academy?</span></h2>
         <p>Build practical knowledge and develop useful computer skills with supportive guidance.</p>
       </div>
       <div class="highlights-grid">
-        <div class="highlight-card"><div class="feature-icon">🧑‍🏫</div><strong>Guided Learning</strong><p>Learn step by step with proper guidance.</p></div>
-        <div class="highlight-card"><div class="feature-icon">⌨️</div><strong>Practical Focus</strong><p>Improve your skills through hands-on practice.</p></div>
-        <div class="highlight-card"><div class="feature-icon">🎯</div><strong>Career Skills</strong><p>Explore skills useful for education and work.</p></div>
-        <div class="highlight-card"><div class="feature-icon">🤝</div><strong>Student Support</strong><p>Get assistance during your learning journey.</p></div>
-      </div>
+
+  <div class="highlight-card">
+    <img src="guided-learning-indian.jpg"
+         alt="Indian computer teacher guiding students"
+         loading="lazy">
+    <div class="highlight-card-content">
+      <strong>Guided Learning</strong>
+      <p>Learn step by step with proper guidance.</p>
+    </div>
+  </div>
+
+  <div class="highlight-card">
+    <img src="practical-focus-indian.jpg"
+         alt="Indian students practising computer skills"
+         loading="lazy">
+    <div class="highlight-card-content">
+      <strong>Practical Focus</strong>
+      <p>Improve your skills through hands-on practice.</p>
+    </div>
+  </div>
+
+  <div class="highlight-card">
+    <img src="career-skills-indian.jpg"
+         alt="Indian students developing career skills"
+         loading="lazy">
+    <div class="highlight-card-content">
+      <strong>Career Skills</strong>
+      <p>Explore skills useful for education and work.</p>
+    </div>
+  </div>
+
+  <div class="highlight-card">
+    <img src="student-support-indian.jpg"
+         alt="Indian student receiving learning support"
+         loading="lazy">
+    <div class="highlight-card-content">
+      <strong>Student Support</strong>
+      <p>Get assistance during your learning journey.</p>
+    </div>
+  </div>
+
+</div>
     </section>
 
     <section class="about-section" id="about">
