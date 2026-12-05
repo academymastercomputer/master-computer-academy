@@ -254,174 +254,77 @@ input:focus,textarea:focus{outline:none;border-color:#ef6a70;box-shadow:0 0 0 3p
 }
 
 
-/* Corporate Professional Login — refined centered card */
-body.logged-out{
+/* Corporate Professional Branch Login — login-only presentation */
+body.login-mode{
   min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:stretch;
-  padding:0;
   background:
-    radial-gradient(ellipse at 13% 16%,rgba(226,65,76,.10),transparent 31%),
-    radial-gradient(ellipse at 88% 84%,rgba(255,202,66,.12),transparent 28%),
+    radial-gradient(ellipse at 12% 18%,rgba(239,68,68,.075),transparent 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(239,68,68,.055),transparent 30%),
     #f3f4f6;
-}
-body.logged-out header,
-body.logged-out .site-footer{display:none !important}
-body.logged-out .container{
-  width:100%;
-  max-width:none;
-  min-height:100vh;
-  margin:0;
-  padding:86px 20px 38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-body.logged-out .back-home{
-  position:absolute;
-  top:26px;
-  left:32px;
-  margin:0;
-  padding:9px 14px;
-  color:#737984;
-  background:rgba(255,255,255,.75);
-  border:1px solid #e5e6e9;
-  border-radius:8px;
-  box-shadow:none;
-  font-size:13px;
-  font-weight:600;
-}
-body.logged-out .back-home:hover{
-  color:#d3333e;
-  background:#fff;
-  transform:translateY(-1px);
-  box-shadow:0 5px 14px rgba(40,40,50,.06);
-}
-body.logged-out .login-box{
-  display:block !important;
-  width:100%;
-  max-width:425px;
-  margin:0 auto;
-  padding:39px 38px 29px;
-  position:relative;
-  overflow:hidden;
-  background:#fff;
-  border:1px solid #e9e9ec;
-  border-top:0;
-  border-radius:18px;
-  box-shadow:0 24px 65px rgba(35,39,48,.11);
-}
-body.logged-out .login-box::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto;
-  height:5px;
-  background:linear-gradient(90deg,#f16a70,#d92f3b 58%,#f4a2a6);
-}
-body.logged-out .login-heading{
-  display:block;
-  text-align:center;
-  padding:0;
-  margin:0 0 27px;
-  border:0;
-}
-body.logged-out .mca-mark{
-  width:62px;
-  height:62px;
-  margin:0 auto 17px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  color:#fff;
-  background:linear-gradient(145deg,#f16a70,#d72e3b);
-  box-shadow:0 9px 20px rgba(216,46,59,.20);
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-body.logged-out .login-heading h2{
-  margin:0;
   color:#30343b;
-  font-size:27px;
-  font-weight:750;
-  letter-spacing:-.5px;
 }
-body.logged-out .login-heading p{
-  margin:9px 0 0;
-  color:#9297a1;
-  font-size:13px;
+body.login-mode #siteHeader,
+body.login-mode #siteFooter{display:none}
+body.login-mode .container{
+  width:100%;max-width:none;min-height:100vh;margin:0;padding:34px 18px;
+  display:grid;place-items:center;
 }
-body.logged-out label{
-  margin:18px 0 0;
-  color:#505661;
-  font-size:13px;
-  font-weight:650;
+.login-shell{width:100%;display:grid;place-items:center}
+.login-card{
+  position:relative;width:min(100%,440px);padding:38px 42px 26px;
+  background:#fff;border:1px solid #ececef;border-radius:22px;
+  box-shadow:0 22px 65px rgba(37,40,48,.10),0 3px 12px rgba(37,40,48,.035);
+  overflow:hidden;
 }
-body.logged-out input{
-  width:100%;
-  height:49px;
-  margin-top:8px;
-  padding:0 14px;
-  border:1px solid #e1e3e7;
-  border-radius:9px;
-  background:#fafafb;
-  color:#343943;
-  font-size:14px;
-  transition:border-color .2s,box-shadow .2s,background .2s;
+.login-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#e94b52,#f27b7e)}
+.mca-mark{
+  width:62px;height:62px;margin:0 auto 17px;display:grid;place-items:center;
+  border-radius:17px;background:linear-gradient(145deg,#f16a70,#d9343e);
+  color:#fff;font-size:22px;font-weight:900;letter-spacing:1px;
+  box-shadow:0 9px 20px rgba(217,52,62,.22)
 }
-body.logged-out input:focus{
-  background:#fff;
-  border-color:#e35b64;
-  box-shadow:0 0 0 4px rgba(227,91,100,.10);
+.portal-kicker{margin:0;text-align:center;color:#d94349;font-size:10px;font-weight:800;letter-spacing:2.5px}
+.login-title{margin:9px 0 0;text-align:center;color:#292d34;font-size:30px;line-height:1.2;letter-spacing:-.7px}
+.login-subtitle{margin:9px 0 28px;text-align:center;color:#858a93;font-size:13px;line-height:1.5}
+.login-card label{margin:17px 0 8px;color:#444a53;font-size:12px;font-weight:700;letter-spacing:.15px}
+.field-wrap{position:relative}
+.field-symbol{position:absolute;left:15px;top:50%;transform:translateY(-50%);z-index:1;color:#d94b52;font-size:16px;font-weight:700}
+.lock-symbol{font-size:13px}
+.login-card input{
+  height:51px;margin:0;padding:0 15px 0 43px;border:1px solid #e4e5e9;
+  border-radius:10px;background:#fafafb;color:#30343b;font-size:14px;
+  transition:border-color .2s,box-shadow .2s,background .2s
 }
-body.logged-out .login-box button[type="submit"]{
-  width:100%;
-  height:49px;
-  margin-top:27px;
-  padding:0 18px;
-  border-radius:9px;
-  background:linear-gradient(100deg,#ed5961,#d52e3a);
-  box-shadow:0 8px 18px rgba(213,46,58,.19);
-  font-size:15px;
-  letter-spacing:.2px;
-  text-transform:none;
+.login-card input::placeholder{color:#a7abb2}
+.login-card input:focus{outline:none;border-color:#e76a70;background:#fff;box-shadow:0 0 0 4px rgba(231,74,82,.09)}
+.login-card button[type="submit"]{
+  width:100%;height:51px;margin-top:25px;padding:0 18px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(105deg,#e94b52,#d8323d);color:#fff;font-size:14px;font-weight:800;
+  box-shadow:0 8px 17px rgba(217,50,61,.20);transition:transform .2s,box-shadow .2s
 }
-body.logged-out .login-box button[type="submit"]:hover{
-  background:linear-gradient(100deg,#e94b55,#c92532);
-  box-shadow:0 10px 22px rgba(213,46,58,.24);
+.login-card button[type="submit"]:hover{background:linear-gradient(105deg,#df4149,#c92b36);transform:translateY(-2px);box-shadow:0 11px 22px rgba(217,50,61,.25)}
+.login-card .message{min-height:18px;margin:10px 0 0;text-align:center;font-size:13px}
+.login-card .back-home{
+  display:block;width:max-content;margin:17px auto 0;padding:5px 8px;
+  background:transparent;color:#7c818a;border-radius:0;box-shadow:none;
+  font-size:12px;font-weight:600;text-decoration:none
 }
-body.logged-out .message{
-  min-height:18px;
-  margin:13px 0 0;
-  color:#d92332;
-  text-align:center;
-  font-size:13px;
-  line-height:1.5;
-}
-body.logged-out .login-security{
-  margin:21px 0 0;
-  padding-top:16px;
-  border-top:1px solid #f0f0f2;
-  color:#a0a4ac;
-  text-align:center;
-  font-size:11px;
-  letter-spacing:.25px;
-}
+.login-card .back-home:hover{background:transparent;color:#d94349;box-shadow:none;transform:none;text-decoration:underline}
+.login-footnote{margin-top:23px;padding-top:16px;border-top:1px solid #f0f0f2;text-align:center;color:#a0a3aa;font-size:10px;letter-spacing:.6px}
+.login-footnote span{display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:#58ad78}
 @media(max-width:520px){
-  body.logged-out .container{padding:82px 17px 28px}
-  body.logged-out .back-home{top:19px;left:17px}
-  body.logged-out .login-box{padding:32px 24px 25px;border-radius:15px}
-  body.logged-out .login-heading h2{font-size:25px}
+  body.login-mode .container{padding:20px 15px}
+  .login-card{padding:33px 24px 22px;border-radius:18px}
+  .login-title{font-size:27px}
 }
+
 </style>
 </head>
 
-<body class="logged-out">
+<body class="login-mode">
 
-<header>
+<header id="siteHeader">
   <div class="brand">
     <img class="brand-logo" src="logo%20original.jpg" alt="Master Computer Academy Logo">
     <div class="brand-copy">
@@ -435,25 +338,30 @@ body.logged-out .login-security{
 
 <div class="container">
 
-<a href="index.html" class="back-home" id="backHomeBtn">
-  ← Back to Home Page
-</a>
+<section id="loginSection" class="login-shell">
+  <div class="login-card">
+    <div class="mca-mark">MCA</div>
+    <p class="portal-kicker">BRANCH PORTAL</p>
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-subtitle">Sign in to access your branch dashboard</p>
 
-<section id="loginSection" class="box login-box">
-  <div class="login-heading">
-    <div class="mca-mark" aria-hidden="true">MCA</div>
-    <h2>Branch Login</h2>
-    <p>Sign in to access your branch dashboard</p>
+    <form id="loginForm">
+      <label for="email">Branch ID / Email Address</label>
+      <div class="field-wrap">
+        <span class="field-symbol" aria-hidden="true">@</span>
+        <input type="email" id="email" placeholder="Enter your Branch ID" autocomplete="username" required>
+      </div>
+      <label for="password">Password</label>
+      <div class="field-wrap">
+        <span class="field-symbol lock-symbol" aria-hidden="true">▣</span>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" id="loginBtn">Login to Dashboard <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="message" id="loginMessage" role="status" aria-live="polite"></p>
+    <a href="index.html" class="back-home" id="backHomeBtn">← Back to Home Page</a>
+    <div class="login-footnote"><span></span> Secure Branch Access</div>
   </div>
-  <form id="loginForm">
-    <label for="email">Registered Branch Email</label>
-    <input type="email" id="email" placeholder="Enter your branch email address" autocomplete="username" required>
-    <label for="password">Password</label>
-    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
-    <button type="submit" id="loginBtn">Login to Dashboard</button>
-  </form>
-  <p class="message" id="loginMessage"></p>
-  <p class="login-security">&#128274; &nbsp; Secure Branch Portal</p>
 </section>
 
 <section id="dashboard">
@@ -554,7 +462,7 @@ body.logged-out .login-security{
 </section>
 </div>
 
-<footer class="site-footer">
+<footer class="site-footer" id="siteFooter">
   <span>© 2026 Master Computer Academy. All Rights Reserved.</span>
   <span>Powered by Technology <strong>♥</strong></span>
 </footer>
@@ -578,28 +486,32 @@ const logoutBtn = document.getElementById("logoutBtn");
 const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
 const backHomeBtn = document.getElementById("backHomeBtn");
+const siteHeader = document.getElementById("siteHeader");
+const siteFooter = document.getElementById("siteFooter");
 
 let currentStudents = [];
 let editingStudentId = null;
 let currentBranchId = null;
 
 function showLogin(){
-document.body.classList.add("logged-out");
-document.body.classList.remove("logged-in");
-loginSection.style.display = "block";
-dashboard.style.display = "none";
-editSection.style.display = "none";
-logoutBtn.style.display = "none";
-backHomeBtn.style.display = "block";
+ document.body.classList.add("login-mode");
+ siteHeader.style.display = "none";
+ siteFooter.style.display = "none";
+ loginSection.style.display = "block";
+ dashboard.style.display = "none";
+ editSection.style.display = "none";
+ logoutBtn.style.display = "none";
+ backHomeBtn.style.display = "block";
 }
 
 function showDashboard(){
-document.body.classList.remove("logged-out");
-document.body.classList.add("logged-in");
-loginSection.style.display = "none";
-dashboard.style.display = "block";
-logoutBtn.style.display = "inline-block";
-backHomeBtn.style.display = "none";
+ document.body.classList.remove("login-mode");
+ siteHeader.style.display = "flex";
+ siteFooter.style.display = "flex";
+ loginSection.style.display = "none";
+ dashboard.style.display = "block";
+ logoutBtn.style.display = "inline-block";
+ backHomeBtn.style.display = "none";
 }
 
 function escapeHTML(value){
