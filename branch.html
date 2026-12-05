@@ -78,7 +78,12 @@ button{
 button:hover{background:#d92f35;transform:translateY(-1px);box-shadow:0 5px 12px rgba(217,47,53,.2)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .logout{background:#b92732}
-.container{max-width:1100px;margin:28px auto;padding:15px}
+.container{
+  width:100%;
+  max-width:none;
+  margin:20px auto;
+  padding:12px 2%;
+}
 .box{
   background:rgba(255,255,255,.97);
   padding:25px;
@@ -167,56 +172,71 @@ input:focus,textarea:focus{outline:none;border-color:#ef6a70;box-shadow:0 0 0 3p
 .card h3{font-size:15px;color:#59677c}
 .card p{font-size:28px;font-weight:bold;margin:10px 0;color:#d94349}
 .table-wrap{overflow-x:auto}
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+
 .table-wrap table{
   width:100%;
-  min-width:1450px;
+  min-width:1050px;
   table-layout:fixed;
   border-collapse:collapse;
 }
+
 .table-wrap th,
 .table-wrap td{
-  padding:12px 10px;
+  padding:10px 7px;
   border-bottom:1px solid #e5e9f0;
   text-align:left;
   vertical-align:middle;
   overflow-wrap:anywhere;
+  font-size:13px;
 }
-.table-wrap th{background:#fff0f0;color:#b52b35}
 
-/* Student table column widths */
+.table-wrap th{
+  background:#fff0f0;
+  color:#b52b35;
+  font-size:13px;
+}
+
+/* सभी 9 कॉलम की चौड़ाई */
 .table-wrap th:nth-child(1),
-.table-wrap td:nth-child(1){width:85px}
+.table-wrap td:nth-child(1){width:6%}
 
 .table-wrap th:nth-child(2),
-.table-wrap td:nth-child(2){width:170px}
+.table-wrap td:nth-child(2){width:12%}
 
 .table-wrap th:nth-child(3),
-.table-wrap td:nth-child(3){width:160px}
+.table-wrap td:nth-child(3){width:11%}
 
 .table-wrap th:nth-child(4),
-.table-wrap td:nth-child(4){width:130px}
+.table-wrap td:nth-child(4){width:9%}
 
 .table-wrap th:nth-child(5),
-.table-wrap td:nth-child(5){
-  width:270px;
-  white-space:normal;
-  line-height:1.45;
-}
+.table-wrap td:nth-child(5){width:16%}
 
 .table-wrap th:nth-child(6),
-.table-wrap td:nth-child(6){
-  width:260px;
-  white-space:normal;
-  line-height:1.45;
-}
+.table-wrap td:nth-child(6){width:16%}
 
 .table-wrap th:nth-child(7),
-.table-wrap td:nth-child(7){width:115px}
+.table-wrap td:nth-child(7){width:8%}
 
 .table-wrap th:nth-child(8),
-.table-wrap td:nth-child(8){width:160px}
+.table-wrap td:nth-child(8){width:12%}
 
 .table-wrap th:nth-child(9),
+.table-wrap td:nth-child(9){width:10%}
+
+.table-wrap td:nth-child(9){
+  white-space:nowrap;
+}
+
+.edit-btn{
+  background:#16834b;
+  padding:7px 10px;
+  white-space:nowrap;
+}
 .table-wrap td:nth-child(9){width:100px}
 
 .table-wrap td:nth-child(9){white-space:nowrap}
