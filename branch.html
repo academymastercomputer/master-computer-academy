@@ -8,41 +8,164 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#26334a}
-header{background:#142d55;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h2{margin:0;color:white}
-button{background:#1766a5;color:white;border:0;padding:11px 18px;border-radius:6px;cursor:pointer;font-weight:bold}
-button:hover{opacity:.9}
-button:disabled{opacity:.5;cursor:not-allowed}
-.logout{background:#d92332}
-.container{max-width:1100px;margin:30px auto;padding:15px}
-.box{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 12px #0001;margin-bottom:20px}
-.login-box{max-width:420px;margin:60px auto 30px}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 8% 48%,rgba(255,202,66,.13),transparent 22%),
+    radial-gradient(circle at 92% 55%,rgba(239,68,68,.08),transparent 24%),
+    #f7f7f9;
+  color:#303847;
+}
+header{
+  background:linear-gradient(110deg,#ef4444 0%,#f4515a 55%,#e83b45 100%);
+  color:white;
+  padding:16px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  box-shadow:0 5px 18px rgba(175,35,45,.18);
+  border-bottom:4px solid #ffca42;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-width:0;
+}
+.brand-logo{
+  width:88px;
+  height:78px;
+  object-fit:contain;
+  background:rgba(255,255,255,.96);
+  border-radius:12px;
+  padding:5px;
+}
+.brand-copy h1{
+  margin:0;
+  color:#fff;
+  font-size:clamp(21px,3vw,34px);
+  line-height:1.15;
+  letter-spacing:.4px;
+  font-weight:800;
+}
+.brand-tagline{
+  margin:6px 0 0;
+  color:#ffdf70;
+  font-size:clamp(12px,1.5vw,17px);
+  font-weight:800;
+  letter-spacing:2px;
+}
+.brand-note{
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  text-align:right;
+  line-height:1.5;
+}
+button{
+  background:#e53935;
+  color:white;
+  border:0;
+  padding:11px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+button:hover{background:#d92f35;transform:translateY(-1px);box-shadow:0 5px 12px rgba(217,47,53,.2)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.logout{background:#b92732}
+.container{max-width:1100px;margin:28px auto;padding:15px}
+.box{
+  background:rgba(255,255,255,.97);
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 12px 32px rgba(41,54,75,.09);
+  border:1px solid #f0dada;
+  margin-bottom:20px;
+}
+.login-box{
+  max-width:590px;
+  margin:18px auto 48px;
+  padding:30px 38px 28px;
+  border-top:4px solid #ef4444;
+}
+.login-heading{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding-bottom:20px;
+  margin-bottom:20px;
+  border-bottom:2px solid #f05a60;
+}
+.login-icon{
+  width:76px;
+  height:76px;
+  flex:0 0 76px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ff6269,#e53935);
+  color:#fff;
+  font-size:34px;
+  box-shadow:0 7px 16px rgba(229,57,53,.2);
+}
+.login-heading h2{margin:0;color:#263b62;font-size:clamp(25px,4vw,36px)}
+.login-heading p{margin:7px 0 0;color:#58657a;font-size:15px}
 
 /* Back to Home button */
 .back-home{
   display:block;
-  max-width:420px;
-  margin:25px auto -40px;
-  color:#d92332;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto;
+  padding:12px 25px;
+  color:white;
+  background:linear-gradient(110deg,#f4515a,#e53935);
+  border-radius:30px;
   font-weight:bold;
   text-decoration:none;
   font-size:15px;
+  box-shadow:0 6px 16px rgba(229,57,53,.2);
+  transition:transform .18s ease,box-shadow .18s ease;
 }
 .back-home:hover{
-  text-decoration:underline;
+  color:white;
+  text-decoration:none;
+  transform:translateY(-2px);
+  box-shadow:0 9px 20px rgba(229,57,53,.25);
 }
-
-h2{color:#173c68}
-label{display:block;margin-top:15px;font-weight:bold}
-input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-radius:6px}
-.login-box button{width:100%;margin-top:20px}
+h2{color:#d94349}
+label{display:block;margin-top:15px;font-weight:bold;color:#3f4a5d}
+input,textarea{
+  width:100%;
+  padding:13px 14px;
+  margin-top:7px;
+  border:1px solid #d5dbe5;
+  border-radius:9px;
+  background:#fff;
+  color:#303847;
+  font:inherit;
+}
+input:focus,textarea:focus{outline:none;border-color:#ef6a70;box-shadow:0 0 0 3px rgba(239,68,68,.10)}
+.login-box button[type="submit"]{
+  width:100%;
+  margin-top:22px;
+  padding:14px;
+  border-radius:10px;
+  font-size:17px;
+  background:linear-gradient(110deg,#f4515a,#e53935);
+  box-shadow:0 7px 15px rgba(229,57,53,.18);
+}
 .message{margin-top:15px;color:#d92332}
 .success{color:#16833b}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.card{background:white;padding:22px;border-radius:9px;box-shadow:0 3px 12px #0001;border-left:4px solid #1766a5}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001;border-left:4px solid #ef4444}
 .card h3{font-size:15px;color:#59677c}
-.card p{font-size:28px;font-weight:bold;margin:10px 0}
+.card p{font-size:28px;font-weight:bold;margin:10px 0;color:#d94349}
 .table-wrap{overflow-x:auto}
 .table-wrap table{
   width:100%;
@@ -58,7 +181,7 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
   vertical-align:middle;
   overflow-wrap:anywhere;
 }
-.table-wrap th{background:#eaf2fc;color:#173c68}
+.table-wrap th{background:#fff0f0;color:#b52b35}
 
 /* Student table column widths */
 .table-wrap th:nth-child(1),
@@ -104,14 +227,46 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 18px}
 .form-actions{margin-top:22px}
 #editMessage{margin-top:15px}
+.site-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 20px;
+  padding:18px 4%;
+  color:#fff;
+  background:linear-gradient(110deg,#e53935,#c92e38);
+  border-top:3px solid #ffca42;
+  font-size:14px;
+}
+.site-footer strong{color:#ffdf70;font-size:19px;margin-left:5px}
+@media(max-width:650px){
+  header{padding:13px 16px}
+  .brand{gap:11px}
+  .brand-logo{width:62px;height:60px}
+  .brand-note{display:none}
+  .brand-tagline{letter-spacing:1px}
+  .container{margin:18px auto;padding:12px}
+  .login-box{margin:16px auto 30px;padding:22px 18px}
+  .login-heading{gap:12px}
+  .login-icon{width:58px;height:58px;flex-basis:58px;font-size:27px}
+  .site-footer{padding:16px;text-align:center;justify-content:center}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>MASTER COMPUTER ACADEMY</h2>
-<button class="logout" id="logoutBtn" style="display:none">Logout</button>
+  <div class="brand">
+    <img class="brand-logo" src="logo%20original.jpg" alt="Master Computer Academy Logo">
+    <div class="brand-copy">
+      <h1>MASTER COMPUTER ACADEMY</h1>
+      <p class="brand-tagline">LEARN • PRACTICE • GROW</p>
+    </div>
+  </div>
+  <div class="brand-note">Computer Education<br>for a Better Future</div>
+  <button class="logout" id="logoutBtn" style="display:none">Logout</button>
 </header>
 
 <div class="container">
@@ -121,8 +276,13 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
 </a>
 
 <section id="loginSection" class="box login-box">
-<h2>Branch Login</h2>
-<p>Login to your Branch Dashboard</p>
+<div class="login-heading">
+  <div class="login-icon" aria-hidden="true">⌂</div>
+  <div>
+    <h2>Branch Login</h2>
+    <p>Login to your Branch Dashboard</p>
+  </div>
+</div>
 <form id="loginForm">
 <label>Email Address</label>
 <input type="email" id="email" required>
@@ -230,6 +390,11 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
 
 </section>
 </div>
+
+<footer class="site-footer">
+  <span>© 2026 Master Computer Academy. All Rights Reserved.</span>
+  <span>Powered by Technology <strong>♥</strong></span>
+</footer>
 
 <script>
 const SUPABASE_URL =
