@@ -191,7 +191,7 @@ tr:hover {
 }
 
 #studentTableWrap table {
-  min-width: 2060px;
+  min-width: 2170px;
   table-layout: fixed;
   border-spacing: 0;
 }
@@ -254,19 +254,25 @@ tr:hover {
   line-height: 1.4;
 }
 
+/* Student Type */
 #studentTableWrap th:nth-child(12),
 #studentTableWrap td:nth-child(12) { width: 115px; }
 
+/* Enrollment Number */
 #studentTableWrap th:nth-child(13),
-#studentTableWrap td:nth-child(13) { width: 90px; }
+#studentTableWrap td:nth-child(13) { width: 115px; }
+
+/* Registration Number */
+#studentTableWrap th:nth-child(14),
+#studentTableWrap td:nth-child(14) { width: 125px; }
 
 /* Status */
-#studentTableWrap th:nth-child(14),
-#studentTableWrap td:nth-child(14) { width: 90px; }
+#studentTableWrap th:nth-child(15),
+#studentTableWrap td:nth-child(15) { width: 90px; }
 
 /* Action */
-#studentTableWrap th:nth-child(15),
-#studentTableWrap td:nth-child(15) { width: 310px; }
+#studentTableWrap th:nth-child(16),
+#studentTableWrap td:nth-child(16) { width: 310px; }
 
 #studentList td:last-child {
   white-space: normal;
@@ -832,6 +838,7 @@ hr {
               <th>Branch Name</th>
               <th>Branch Code</th>
               <th>Course</th>
+              <th>Student Type</th>
               <th>Enrollment No.</th>
               <th>Registration No.</th>
               <th>Status</th>
@@ -1481,6 +1488,7 @@ async function loadStudents() {
       email,
       address,
       course_name,
+      student_type,
       status,
       photo_path,
       enrollment_no,
@@ -1501,6 +1509,7 @@ async function loadStudents() {
       email,
       address,
       course_name,
+      student_type,
       status,
       photo_path,
       enrollment_no,
@@ -1630,6 +1639,7 @@ async function loadStudents() {
       studentBranch?.name || "-",
       studentBranch?.code || "-",
       student.course_name,
+      student.student_type,
       student.enrollment_no,
       student.registration_no,
       student.status
@@ -1638,7 +1648,7 @@ async function loadStudents() {
       const td = document.createElement("td");
       td.textContent = value || "-";
 
-      if (index === 11) {
+      if (index === 12) {
         statusCell = td;
       }
 
@@ -1741,6 +1751,7 @@ async function loadStudents() {
         "\nBranch Name: " + (studentBranch?.name || "-") +
         "\nBranch Code: " + (studentBranch?.code || "-") +
         "\nCourse: " + (student.course_name || "") +
+        "\nStudent Type: " + (student.student_type || "Not Set") +
         "\nEnrollment No.: " + (student.enrollment_no || "") +
         "\nRegistration No.: " + (student.registration_no || "") +
         "\nStatus: " + (student.status || "");
@@ -1860,6 +1871,34 @@ async function loadStudents() {
       const emailInput = makeInput("Email", student.email);
       const courseInput = makeInput("Course", student.course_name);
 
+      const studentTypeLabel = document.createElement("label");
+      studentTypeLabel.textContent = "Student Type";
+      studentTypeLabel.style.display = "block";
+      studentTypeLabel.style.marginTop = "12px";
+
+      const studentTypeInput = document.createElement("select");
+      studentTypeInput.style.cssText = `
+        width:100%;
+        padding:9px;
+        box-sizing:border-box;
+        margin-top:5px;
+      `;
+
+      [
+        { value: "", label: "Select Student Type" },
+        { value: "Chargeable", label: "Chargeable" },
+        { value: "Free", label: "Free" }
+      ].forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        studentTypeInput.appendChild(option);
+      });
+
+      studentTypeInput.value = student.student_type || "";
+      box.appendChild(studentTypeLabel);
+      box.appendChild(studentTypeInput);
+
       const photoLabel = document.createElement("p");
       photoLabel.textContent = "Choose New Photo (Optional)";
       photoLabel.style.marginTop = "15px";
@@ -1918,8 +1957,9 @@ async function loadStudents() {
         const newMobile = mobileInput.value.trim();
         const newEmail = emailInput.value.trim();
         const newCourse = courseInput.value.trim();
+        const newStudentType = studentTypeInput.value;
 
-        if (!newName || !newFather || !newMobile || !newCourse) {
+        if (!newName || !newFather || !newMobile || !newCourse || !newStudentType) {
           alert("Please fill all required details.");
           return;
         }
@@ -1974,6 +2014,7 @@ async function loadStudents() {
             mobile: newMobile,
             email: newEmail,
             course_name: newCourse,
+            student_type: newStudentType,
             photo_path: newPhotoPath
           })
           .eq("id", student.id);
@@ -2168,6 +2209,7 @@ const exportColumns = [
   { key: "branch_name", label: "Branch Name" },
   { key: "branch_code", label: "Branch Code" },
   { key: "course_name", label: "Course" },
+  { key: "student_type", label: "Student Type" },
   { key: "enrollment_no", label: "Enrollment Number" },
   { key: "registration_no", label: "Registration Number" },
   { key: "status", label: "Status" }
@@ -2217,6 +2259,7 @@ async function getStudentExportRows() {
     "admission_date",
     "qualification",
     "course_name",
+    "student_type",
     "enrollment_no",
     "registration_no",
     "status",
@@ -2284,6 +2327,7 @@ async function getStudentExportRows() {
       branch_name: branch?.name || "",
       branch_code: branch?.code || "",
       course_name: student.course_name || "",
+      student_type: student.student_type || "",
       enrollment_no: student.enrollment_no || "",
       registration_no: student.registration_no || "",
       status: student.status || ""
