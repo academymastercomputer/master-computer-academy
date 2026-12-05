@@ -17,7 +17,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .logout{background:#d92332}
 .container{max-width:1100px;margin:30px auto;padding:15px}
 .box{background:white;padding:25px;border-radius:10px;box-shadow:0 3px 12px #0001;margin-bottom:20px}
-.login-box{max-width:420px;margin:60px auto}
+.login-box{max-width:420px;margin:60px auto 30px}
+
+/* Back to Home button */
+.back-home{
+  display:block;
+  max-width:420px;
+  margin:25px auto -40px;
+  color:#d92332;
+  font-weight:bold;
+  text-decoration:none;
+  font-size:15px;
+}
+.back-home:hover{
+  text-decoration:underline;
+}
+
 h2{color:#173c68}
 label{display:block;margin-top:15px;font-weight:bold}
 input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-radius:6px}
@@ -101,6 +116,10 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
 
 <div class="container">
 
+<a href="index.html" class="back-home" id="backHomeBtn">
+  ← Back to Home Page
+</a>
+
 <section id="loginSection" class="box login-box">
 <h2>Branch Login</h2>
 <p>Login to your Branch Dashboard</p>
@@ -143,7 +162,7 @@ input{width:100%;padding:12px;margin-top:7px;border:1px solid #ccd3df;border-rad
 <th>Address</th>
 <th>Course</th>
 <th>Status</th>
-<th>Registration Date</th>
+<th>Admission Date</th>
 <th>Action</th>
 </tr>
 </thead>
@@ -230,22 +249,25 @@ const editSection = document.getElementById("editSection");
 const logoutBtn = document.getElementById("logoutBtn");
 const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
+const backHomeBtn = document.getElementById("backHomeBtn");
 
 let currentStudents = [];
 let editingStudentId = null;
 let currentBranchId = null;
-  
+
 function showLogin(){
 loginSection.style.display = "block";
 dashboard.style.display = "none";
 editSection.style.display = "none";
 logoutBtn.style.display = "none";
+backHomeBtn.style.display = "block";
 }
 
 function showDashboard(){
 loginSection.style.display = "none";
 dashboard.style.display = "block";
 logoutBtn.style.display = "inline-block";
+backHomeBtn.style.display = "none";
 }
 
 function escapeHTML(value){
@@ -320,7 +342,7 @@ const {data,error} = await db
     address,
     course_name,
     qualification,
-     photo_path,
+    photo_path,
     status,
     admission_date,
     created_at
@@ -524,9 +546,11 @@ loginMessage.textContent = "";
 dashboardMessage.textContent = "";
 currentStudents = [];
 editingStudentId = null;
+currentBranchId = null;
 
 showLogin();
 });
+
 async function checkSession(){
 
   const {data,error} = await db.auth.getSession();
