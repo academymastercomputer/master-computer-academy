@@ -320,8 +320,9 @@ const {data,error} = await db
     address,
     course_name,
     qualification,
-    photo_path,
+     photo_path,
     status,
+    admission_date,
     created_at
   `)
   .eq("branch_id", currentBranchId)
@@ -378,9 +379,13 @@ ${s.photoUrl
 <td>${escapeHTML(s.address)}</td>
 <td>${escapeHTML(s.course_name)}</td>
 <td class="status">${escapeHTML(s.status)}</td>
-<td>${s.created_at
-?escapeHTML(new Date(s.created_at).toLocaleDateString("en-IN"))
-:"-"}</td>
+<td>${s.admission_date
+  ? escapeHTML(
+      /^\d{4}-\d{2}-\d{2}$/.test(String(s.admission_date))
+        ? String(s.admission_date).split("-").reverse().join("/")
+        : new Date(s.admission_date).toLocaleDateString("en-IN")
+    )
+  : "-"}</td>
 <td>
 <button class="edit-btn" data-edit-id="${escapeHTML(s.id)}">
 Edit
