@@ -252,10 +252,121 @@ input:focus,textarea:focus{outline:none;border-color:#ef6a70;box-shadow:0 0 0 3p
   .login-icon{width:58px;height:58px;flex-basis:58px;font-size:27px}
   .site-footer{padding:16px;text-align:center;justify-content:center}
 }
+
+
+/* Corporate Professional Login — visual layer only */
+body.logged-out{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:34px 18px;
+  background:
+    radial-gradient(circle at 8% 12%,rgba(239,68,68,.10),transparent 25%),
+    radial-gradient(circle at 92% 88%,rgba(255,202,66,.13),transparent 23%),
+    linear-gradient(135deg,#fff 0%,#f7f7f9 55%,#fff4f4 100%);
+}
+body.logged-out header,
+body.logged-out .site-footer{display:none}
+body.logged-out .container{
+  width:100%;
+  max-width:470px;
+  margin:0 auto;
+  padding:0;
+}
+body.logged-out .back-home{
+  margin:0 auto 22px;
+  padding:9px 18px;
+  color:#c8323b;
+  background:#fff;
+  border:1px solid #f0c9cc;
+  border-radius:9px;
+  box-shadow:0 4px 14px rgba(45,35,35,.05);
+  font-size:14px;
+}
+body.logged-out .back-home:hover{background:#fff7f7;color:#b92732}
+body.logged-out .login-box{
+  display:block !important;
+  width:100%;
+  max-width:470px;
+  margin:0 auto;
+  padding:38px 40px 34px;
+  background:rgba(255,255,255,.98);
+  border:1px solid #ece7e7;
+  border-top:4px solid #df4b53;
+  border-radius:18px;
+  box-shadow:0 22px 60px rgba(50,35,35,.10);
+}
+body.logged-out .login-heading{
+  justify-content:center;
+  text-align:left;
+  gap:16px;
+  padding-bottom:25px;
+  margin-bottom:24px;
+  border-bottom:1px solid #f0e5e5;
+}
+body.logged-out .mca-mark{
+  width:66px;
+  height:66px;
+  flex:0 0 66px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  color:#fff;
+  background:linear-gradient(145deg,#f16b70,#d83c46);
+  box-shadow:0 8px 18px rgba(216,60,70,.20);
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+body.logged-out .login-heading h2{
+  color:#30343b;
+  font-size:27px;
+  letter-spacing:-.4px;
+}
+body.logged-out .login-heading p{color:#858b96;font-size:14px;margin-top:5px}
+body.logged-out label{margin-top:17px;color:#454b55;font-size:14px}
+body.logged-out input{
+  height:49px;
+  padding:13px 15px;
+  margin-top:8px;
+  border:1px solid #e1e3e7;
+  border-radius:9px;
+  background:#fbfbfc;
+  font-size:15px;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+body.logged-out input:focus{
+  background:#fff;
+  border-color:#e36a70;
+  box-shadow:0 0 0 4px rgba(227,106,112,.10);
+}
+body.logged-out .login-box button[type="submit"]{
+  height:50px;
+  margin-top:27px;
+  border-radius:9px;
+  background:linear-gradient(100deg,#e85a62,#cf3540);
+  box-shadow:0 8px 18px rgba(207,53,64,.18);
+  font-size:15px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+body.logged-out .login-box button[type="submit"]:hover{
+  background:linear-gradient(100deg,#dc4b54,#bd2e39);
+}
+body.logged-out .message{font-size:14px;line-height:1.5}
+@media(max-width:520px){
+  body.logged-out{padding:22px 14px}
+  body.logged-out .login-box{padding:30px 22px 26px;border-radius:15px}
+  body.logged-out .login-heading{gap:13px;padding-bottom:21px}
+  body.logged-out .mca-mark{width:58px;height:58px;flex-basis:58px;font-size:19px}
+  body.logged-out .login-heading h2{font-size:23px}
+}
 </style>
 </head>
 
-<body>
+<body class="logged-out">
 
 <header>
   <div class="brand">
@@ -277,17 +388,17 @@ input:focus,textarea:focus{outline:none;border-color:#ef6a70;box-shadow:0 0 0 3p
 
 <section id="loginSection" class="box login-box">
 <div class="login-heading">
-  <div class="login-icon" aria-hidden="true">⌂</div>
+  <div class="mca-mark" aria-hidden="true">MCA</div>
   <div>
     <h2>Branch Login</h2>
-    <p>Login to your Branch Dashboard</p>
+    <p>Welcome back</p>
   </div>
 </div>
 <form id="loginForm">
-<label>Email Address</label>
-<input type="email" id="email" required>
+<label>Branch ID / Email</label>
+<input type="email" id="email" placeholder="Enter your branch login ID" autocomplete="username" required>
 <label>Password</label>
-<input type="password" id="password" required>
+<input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
 <button type="submit" id="loginBtn">Login</button>
 </form>
 <p class="message" id="loginMessage"></p>
@@ -421,6 +532,8 @@ let editingStudentId = null;
 let currentBranchId = null;
 
 function showLogin(){
+document.body.classList.add("logged-out");
+document.body.classList.remove("logged-in");
 loginSection.style.display = "block";
 dashboard.style.display = "none";
 editSection.style.display = "none";
@@ -429,6 +542,8 @@ backHomeBtn.style.display = "block";
 }
 
 function showDashboard(){
+document.body.classList.remove("logged-out");
+document.body.classList.add("logged-in");
 loginSection.style.display = "none";
 dashboard.style.display = "block";
 logoutBtn.style.display = "inline-block";
