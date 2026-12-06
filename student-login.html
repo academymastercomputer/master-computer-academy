@@ -4,515 +4,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Login - Master Computer Academy</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#292929}
+body{background:#f7f7f9}
+.page-wrapper{min-height:100vh;display:flex}
+
+/* LEFT: STUDENT WELCOME ARTWORK */
+.welcome-panel{
+  width:48%;min-height:100vh;position:relative;overflow:hidden;
+  background:#b90012;display:flex;align-items:stretch;justify-content:center
+}
+.welcome-art{
+  display:block;width:100%;height:100vh;min-height:720px;
+  object-fit:cover;object-position:center;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f7f7f9;
-  color: #292929;
-  min-height: 100vh;
+/* RIGHT: LOGIN */
+.login-panel{
+  width:52%;min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:78px 34px 36px;background:#fff
+}
+.home-link{
+  position:absolute;top:25px;right:30px;text-decoration:none;
+  color:#b90012;font-size:14px;font-weight:bold;
+  border:1px solid #f0c8c8;border-radius:30px;padding:10px 15px;
+  transition:.2s
+}
+.home-link:hover{background:#fff1f1}
+.login-card{
+  width:100%;max-width:455px;background:#fff;padding:38px 36px;
+  border:1px solid #eee;border-radius:20px;
+  box-shadow:0 12px 40px rgba(40,20,20,.10)
+}
+.card-icon{
+  width:66px;height:66px;border-radius:50%;background:#b90012;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;margin:0 auto 15px
+}
+.login-card h1{
+  margin:0 0 10px;text-align:center;color:#b90012;font-size:31px
+}
+.subtitle{
+  margin:0 auto 26px;text-align:center;color:#626773;
+  font-size:15px;line-height:1.65;max-width:360px
+}
+.heading-line{
+  height:3px;width:100%;background:#eee;border-radius:4px;
+  margin:0 0 27px;position:relative
+}
+.heading-line:after{
+  content:"";position:absolute;left:40%;width:20%;height:3px;
+  background:#c90016;border-radius:4px
+}
+label{display:block;font-size:14px;font-weight:bold;margin:0 0 9px;color:#303030}
+.input-group{position:relative;margin-bottom:21px}
+.input-group input{
+  width:100%;padding:15px 62px 15px 15px;border:1px solid #d7d9df;
+  border-radius:10px;font-size:15px;outline:none;background:#fff;color:#292929;
+  transition:.2s
+}
+.input-group input:focus{
+  border-color:#c90016;box-shadow:0 0 0 3px rgba(201,0,22,.09)
+}
+.input-group input::placeholder{color:#9a9da5}
+.password-toggle{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:#b90012;font-size:12px;
+  font-weight:bold;cursor:pointer;padding:8px
+}
+.submit-btn{
+  width:100%;padding:16px 14px;border:0;border-radius:10px;
+  background:#c90016;color:#fff;font-size:16px;font-weight:bold;
+  cursor:pointer;transition:.2s;margin-top:4px;
+  box-shadow:0 5px 12px rgba(185,0,18,.17)
+}
+.submit-btn:hover{background:#a90012;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.security{
+  background:#fff7df;color:#665000;border:1px solid #ffdf7d;
+  padding:13px;border-radius:10px;text-align:center;font-size:13px;
+  line-height:1.55;margin-top:22px
+}
+.contact{text-align:center;color:#666;font-size:13px;line-height:1.8;margin-top:20px}
+.contact strong,.contact a{color:#b90012;font-weight:bold;text-decoration:none}
+#studentMessage{
+  margin-top:15px;padding:12px;border-radius:8px;font-size:13px;
+  text-align:center;background:#fff0f0;line-height:1.5
+}
+footer{
+  background:#b90012;color:#fff;text-align:center;padding:13px 16px;
+  font-size:12px;line-height:1.5
 }
 
-/* MAIN SPLIT SCREEN */
-
-.page-wrapper {
-  min-height: 100vh;
-  display: flex;
+/* FIRST-LOGIN PASSWORD CHANGE */
+#loginCard.password-change-card{max-width:455px}
+.password-note{
+  background:#fff7df;border:1px solid #ffdf7d;color:#665000;
+  border-radius:9px;padding:11px;font-size:13px;line-height:1.5;
+  margin-bottom:20px;text-align:center
 }
 
-/* LEFT PANEL */
-
-.welcome-panel {
-  width: 48%;
-  min-height: 100vh;
-  background: linear-gradient(145deg, #d92332, #a91827);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 55px 45px;
-  position: relative;
-  overflow: hidden;
+/* RESPONSIVE */
+@media(max-width:900px){
+  .login-card{padding:32px 26px}
+  .login-card h1{font-size:28px}
+  .welcome-art{object-position:center}
 }
-
-.welcome-panel::before,
-.welcome-panel::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(255,255,255,0.13);
-  border-radius: 50%;
+@media(max-width:680px){
+  .page-wrapper{flex-direction:column}
+  .welcome-panel{width:100%;min-height:0;height:auto}
+  .welcome-art{width:100%;height:auto;min-height:0;max-height:590px;object-fit:cover}
+  .login-panel{width:100%;min-height:auto;padding:78px 18px 35px}
+  .home-link{top:20px;right:18px}
+  .login-card{max-width:470px;padding:30px 23px}
+  .login-card h1{font-size:27px}
 }
-
-.welcome-panel::before {
-  width: 420px;
-  height: 420px;
-  top: -170px;
-  left: -170px;
-}
-
-.welcome-panel::after {
-  width: 350px;
-  height: 350px;
-  bottom: -150px;
-  right: -130px;
-}
-
-.welcome-content {
-  max-width: 490px;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-}
-
-.brand-logo {
-  width: 125px;
-  height: 125px;
-  background: #fff;
-  border-radius: 18px;
-  padding: 10px;
-  object-fit: contain;
-  margin-bottom: 28px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-}
-
-.brand-name {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-}
-
-.brand-tagline {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #ffe3a0;
-  font-weight: bold;
-}
-
-.welcome-content h1 {
-  font-size: 43px;
-  line-height: 1.18;
-  margin: 55px 0 18px;
-}
-
-.welcome-content h1 span {
-  color: #ffdb70;
-}
-
-.welcome-description {
-  font-size: 16px;
-  line-height: 1.8;
-  color: rgba(255,255,255,0.88);
-  max-width: 420px;
-}
-
-.welcome-features {
-  margin-top: 35px;
-  display: grid;
-  gap: 16px;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 14px;
-  color: #fff;
-}
-
-.feature-icon {
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
-  background: rgba(255,255,255,0.16);
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-}
-
-.left-bottom {
-  margin-top: 55px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.72);
-}
-
-/* RIGHT PANEL */
-
-.login-panel {
-  width: 52%;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 45px 25px;
-  background: #f7f7f9;
-  position: relative;
-}
-
-.home-link {
-  position: absolute;
-  top: 28px;
-  right: 35px;
-  text-decoration: none;
-  color: #c62828;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.home-link:hover {
-  text-decoration: underline;
-}
-
-.login-card {
-  background: #fff;
-  width: 100%;
-  max-width: 440px;
-  padding: 42px 38px;
-  border-radius: 17px;
-  box-shadow: 0 12px 45px rgba(0,0,0,0.07);
-  border: 1px solid #eeeeee;
-}
-
-.card-icon {
-  width: 65px;
-  height: 65px;
-  background: #fff0f0;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  margin-bottom: 22px;
-}
-
-.login-card h2 {
-  color: #c62828;
-  font-size: 29px;
-  margin: 0 0 9px;
-}
-
-.subtitle {
-  color: #777;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0 0 30px;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 9px;
-  font-size: 14px;
-  color: #333;
-}
-
-.input-group {
-  position: relative;
-  margin-bottom: 21px;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 15px 48px 15px 15px;
-  border: 1px solid #dedede;
-  border-radius: 9px;
-  font-size: 15px;
-  outline: none;
-  background: #fff;
-  color: #333;
-  transition: 0.2s;
-}
-
-.input-group input:focus {
-  border-color: #d92332;
-  box-shadow: 0 0 0 3px rgba(217,35,50,0.09);
-}
-
-.input-group input::placeholder {
-  color: #aaa;
-}
-
-.password-toggle {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: auto;
-  padding: 5px;
-  background: transparent;
-  color: #777;
-  border: none;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.password-toggle:hover {
-  background: transparent;
-  color: #c62828;
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 15px;
-  background: #c62828;
-  color: #fff;
-  border: none;
-  border-radius: 9px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-  margin-top: 5px;
-}
-
-.submit-btn:hover {
-  background: #a51f1f;
-  transform: translateY(-1px);
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.security {
-  background: #fff9e9;
-  color: #806000;
-  border: 1px solid #ffe5a1;
-  padding: 13px;
-  border-radius: 9px;
-  text-align: center;
-  font-size: 12px;
-  margin-top: 22px;
-  line-height: 1.6;
-}
-
-.contact {
-  text-align: center;
-  color: #777;
-  font-size: 13px;
-  line-height: 1.8;
-  margin-top: 24px;
-}
-
-.contact strong {
-  color: #c62828;
-}
-
-.contact a {
-  color: inherit;
-  text-decoration: none;
-}
-
-#studentMessage {
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 13px;
-  text-align: center;
-  background: #fff1f1;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 15px;
-  color: #888;
-  font-size: 12px;
-  background: #f7f7f9;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 850px) {
-  .welcome-panel {
-    width: 42%;
-    padding: 35px 25px;
-  }
-
-  .login-panel {
-    width: 58%;
-  }
-
-  .welcome-content h1 {
-    font-size: 34px;
-  }
-
-  .brand-name {
-    font-size: 20px;
-  }
-
-  .login-card {
-    padding: 35px 25px;
-  }
-}
-
-@media(max-width: 650px) {
-  .page-wrapper {
-    flex-direction: column;
-  }
-
-  .welcome-panel {
-    width: 100%;
-    min-height: auto;
-    padding: 32px 24px;
-  }
-
-  .welcome-content {
-    text-align: center;
-  }
-
-  .brand-logo {
-    width: 85px;
-    height: 85px;
-    margin-bottom: 15px;
-  }
-
-  .brand-name {
-    font-size: 21px;
-  }
-
-  .welcome-content h1 {
-    font-size: 29px;
-    margin: 25px 0 10px;
-  }
-
-  .welcome-description {
-    font-size: 13px;
-    margin: auto;
-  }
-
-  .welcome-features {
-    display: none;
-  }
-
-  .left-bottom {
-    margin-top: 20px;
-  }
-
-  .login-panel {
-    width: 100%;
-    min-height: auto;
-    padding: 65px 18px 35px;
-  }
-
-  .home-link {
-    top: 22px;
-    right: 22px;
-  }
-
-  .login-card {
-    max-width: 440px;
-    padding: 30px 23px;
-  }
-
-  .login-card h2 {
-    font-size: 25px;
-  }
-}
-
-@media(max-width: 380px) {
-  .welcome-panel {
-    padding: 25px 17px;
-  }
-
-  .login-card {
-    padding: 27px 18px;
-  }
+@media(max-width:390px){
+  .login-card{padding:26px 18px}
+  .login-card h1{font-size:25px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="page-wrapper">
 
-  <!-- LEFT WELCOME PANEL -->
-
-  <section class="welcome-panel">
-
-    <div class="welcome-content">
-
-      <img
-        src="logo original.jpg"
-        alt="Master Computer Academy Logo"
-        class="brand-logo"
-        onerror="this.style.display='none'"
-      >
-
-      <div class="brand-name">MASTER COMPUTER ACADEMY</div>
-      <div class="brand-tagline">LEARN • PRACTICE • GROW</div>
-
-      <h1>
-        Welcome to<br>
-        <span>MCA Student Portal!</span>
-      </h1>
-
-      <p class="welcome-description">
-        Your learning journey starts here. Access your student
-        profile, study materials, certificates and important
-        academy updates — all in one place.
-      </p>
-
-      <div class="welcome-features">
-
-        <div class="feature">
-          <div class="feature-icon">🎓</div>
-          <span>Access your student profile</span>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">📚</div>
-          <span>Explore your study materials</span>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">🏆</div>
-          <span>Download your certificates</span>
-        </div>
-
-      </div>
-
-      <div class="left-bottom">
-        Learn Today, Lead Tomorrow.
-      </div>
-
-    </div>
-
+  <section class="welcome-panel" aria-label="Student portal welcome">
+    <img
+      class="welcome-art"
+      src="student-portal-welcome-panel.png"
+      alt="Welcome to Master Computer Academy Students Portal. Learn, Grow, Achieve, Repeat."
+    >
   </section>
 
-
-  <!-- RIGHT LOGIN PANEL -->
-
-  <section class="login-panel">
-
+  <main class="login-panel">
     <a href="index.html" class="home-link">← Back to Home</a>
 
     <div class="login-card" id="loginCard">
-
-      <div class="card-icon">🎓</div>
-
-      <h2>Student Login</h2>
-
-      <p class="subtitle">
-        Enter your Login ID and password to access your Student Portal.
-      </p>
+      <div class="card-icon" aria-hidden="true">🎓</div>
+      <h1>Student Login</h1>
+      <p class="subtitle">Enter your Login ID and password to access your Student Portal.</p>
+      <div class="heading-line"></div>
 
       <form id="studentLoginForm">
-
         <label for="registrationNo">Login ID</label>
-
         <div class="input-group">
           <input
             type="text"
@@ -524,7 +163,6 @@ footer {
         </div>
 
         <label for="password">Password</label>
-
         <div class="input-group">
           <input
             type="password"
@@ -533,60 +171,34 @@ footer {
             required
             autocomplete="current-password"
           >
-
-          <button
-            type="button"
-            class="password-toggle"
-            onclick="togglePassword('password', this)"
-          >SHOW</button>
+          <button type="button" class="password-toggle" onclick="togglePassword('password', this)">SHOW</button>
         </div>
 
-        <button type="submit" class="submit-btn">
-          Login to Student Portal →
-        </button>
-
+        <button type="submit" class="submit-btn">Login to Student Portal&nbsp; →</button>
       </form>
 
-      <div class="security">
-        🔒 Your information is safe with Master Computer Academy.
-      </div>
-
+      <div class="security">🔒 Your information is safe with Master Computer Academy.</div>
       <div class="contact">
         Need help with login?<br>
         Contact: <strong><a href="tel:9571944905">9571944905</a></strong>
       </div>
-
     </div>
-
-  </section>
-
+  </main>
 </div>
 
-<footer>
-  © 2026 Master Computer Academy. All Rights Reserved.
-</footer>
-
+<footer>© 2026 Master Computer Academy. All Rights Reserved. &nbsp; | &nbsp; Learn Today, Lead Tomorrow.</footer>
 
 <script>
 const SUPABASE_URL = "https://qzzrmmefdpckwblicaod.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYQJJxfMdg_R_5b-596";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const form = document.getElementById("studentLoginForm");
 const loginCard = document.getElementById("loginCard");
 
-
-/* SHOW / HIDE PASSWORD */
-
 function togglePassword(inputId, button) {
   const input = document.getElementById(inputId);
-
   if (!input) return;
-
   if (input.type === "password") {
     input.type = "text";
     button.textContent = "HIDE";
@@ -596,269 +208,152 @@ function togglePassword(inputId, button) {
   }
 }
 
-
-/* DISPLAY LOGIN MESSAGE */
-
 function showMessage(message, color = "#b00020") {
   let box = document.getElementById("studentMessage");
-
   if (!box) {
     box = document.createElement("div");
     box.id = "studentMessage";
     form.appendChild(box);
   }
-
   box.style.color = color;
   box.textContent = message;
 }
 
-
-/* FIRST LOGIN PASSWORD CHANGE */
-
 function showPasswordChange() {
-
+  loginCard.classList.add("password-change-card");
   loginCard.innerHTML = `
-    <div class="card-icon">🔐</div>
-
-    <h2>Change Your Password</h2>
-
-    <p class="subtitle">
-      For your security, please create your personal password.
-    </p>
+    <div class="card-icon" aria-hidden="true">🔐</div>
+    <h1>Change Your Password</h1>
+    <p class="subtitle">For your security, please create your personal password.</p>
+    <div class="password-note">Your temporary password has been used. Please set a new password to continue to your Student Portal.</div>
 
     <form id="changePasswordForm">
-
       <label for="newPassword">New Password</label>
-
       <div class="input-group">
-        <input
-          id="newPassword"
-          type="password"
-          placeholder="Enter new password"
-          minlength="8"
-          required
-          autocomplete="new-password"
-        >
-
-        <button
-          type="button"
-          class="password-toggle"
-          onclick="togglePassword('newPassword', this)"
-        >SHOW</button>
+        <input id="newPassword" type="password" placeholder="Enter new password" minlength="8" required autocomplete="new-password">
+        <button type="button" class="password-toggle" onclick="togglePassword('newPassword', this)">SHOW</button>
       </div>
 
       <label for="confirmPassword">Confirm New Password</label>
-
       <div class="input-group">
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm new password"
-          minlength="8"
-          required
-          autocomplete="new-password"
-        >
-
-        <button
-          type="button"
-          class="password-toggle"
-          onclick="togglePassword('confirmPassword', this)"
-        >SHOW</button>
+        <input id="confirmPassword" type="password" placeholder="Confirm new password" minlength="8" required autocomplete="new-password">
+        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">SHOW</button>
       </div>
 
-      <button type="submit" class="submit-btn">
-        Save New Password
-      </button>
-
-      <p id="passwordMessage"
-        style="margin-top:15px;text-align:center;font-size:14px;line-height:1.5;">
-      </p>
-
+      <button type="submit" class="submit-btn">Save New Password</button>
+      <p id="passwordMessage" style="margin-top:14px;text-align:center;font-size:14px;line-height:1.5;"></p>
     </form>
   `;
 
+  document.getElementById("changePasswordForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  document.getElementById("changePasswordForm")
-    .addEventListener("submit", async function(event) {
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const message = document.getElementById("passwordMessage");
+    const button = this.querySelector(".submit-btn");
 
-      event.preventDefault();
+    if (newPassword.length < 8) {
+      message.style.color = "#b00020";
+      message.textContent = "Password must be at least 8 characters.";
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      message.style.color = "#b00020";
+      message.textContent = "Passwords do not match.";
+      return;
+    }
 
-      const newPassword =
-        document.getElementById("newPassword").value;
+    button.disabled = true;
+    button.textContent = "Please wait...";
+    message.textContent = "";
 
-      const confirmPassword =
-        document.getElementById("confirmPassword").value;
+    try {
+      const { data: sessionData } = await db.auth.getSession();
+      const session = sessionData.session;
+      if (!session) throw new Error("Session expired. Please login again.");
 
-      const message =
-        document.getElementById("passwordMessage");
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/student-login-management`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({
+          action: "complete_password_change",
+          new_password: newPassword
+        })
+      });
 
-      const button = this.querySelector(".submit-btn");
-
-
-      if (newPassword.length < 8) {
-        message.style.color = "#b00020";
-        message.textContent =
-          "Password must be at least 8 characters.";
-        return;
+      const result = await response.json();
+      if (!response.ok || result.error) {
+        throw new Error(result.error || "Password change failed.");
       }
 
-      if (newPassword !== confirmPassword) {
-        message.style.color = "#b00020";
-        message.textContent = "Passwords do not match.";
-        return;
-      }
+      message.style.color = "#247443";
+      message.textContent = "Password changed successfully!";
+      setTimeout(() => {
+        window.location.href = "student-dashboard.html";
+      }, 1000);
 
-
-      button.disabled = true;
-      button.textContent = "Please wait...";
-      message.textContent = "";
-
-
-      try {
-
-        const { data: sessionData } =
-          await db.auth.getSession();
-
-        const session = sessionData.session;
-
-        if (!session) {
-          throw new Error("Session expired. Please login again.");
-        }
-
-
-        const response = await fetch(
-          `${SUPABASE_URL}/functions/v1/student-login-management`,
-          {
-            method: "POST",
-
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": SUPABASE_KEY,
-              "Authorization": `Bearer ${session.access_token}`
-            },
-
-            body: JSON.stringify({
-              action: "complete_password_change",
-              new_password: newPassword
-            })
-          }
-        );
-
-
-        const result = await response.json();
-
-        if (!response.ok || result.error) {
-          throw new Error(
-            result.error || "Password change failed."
-          );
-        }
-
-
-        message.style.color = "#247443";
-        message.textContent =
-          "Password changed successfully!";
-
-
-        setTimeout(() => {
-          window.location.href = "student-dashboard.html";
-        }, 1000);
-
-
-      } catch (error) {
-
-        message.style.color = "#b00020";
-        message.textContent = error.message;
-
-        button.disabled = false;
-        button.textContent = "Save New Password";
-
-      }
-
-    });
-
+    } catch (error) {
+      message.style.color = "#b00020";
+      message.textContent = error.message;
+      button.disabled = false;
+      button.textContent = "Save New Password";
+    }
+  });
 }
 
-
-/* STUDENT LOGIN */
-
 form.addEventListener("submit", async function(event) {
-
   event.preventDefault();
 
-  const registrationNo =
-    document.getElementById("registrationNo").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
+  const registrationNo = document.getElementById("registrationNo").value.trim();
+  const password = document.getElementById("password").value;
   const button = form.querySelector(".submit-btn");
 
   button.disabled = true;
   button.textContent = "Please wait...";
 
-
   try {
-
-    const resolveResponse = await fetch(
-      `${SUPABASE_URL}/functions/v1/student-login-management`,
-      {
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-
-        body: JSON.stringify({
-          action: "resolve_login",
-          registration_no: registrationNo
-        })
-      }
-    );
-
+    const resolveResponse = await fetch(`${SUPABASE_URL}/functions/v1/student-login-management`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action: "resolve_login",
+        registration_no: registrationNo
+      })
+    });
 
     const resolved = await resolveResponse.json();
-
     if (!resolveResponse.ok || resolved.error) {
-      throw new Error(
-        resolved.error || "Student login not found."
-      );
+      throw new Error(resolved.error || "Student login not found.");
     }
 
-
-    const { data, error } =
-      await db.auth.signInWithPassword({
-        email: resolved.email,
-        password: password
-      });
-
+    const { data, error } = await db.auth.signInWithPassword({
+      email: resolved.email,
+      password: password
+    });
     if (error) throw error;
 
-
-    const mustChange =
-      data.user?.app_metadata?.must_change_password === true;
-
-
+    const mustChange = data.user?.app_metadata?.must_change_password === true;
     if (mustChange) {
       showPasswordChange();
       return;
     }
 
-
     window.location.href = "student-dashboard.html";
 
-
   } catch (error) {
-
     showMessage(error.message);
-
     button.disabled = false;
     button.textContent = "Login to Student Portal →";
-
   }
-
 });
 </script>
-
 </body>
 </html>
