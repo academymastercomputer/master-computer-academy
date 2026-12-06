@@ -513,6 +513,8 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
 .nav-item{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:9px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;transition:.18s}
 .nav-item:hover,.nav-item.active{background:#ffca42;color:#a51b25}
 .nav-icon{width:19px;text-align:center;font-size:18px}
+.sidebar-logout{display:block;width:100%;margin:18px 0 0;padding:11px 14px;border:1px solid rgba(255,255,255,.45);border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;text-align:left;cursor:pointer}
+.sidebar-logout:hover{background:rgba(255,255,255,.22)}
 .sidebar-bottom{margin-top:auto;padding:20px 10px 5px;border-top:1px solid rgba(255,255,255,.2)}
 .sidebar-logout{display:block;width:100%;margin:0 0 16px;padding:11px 14px;background:#ffca42;color:#941923;border:1px solid rgba(255,255,255,.22);border-radius:9px;font-size:13px;font-weight:800;text-align:left}
 .sidebar-logout:hover{background:#ffe08a;color:#84141d}
@@ -596,6 +598,16 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
 .dashboard-footer b{color:#d92332}
 #dashboard,#loginSection,#editSection{display:none}
 #editSection{display:none}
+.student-management-page{display:none}
+body.students-view #dashboardHome,
+body.students-view #branchReports,
+body.students-view .overview-cards,
+body.students-view .quick-heading,
+body.students-view .quick-actions,
+body.students-view .content-grid{display:none !important}
+body.students-view .student-management-page{display:block}
+body:not(.students-view) .student-management-page{display:none}
+
 @media(max-width:1100px){
  .dashboard-layout{grid-template-columns:220px minmax(0,1fr)}
  .dashboard-main{padding:20px 19px 0}
@@ -790,23 +802,6 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
     </div>
 
     <div class="content-grid">
-      <section class="content-panel students-panel" id="studentManagement">
-        <div class="panel-heading">
-          <div><span class="section-kicker">LATEST RECORDS</span><h2>Student Registrations</h2></div>
-          <span class="panel-tag">Branch Students</span>
-        </div>
-        <p class="dashboard-message" id="dashboardMessage" role="status"></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr>
-              <th>Photo</th><th>Student Name</th><th>Father Name</th><th>Mobile</th>
-              <th>Address</th><th>Course</th><th>Status</th><th>Admission Date</th><th>Action</th>
-            </tr></thead>
-            <tbody id="studentRows"><tr><td colspan="9">Loading...</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
       <aside class="right-panels">
         <section class="content-panel side-panel" id="branchNotices">
           <div class="panel-heading"><div><span class="section-kicker">STAY INFORMED</span><h2>Latest Notices</h2></div><span class="notice-symbol">✧</span></div>
@@ -822,6 +817,29 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
         </section>
       </aside>
     </div>
+
+    <section class="student-management-page" id="studentManagement">
+      <div class="section-heading">
+        <div><span class="section-kicker">BRANCH RECORDS</span><h2>Student Management</h2></div>
+        <button class="refresh-btn" type="button" onclick="loadStudents()">↻ &nbsp;Refresh Students</button>
+      </div>
+      <section class="content-panel students-panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">ALL REGISTERED STUDENTS</span><h2>Student Records</h2></div>
+          <span class="panel-tag">Branch Students</span>
+        </div>
+        <p class="dashboard-message" id="dashboardMessage" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Photo</th><th>Student Name</th><th>Father Name</th><th>Mobile</th>
+              <th>Address</th><th>Course</th><th>Status</th><th>Admission Date</th><th>Action</th>
+            </tr></thead>
+            <tbody id="studentRows"><tr><td colspan="9">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
 
     <section id="editSection" class="content-panel edit-panel">
       <div class="panel-heading"><div><span class="section-kicker">UPDATE RECORD</span><h2>Edit Student Details</h2></div></div>
@@ -888,7 +906,7 @@ function showLogin(){
 }
 
 function showDashboard(){
- document.body.classList.remove("login-mode");
+ document.body.classList.remove("login-mode","students-view");
  siteHeader.style.display = "flex";
  siteFooter.style.display = "flex";
  loginSection.style.display = "none";
@@ -1207,6 +1225,8 @@ document.getElementById("editMessage").textContent = "";
 editSection.style.display = "none";
 });
 
+document.getElementById("sidebarLogoutBtn").addEventListener("click",()=>logoutBtn.click());
+
 logoutBtn.addEventListener("click",async function(){
 
 const {error} = await db.auth.signOut();
@@ -1265,11 +1285,25 @@ async function checkSession(){
 }
 
 
+function showDashboardView(view){
+  document.body.classList.toggle("students-view", view === "students");
+  document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>item.classList.remove("active"));
+  const active = document.querySelector(view === "students" ? '.sidebar-nav a[href="#studentManagement"]' : '.sidebar-nav a[href="#dashboardHome"]');
+  if(active) active.classList.add("active");
+  if(view === "students") document.getElementById("studentManagement").scrollIntoView({behavior:"smooth",block:"start"});
+  else window.scrollTo({top:0,behavior:"smooth"});
+}
+
 document.querySelectorAll(".sidebar-nav .nav-item").forEach(link=>{
-  link.addEventListener("click",function(){
-    document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>item.classList.remove("active"));
-    this.classList.add("active");
+  link.addEventListener("click",function(event){
+    event.preventDefault();
+    if(this.getAttribute("href") === "#studentManagement") showDashboardView("students");
+    else showDashboardView("dashboard");
   });
+});
+
+document.querySelectorAll('.quick-action[href="#studentManagement"]').forEach(link=>{
+  link.addEventListener("click",function(event){event.preventDefault();showDashboardView("students");});
 });
 
 checkSession();
