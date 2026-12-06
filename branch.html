@@ -514,6 +514,8 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
 .nav-item:hover,.nav-item.active{background:#ffca42;color:#a51b25}
 .nav-icon{width:19px;text-align:center;font-size:18px}
 .sidebar-bottom{margin-top:auto;padding:20px 10px 5px;border-top:1px solid rgba(255,255,255,.2)}
+.sidebar-logout{display:block;width:100%;margin:0 0 16px;padding:11px 14px;background:#ffca42;color:#941923;border:1px solid rgba(255,255,255,.22);border-radius:9px;font-size:13px;font-weight:800;text-align:left}
+.sidebar-logout:hover{background:#ffe08a;color:#84141d}
 .sidebar-bottom p{margin:0 0 8px;color:#fff;font-size:13px;font-weight:700}
 .sidebar-bottom span{font-size:9px;letter-spacing:1.4px;color:#ffdf70;font-weight:800}
 .dashboard-main{min-width:0;padding:24px 30px 0}
@@ -610,7 +612,7 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
  .sidebar-greeting h2{font-size:19px}
  .sidebar-nav{display:flex;overflow-x:auto;padding-bottom:4px}
  .nav-item{flex:0 0 auto;padding:9px 11px;font-size:11px}
- .sidebar-bottom{display:none}
+ .sidebar-bottom{display:block;margin-top:12px;padding:12px 5px 4px}
  .dashboard-main{padding:15px 12px 0}
  .dashboard-topbar{align-items:flex-start;flex-direction:column;margin-bottom:15px}
  .dashboard-topbar h1{font-size:22px}
@@ -719,6 +721,7 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
       <a class="nav-item" href="#branchProfile"><span class="nav-icon">◉</span>Branch Profile</a>
     </nav>
     <div class="sidebar-bottom">
+      <button class="sidebar-logout" type="button" onclick="document.getElementById('logoutBtn').click()">↪ &nbsp; Logout</button>
       <p>Learn. Grow. Achieve. Repeat.</p>
       <span>LEARN • PRACTICE • GROW</span>
     </div>
@@ -889,7 +892,7 @@ function showDashboard(){
  siteHeader.style.display = "flex";
  siteFooter.style.display = "flex";
  loginSection.style.display = "none";
- dashboard.style.display = "block";
+ dashboard.style.display = "grid";
  logoutBtn.style.display = "inline-block";
  backHomeBtn.style.display = "none";
 }
