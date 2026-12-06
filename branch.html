@@ -493,6 +493,149 @@ body.login-mode .container{
   .login-card .field-wrap{margin-bottom:12px}
   .login-options{margin:15px 0 22px}
 }
+
+/* ===== MCA Branch Dashboard — approved red / white / yellow design ===== */
+body:not(.login-mode){background:#f5f6f8;color:#303747}
+body:not(.login-mode) .container{margin:0;padding:0;width:100%;max-width:none}
+body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none!important}
+.dashboard-layout{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}
+.dashboard-sidebar{position:sticky;top:0;height:100vh;min-height:650px;padding:25px 17px 20px;background:linear-gradient(165deg,#e5222b 0%,#c91524 100%);color:#fff;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 25px;border-bottom:1px solid rgba(255,255,255,.2)}
+.sidebar-mark{width:43px;height:43px;border-radius:12px;background:#ffca42;color:#a91c25;display:grid;place-items:center;font-size:15px;font-weight:900;letter-spacing:-1px}
+.sidebar-brand strong,.sidebar-brand span{display:block;font-size:11px;letter-spacing:.7px}
+.sidebar-brand span{margin-top:4px;color:#ffdf70;font-weight:800;letter-spacing:2px}
+.sidebar-greeting{padding:27px 10px 21px}
+.greeting-label,.topbar-eyebrow,.section-kicker,.welcome-kicker{font-size:10px;letter-spacing:1.8px;font-weight:800}
+.greeting-label{color:#ffdf70}
+.sidebar-greeting h2{margin:9px 0 5px;color:#fff;font-size:23px}
+.sidebar-greeting p{margin:0;color:#ffe5e5;font-size:12px}
+.sidebar-nav{display:grid;gap:7px}
+.nav-item{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:9px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;transition:.18s}
+.nav-item:hover,.nav-item.active{background:#ffca42;color:#a51b25}
+.nav-icon{width:19px;text-align:center;font-size:18px}
+.sidebar-bottom{margin-top:auto;padding:20px 10px 5px;border-top:1px solid rgba(255,255,255,.2)}
+.sidebar-bottom p{margin:0 0 8px;color:#fff;font-size:13px;font-weight:700}
+.sidebar-bottom span{font-size:9px;letter-spacing:1.4px;color:#ffdf70;font-weight:800}
+.dashboard-main{min-width:0;padding:24px 30px 0}
+.dashboard-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}
+.topbar-eyebrow{color:#d43b43}
+.dashboard-topbar h1{margin:5px 0 0;color:#272f3e;font-size:25px}
+.topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.today-date,.portal-pill{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#fff;border:1px solid #eceef2;border-radius:9px;color:#596273;font-size:12px}
+.today-date span:first-child{color:#d92332;font-size:17px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#20a464}
+.dashboard-logout{padding:10px 15px;border-radius:8px;font-size:12px}
+.welcome-banner{position:relative;min-height:175px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:27px 34px;border-radius:15px;background:linear-gradient(105deg,#e5232d,#c91d2a);color:#fff;box-shadow:0 9px 22px rgba(192,29,42,.14)}
+.welcome-copy{position:relative;z-index:2}
+.welcome-kicker{color:#ffdf70}
+.welcome-copy h2{margin:11px 0 5px;color:#fff;font-size:clamp(19px,2.1vw,27px)}
+.welcome-copy h3{margin:0;color:#ffdf70;font-size:19px}
+.welcome-copy p{margin:9px 0 0;color:#ffe9e9;font-size:13px}
+.welcome-art{position:absolute;right:7%;top:0;width:230px;height:100%;opacity:.95}
+.art-circle{position:absolute;border:1px solid rgba(255,255,255,.23);border-radius:50%}
+.circle-one{width:190px;height:190px;right:0;top:-7px}
+.circle-two{width:130px;height:130px;right:30px;top:23px;background:rgba(255,202,66,.14)}
+.art-cap{position:absolute;right:66px;top:42px;color:#ffca42;font-size:65px;transform:rotate(12deg)}
+.art-book{position:absolute;right:112px;bottom:14px;color:#fff;font-size:65px;transform:rotate(-15deg)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 13px}
+.section-kicker{color:#d94a51}
+.section-heading h2,.panel-heading h2{margin:4px 0 0;color:#303747;font-size:18px}
+.refresh-btn{background:#fff;color:#c92330;border:1px solid #f0c9cc;padding:9px 13px;font-size:12px}
+.refresh-btn:hover{background:#fff3f3;color:#b51d2a}
+.overview-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.overview-card{position:relative;min-height:133px;padding:17px 17px 14px;border:1px solid #eceef2;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(35,45,60,.035)}
+.overview-card>span{display:block;margin-top:9px;color:#687386;font-size:12px;font-weight:700}
+.overview-card strong{display:block;margin-top:4px;color:#303747;font-size:29px;line-height:1.1}
+.overview-card small{display:block;margin-top:5px;color:#9299a5;font-size:10px}
+.overview-icon{position:absolute;right:15px;top:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:#fff0f0;color:#d92332}
+.card-new .overview-icon{background:#fff7df;color:#b98200}.card-approved .overview-icon{background:#e9f8ef;color:#18844a}.card-rejected .overview-icon{background:#f1f2f5;color:#687386}
+.quick-heading{margin-top:25px}
+.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-action{display:flex;align-items:center;gap:11px;min-width:0;padding:14px 12px;background:#fff;border:1px solid #eceef2;border-radius:11px;color:#303747;text-decoration:none;transition:.18s}
+.quick-action:hover{transform:translateY(-2px);border-color:#f0b7bb;box-shadow:0 7px 16px rgba(35,45,60,.06)}
+.quick-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:10px;background:#fff0f0;color:#d92332;font-size:18px}
+.yellow-icon{background:#fff7df;color:#b98200}.pale-icon{background:#fcebed;color:#c72b37}.grey-icon{background:#eff1f5;color:#626e80}
+.quick-action strong,.quick-action small{display:block;overflow:hidden;text-overflow:ellipsis}
+.quick-action strong{font-size:11px}.quick-action small{margin-top:4px;color:#8992a0;font-size:9px;white-space:nowrap}
+.quick-action b{margin-left:auto;color:#d92332;font-size:18px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,.8fr);gap:15px;margin-top:19px;align-items:start}
+.content-panel{min-width:0;padding:19px;background:#fff;border:1px solid #eceef2;border-radius:12px;box-shadow:0 4px 14px rgba(35,45,60,.035)}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.panel-tag{padding:6px 9px;border-radius:20px;background:#fff0f0;color:#c92330;font-size:10px;font-weight:700}
+.dashboard-message{min-height:15px;margin:0 0 7px;color:#7a8493;font-size:11px}
+.right-panels{display:grid;gap:13px}
+.notice-symbol{color:#d92332;font-size:23px}
+.empty-state{text-align:center;padding:20px 8px 16px}
+.empty-icon{display:grid;place-items:center;width:39px;height:39px;margin:0 auto 9px;border-radius:12px;background:#fff0f0;color:#d92332;font-size:19px}
+.empty-state strong{display:block;color:#4b5565;font-size:12px}
+.empty-state p,.profile-note{margin:6px 0 0;color:#9299a5;font-size:10px;line-height:1.6}
+.compact-empty{padding:10px 5px}
+.profile-note{font-size:11px}
+.table-wrap{width:100%;overflow-x:auto}
+.table-wrap table{width:100%;min-width:1050px;table-layout:fixed;border-collapse:collapse}
+.table-wrap th,.table-wrap td{padding:10px 7px;border-bottom:1px solid #edf0f3;text-align:left;vertical-align:middle;overflow-wrap:anywhere;font-size:12px}
+.table-wrap th{background:#fff3f3;color:#b52b35;font-size:11px}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:6%}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:12%}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:11%}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:9%}
+.table-wrap th:nth-child(5),.table-wrap td:nth-child(5){width:16%}
+.table-wrap th:nth-child(6),.table-wrap td:nth-child(6){width:16%}
+.table-wrap th:nth-child(7),.table-wrap td:nth-child(7){width:8%}
+.table-wrap th:nth-child(8),.table-wrap td:nth-child(8){width:12%}
+.table-wrap th:nth-child(9),.table-wrap td:nth-child(9){width:10%;white-space:nowrap}
+.edit-btn{background:#16834b;padding:7px 10px;white-space:nowrap}
+.status{font-weight:bold}
+.edit-panel{margin-top:18px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 18px}
+.form-actions{margin-top:22px}
+#editMessage{margin-top:15px}
+.dashboard-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:19px 2px;margin-top:25px;border-top:1px solid #e6e8ed;color:#9299a5;font-size:11px}
+.dashboard-footer b{color:#d92332}
+#dashboard,#loginSection,#editSection{display:none}
+#editSection{display:none}
+@media(max-width:1100px){
+ .dashboard-layout{grid-template-columns:220px minmax(0,1fr)}
+ .dashboard-main{padding:20px 19px 0}
+ .overview-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content-grid{grid-template-columns:minmax(0,1fr)}
+ .right-panels{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .dashboard-layout{grid-template-columns:1fr}
+ .dashboard-sidebar{position:relative;height:auto;min-height:0;padding:14px}
+ .sidebar-brand{padding:0 5px 12px}
+ .sidebar-greeting{padding:13px 6px}
+ .sidebar-greeting h2{font-size:19px}
+ .sidebar-nav{display:flex;overflow-x:auto;padding-bottom:4px}
+ .nav-item{flex:0 0 auto;padding:9px 11px;font-size:11px}
+ .sidebar-bottom{display:none}
+ .dashboard-main{padding:15px 12px 0}
+ .dashboard-topbar{align-items:flex-start;flex-direction:column;margin-bottom:15px}
+ .dashboard-topbar h1{font-size:22px}
+ .topbar-right{width:100%;gap:7px}
+ .welcome-banner{min-height:155px;padding:22px 19px}
+ .welcome-art{right:-65px;opacity:.55}
+ .welcome-copy h2{max-width:270px;font-size:19px}
+ .welcome-copy h3{font-size:16px}
+ .overview-cards{gap:9px}
+ .overview-card{min-height:119px;padding:13px}
+ .overview-card strong{font-size:25px}
+ .quick-actions{gap:8px}
+ .quick-action{padding:11px 8px;gap:7px}
+ .quick-action small{white-space:normal}
+ .right-panels{grid-template-columns:1fr}
+ .content-panel{padding:14px}
+ .section-heading{margin-top:19px}
+ .dashboard-footer{font-size:10px}
+}
+@media(max-width:380px){
+ .overview-cards{grid-template-columns:1fr 1fr}
+ .quick-actions{grid-template-columns:1fr}
+ .today-date,.portal-pill{font-size:10px;padding:8px}
+}
+
 </style>
 </head>
 
@@ -507,7 +650,7 @@ body.login-mode .container{
     </div>
   </div>
   <div class="brand-note">Computer Education<br>for a Better Future</div>
-  <button class="logout" id="logoutBtn" style="display:none">Logout</button>
+  <button class="logout" id="headerLogoutBtn" style="display:none">Logout</button>
 </header>
 
 <div class="container">
@@ -553,101 +696,149 @@ body.login-mode .container{
   </div>
 </section>
 
-<section id="dashboard">
+<section id="dashboard" class="dashboard-layout">
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-mark">MCA</div>
+      <div>
+        <strong>MASTER COMPUTER</strong>
+        <span>ACADEMY</span>
+      </div>
+    </div>
+    <div class="sidebar-greeting">
+      <span class="greeting-label">BRANCH PORTAL</span>
+      <h2>Hi MCA Branch!</h2>
+      <p>Manage your branch activities</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="Branch dashboard navigation">
+      <a class="nav-item active" href="#dashboardHome"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-item" href="#studentManagement"><span class="nav-icon">♙</span>Student Management</a>
+      <a class="nav-item" href="#branchReports"><span class="nav-icon">▤</span>Reports</a>
+      <a class="nav-item" href="#branchNotices"><span class="nav-icon">▣</span>Notices &amp; Updates</a>
+      <a class="nav-item" href="#branchDownloads"><span class="nav-icon">⇩</span>Downloads</a>
+      <a class="nav-item" href="#branchProfile"><span class="nav-icon">◉</span>Branch Profile</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p>Learn. Grow. Achieve. Repeat.</p>
+      <span>LEARN • PRACTICE • GROW</span>
+    </div>
+  </aside>
 
-<div class="box">
-<h2>Welcome to Branch Dashboard</h2>
-<p>Main Branch - Student Management</p>
-<button onclick="loadStudents()">Refresh Students</button>
-<p id="dashboardMessage"></p>
-</div>
+  <div class="dashboard-main">
+    <div class="dashboard-topbar">
+      <div>
+        <span class="topbar-eyebrow">MASTER COMPUTER ACADEMY</span>
+        <h1>Branch Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="today-date"><span>◷</span><span id="dashboardDate">Today</span></div>
+        <div class="portal-pill"><span class="online-dot"></span> Branch Portal</div>
+        <button class="logout dashboard-logout" id="logoutBtn">Logout ↗</button>
+      </div>
+    </div>
 
-<div class="cards">
-<div class="card"><h3>Total Students</h3><p id="totalCount">0</p></div>
-<div class="card"><h3>New Students</h3><p id="newCount">0</p></div>
-<div class="card"><h3>Approved Students</h3><p id="approvedCount">0</p></div>
-<div class="card"><h3>Rejected Students</h3><p id="rejectedCount">0</p></div>
-</div>
+    <section class="welcome-banner" id="dashboardHome">
+      <div class="welcome-copy">
+        <span class="welcome-kicker">YOUR BRANCH • YOUR PROGRESS</span>
+        <h2>Welcome to Master Computer Academy</h2>
+        <h3 id="branchNameHeading">Branch Dashboard</h3>
+        <p>Together Towards a Brighter Future</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="art-cap">✦</div>
+        <div class="art-book">▱</div>
+      </div>
+    </section>
 
-<div class="box" style="margin-top:25px">
-<h2>Student Registrations</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Photo</th>
-<th>Student Name</th>
-<th>Father Name</th>
-<th>Mobile</th>
-<th>Address</th>
-<th>Course</th>
-<th>Status</th>
-<th>Admission Date</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="studentRows">
-<tr><td colspan="9">Loading...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+    <div class="section-heading" id="branchReports">
+      <div><span class="section-kicker">AT A GLANCE</span><h2>Branch Overview</h2></div>
+      <button class="refresh-btn" onclick="loadStudents()">↻ &nbsp;Refresh Data</button>
+    </div>
 
-<section id="editSection" class="box">
-<h2>Edit Student Details</h2>
-<form id="editForm">
-<div class="form-grid">
+    <div class="overview-cards">
+      <article class="overview-card card-total">
+        <div class="overview-icon">♙</div><span>Total Students</span>
+        <strong id="totalCount">0</strong><small>All registered students</small>
+      </article>
+      <article class="overview-card card-new">
+        <div class="overview-icon">✦</div><span>New Students</span>
+        <strong id="newCount">0</strong><small>Awaiting review</small>
+      </article>
+      <article class="overview-card card-approved">
+        <div class="overview-icon">✓</div><span>Approved Students</span>
+        <strong id="approvedCount">0</strong><small>Approved records</small>
+      </article>
+      <article class="overview-card card-rejected">
+        <div class="overview-icon">!</div><span>Rejected Students</span>
+        <strong id="rejectedCount">0</strong><small>Rejected records</small>
+      </article>
+    </div>
 
-<div>
-<label>Student Name</label>
-<input id="editStudentName" required>
-</div>
+    <div class="section-heading quick-heading">
+      <div><span class="section-kicker">WORK SMARTER</span><h2>Quick Actions</h2></div>
+    </div>
+    <div class="quick-actions">
+      <a href="#studentManagement" class="quick-action"><span class="quick-icon">♙</span><span><strong>Manage Students</strong><small>View and edit student records</small></span><b>→</b></a>
+      <a href="#branchReports" class="quick-action"><span class="quick-icon yellow-icon">▤</span><span><strong>View Reports</strong><small>Check branch student summary</small></span><b>→</b></a>
+      <a href="#branchNotices" class="quick-action"><span class="quick-icon pale-icon">▣</span><span><strong>Notices &amp; Updates</strong><small>Academy announcements</small></span><b>→</b></a>
+      <a href="#branchDownloads" class="quick-action"><span class="quick-icon grey-icon">⇩</span><span><strong>Downloads</strong><small>Branch resources and materials</small></span><b>→</b></a>
+    </div>
 
-<div>
-<label>Father Name</label>
-<input id="editFatherName">
-</div>
+    <div class="content-grid">
+      <section class="content-panel students-panel" id="studentManagement">
+        <div class="panel-heading">
+          <div><span class="section-kicker">LATEST RECORDS</span><h2>Student Registrations</h2></div>
+          <span class="panel-tag">Branch Students</span>
+        </div>
+        <p class="dashboard-message" id="dashboardMessage" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Photo</th><th>Student Name</th><th>Father Name</th><th>Mobile</th>
+              <th>Address</th><th>Course</th><th>Status</th><th>Admission Date</th><th>Action</th>
+            </tr></thead>
+            <tbody id="studentRows"><tr><td colspan="9">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
 
-<div>
-<label>Mother Name</label>
-<input id="editMotherName">
-</div>
+      <aside class="right-panels">
+        <section class="content-panel side-panel" id="branchNotices">
+          <div class="panel-heading"><div><span class="section-kicker">STAY INFORMED</span><h2>Latest Notices</h2></div><span class="notice-symbol">✧</span></div>
+          <div class="empty-state"><span class="empty-icon">▣</span><strong>No new notices</strong><p>Academy updates and announcements will appear here.</p></div>
+        </section>
+        <section class="content-panel side-panel" id="branchDownloads">
+          <div class="panel-heading"><div><span class="section-kicker">USEFUL RESOURCES</span><h2>Downloads</h2></div><span class="notice-symbol">⇩</span></div>
+          <div class="empty-state compact-empty"><p>Study materials and branch resources will be available here.</p></div>
+        </section>
+        <section class="content-panel side-panel" id="branchProfile">
+          <div class="panel-heading"><div><span class="section-kicker">ACCOUNT</span><h2>Branch Profile</h2></div><span class="notice-symbol">◉</span></div>
+          <p class="profile-note">You are signed in to your authorized branch account.</p>
+        </section>
+      </aside>
+    </div>
 
-<div>
-<label>Mobile Number</label>
-<input id="editMobile">
-</div>
-
-<div>
-<label>Email</label>
-<input type="email" id="editEmail">
-</div>
-
-<div>
-<label>Course Name</label>
-<input id="editCourse">
-</div>
-
-<div>
-<label>Qualification</label>
-<input id="editQualification">
-</div>
-
-<div>
-<label>Full Address</label>
-<textarea id="editAddress" rows="3"></textarea>
-</div>
-</div>
-
-<div class="form-actions">
-<button type="submit" id="saveBtn">Update Student</button>
-<button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
-</div>
-
-<p id="editMessage"></p>
-</form>
-</section>
-
+    <section id="editSection" class="content-panel edit-panel">
+      <div class="panel-heading"><div><span class="section-kicker">UPDATE RECORD</span><h2>Edit Student Details</h2></div></div>
+      <form id="editForm">
+        <div class="form-grid">
+          <div><label>Student Name</label><input id="editStudentName" required></div>
+          <div><label>Father Name</label><input id="editFatherName"></div>
+          <div><label>Mother Name</label><input id="editMotherName"></div>
+          <div><label>Mobile Number</label><input id="editMobile"></div>
+          <div><label>Email</label><input type="email" id="editEmail"></div>
+          <div><label>Course Name</label><input id="editCourse"></div>
+          <div><label>Qualification</label><input id="editQualification"></div>
+          <div><label>Full Address</label><textarea id="editAddress" rows="3"></textarea></div>
+        </div>
+        <div class="form-actions"><button type="submit" id="saveBtn">Update Student</button><button type="button" class="cancel-btn" id="cancelBtn">Cancel</button></div>
+        <p id="editMessage"></p>
+      </form>
+    </section>
+    <footer class="dashboard-footer">© 2026 Master Computer Academy. All Rights Reserved. <span>Powered by Technology <b>♥</b></span></footer>
+  </div>
 </section>
 </div>
 
@@ -715,6 +906,31 @@ return {
 });
 }
 
+async function loadBranchInfo(){
+  const dateEl = document.getElementById("dashboardDate");
+  if(dateEl){
+    dateEl.textContent = new Date().toLocaleDateString("en-IN",{
+      weekday:"short",day:"numeric",month:"short",year:"numeric"
+    });
+  }
+  if(!currentBranchId)return;
+  const {data,error} = await db
+    .from("branches")
+    .select("*")
+    .eq("id",currentBranchId)
+    .maybeSingle();
+  if(error){
+    console.warn("Branch name could not be loaded:",error.message);
+    return;
+  }
+  if(data){
+    const branchName = data.branch_name || data.name || data.title || data.branch || "";
+    if(branchName){
+      document.getElementById("branchNameHeading").textContent = branchName;
+    }
+  }
+}
+
 document.getElementById("forgotPasswordBtn").addEventListener("click", async function(){
   const email = document.getElementById("email").value.trim();
   if(!email){
@@ -779,6 +995,7 @@ if(profileError || !profile || profile.role !== "branch" || !profile.branch_id){
 currentBranchId = profile.branch_id;
 
 showDashboard();
+await loadBranchInfo();
 await loadStudents();
 });
 
@@ -1043,6 +1260,14 @@ async function checkSession(){
     showLogin();
   }
 }
+
+
+document.querySelectorAll(".sidebar-nav .nav-item").forEach(link=>{
+  link.addEventListener("click",function(){
+    document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>item.classList.remove("active"));
+    this.classList.add("active");
+  });
+});
 
 checkSession();
 </script>
