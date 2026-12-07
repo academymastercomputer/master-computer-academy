@@ -1047,14 +1047,17 @@ let editingStudentId = null;
 let currentBranchId = null;
 
 function showLogin(){
- document.body.classList.add("login-mode");
- siteHeader.style.display = "none";
- siteFooter.style.display = "none";
- loginSection.style.display = "grid";
- dashboard.style.display = "none";
- editSection.style.display = "none";
- logoutBtn.style.display = "none";
- backHomeBtn.style.display = "block";
+
+  document.body.classList.remove("staff-view","students-view");
+  document.body.classList.add("login-mode");
+
+  siteHeader.style.display = "none";
+  siteFooter.style.display = "none";
+  loginSection.style.display = "grid";
+  dashboard.style.display = "none";
+  editSection.style.display = "none";
+  logoutBtn.style.display = "none";
+  backHomeBtn.style.display = "block";
 }
 
 function showDashboard(){
@@ -1722,48 +1725,61 @@ staffRows.addEventListener("click", async function (event) {
 });
 
 // ================= END STAFF MANAGEMENT =================
-  async function checkSession(){
+
+function showLogin(){
+
+  document.body.classList.remove("staff-view","students-view");
+  document.body.classList.add("login-mode");
+
+  siteHeader.style.display = "none";
+  siteFooter.style.display = "none";
+  loginSection.style.display = "grid";
+  dashboard.style.display = "none";
+  editSection.style.display = "none";
+  logoutBtn.style.display = "none";
+  backHomeBtn.style.display = "block";
+}
+
+function showDashboard(){
+
+  document.body.classList.remove(
+    "login-mode",
+    "students-view",
+    "staff-view"
+  );
+
+  siteHeader.style.display = "flex";
+  siteFooter.style.display = "flex";
+  loginSection.style.display = "none";
+  dashboard.style.display = "grid";
+  logoutBtn.style.display = "inline-block";
+  backHomeBtn.style.display = "none";
+}
+
+async function checkSession(){
 
   const {data,error} = await db.auth.getSession();
 
   if(error){
-    function showLogin(){
- document.body.classList.remove("staff-view","students-view");
- document.body.classList.add("login-mode");
+    console.error("Session error:",error.message);
+    currentBranchId = null;
+    showLogin();
+    return;
+  }
 
- siteHeader.style.display = "none";
- siteFooter.style.display = "none";
- loginSection.style.display = "grid";
- dashboard.style.display = "none";
- editSection.style.display = "none";
- logoutBtn.style.display = "none";
- backHomeBtn.style.display = "block";
-}
+  const session = data.session;
 
-function showDashboard(){
- document.body.classList.remove(
-   "login-mode",
-   "students-view",
-   "staff-view"
- );
-
- siteHeader.style.display = "flex";
- siteFooter.style.display = "flex";
- loginSection.style.display = "none";
- dashboard.style.display = "grid";
- logoutBtn.style.display = "inline-block";
- backHomeBtn.style.display = "none";
-}
+  if(session){
 
     await loadBranchInfo();
     await loadStudents();
 
   }else{
+
     currentBranchId = null;
     showLogin();
   }
 }
-
 
 function showDashboardView(view){
 
@@ -1779,8 +1795,8 @@ function showDashboardView(view){
 
   const targetId = targets[view] || "dashboardHome";
 
-  document.body.classList.toggle("students-view", view === "students");
-  document.body.classList.toggle("staff-view", view === "staff");
+  document.body.classList.toggle("students-view",view === "students");
+  document.body.classList.toggle("staff-view",view === "staff");
 
   document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>{
     item.classList.toggle(
@@ -1806,19 +1822,20 @@ function showDashboardView(view){
 
 document.querySelectorAll(".sidebar-nav .nav-item").forEach(link=>{
   link.addEventListener("click",function(event){
+
     event.preventDefault();
 
     const href = this.getAttribute("href");
 
     const views = {
-  "#dashboardHome":"dashboard",
-  "#studentManagement":"students",
-  "#staffManagement":"staff",
-  "#branchReports":"reports",
-  "#branchNotices":"notices",
-  "#branchDownloads":"downloads",
-  "#branchProfile":"profile"
-};
+      "#dashboardHome":"dashboard",
+      "#studentManagement":"students",
+      "#staffManagement":"staff",
+      "#branchReports":"reports",
+      "#branchNotices":"notices",
+      "#branchDownloads":"downloads",
+      "#branchProfile":"profile"
+    };
 
     showDashboardView(views[href] || "dashboard");
   });
