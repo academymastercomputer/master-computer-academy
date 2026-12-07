@@ -580,9 +580,23 @@ document.getElementById("passwordForm").addEventListener("submit",async function
   button.textContent = "Updating...";
 
   try{
+    const {data:sessionData,error:sessionError} =
+      await db.auth.getSession();
+
+    if(sessionError) throw sessionError;
+
+    const session = sessionData?.session;
+
+    if(!session?.access_token){
+      throw new Error("Your session has expired. Please login again.");
+    }
+
     const {data,error} = await db.functions.invoke(
       "staff-user-management",
       {
+        headers:{
+          Authorization:`Bearer ${session.access_token}`
+        },
         body:{
           action:"change_own_password",
           new_password:newPassword
