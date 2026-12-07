@@ -1760,12 +1760,42 @@ async function checkSession(){
 
   const {data,error} = await db.auth.getSession();
 
-  if(error){
-    console.error("Session error:",error.message);
+  if(error || !data.session){
     currentBranchId = null;
     showLogin();
     return;
   }
+
+  const user = data.session.user;
+
+  // Logged-in user ki Branch Profile prapt karein
+  const {data: profile,error: profileError} = await db
+    .from("profiles")
+    .select("role, branch_id")
+    .eq("id",user.id)
+    .single();
+
+  if(
+    profileError ||
+    !profile ||
+    profile.role !== "branch" ||
+    !profile.branch_id
+  ){
+    console.error("Branch profile error:",profileError);
+    await db.auth.signOut();
+    currentBranchId = null;
+    showLogin();
+    return;
+  }
+
+  // Branch ID set karein
+  currentBranchId = profile.branch_id;
+
+  showDashboard();
+
+  await loadBranchInfo();
+  await loadStudents();
+}
 
   const session = data.session;
 
