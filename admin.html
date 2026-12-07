@@ -928,6 +928,17 @@ body.dashboard-mode.student-management-mode #studentTableWrap table { min-width:
   body.dashboard-mode.student-management-mode .mca-dashboard-main { padding:16px 10px 28px; }
 }
 
+
+/* Student records navigation + always-visible horizontal scrollbar */
+.students-heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.students-back-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #dce4ec;border-radius:7px;background:#fff;color:#344256;font-weight:700;cursor:pointer}
+.students-back-btn:hover{background:#f0f7f7;border-color:#08aaa4;color:#078e89}
+#studentsFloatingScroll{display:none;position:fixed;left:0;right:0;bottom:0;height:19px;overflow-x:auto;overflow-y:hidden;background:#eef1f4;border-top:1px solid #d7dde5;z-index:9999}
+#studentsFloatingScrollInner{height:1px}
+body.dashboard-mode.student-management-mode #studentsFloatingScroll{display:block}
+body.dashboard-mode.student-management-mode{padding-bottom:20px}
+@media(max-width:720px){.students-page-heading{align-items:flex-start;flex-direction:column}.students-heading-actions{width:100%}.students-heading-actions button{flex:1;justify-content:center}}
+
 /* STUDENTS MANAGEMENT — refined records workspace */
 #studentsManagementSection.mca-students-page { background:#f5f7fa; border:0; border-radius:0; padding:0; margin:0; }
 .students-page-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 0 22px; }
@@ -1235,7 +1246,7 @@ body.dashboard-mode.student-management-mode #studentTableWrap table { min-width:
           <h2>Students Management</h2>
           <p class="students-subtitle">Manage registrations, review student details and update admission status</p>
         </div>
-        <button type="button" id="refresh" class="students-refresh-btn">↻ <span>Refresh Students</span></button>
+        <div class="students-heading-actions"><button type="button" id="studentsBackToDashboard" class="students-back-btn">← Dashboard</button><button type="button" id="refresh" class="students-refresh-btn">↻ <span>Refresh Students</span></button></div>
       </div>
 
       <p id="welcome" class="students-welcome"></p>
@@ -1293,6 +1304,7 @@ body.dashboard-mode.student-management-mode #studentTableWrap table { min-width:
         </table>
 
       </div>
+      <div id="studentsFloatingScroll" aria-label="Student records horizontal scroll"><div id="studentsFloatingScrollInner"></div></div>
 
     </div>
       </main>
@@ -1669,12 +1681,23 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
 document.getElementById("dashboardHomeButton").addEventListener("click", function () {
   document.body.classList.remove("student-management-mode");
+  window.scrollTo({ top: 0, behavior: "smooth" });
   document.getElementById("managementHome").style.display = "block";
   document.getElementById("studentsManagementSection").style.display = "none";
   document.getElementById("branchManagementSection").style.display = "none";
   document.querySelectorAll(".mca-side-link").forEach(btn => btn.classList.remove("active"));
   this.classList.add("active");
 });
+document.getElementById("studentsBackToDashboard").addEventListener("click", function () {
+  document.body.classList.remove("student-management-mode");
+  document.getElementById("studentsManagementSection").style.display = "none";
+  document.getElementById("branchManagementSection").style.display = "none";
+  document.getElementById("managementHome").style.display = "block";
+  document.querySelectorAll(".mca-side-link").forEach(btn => btn.classList.remove("active"));
+  document.getElementById("dashboardHomeButton").classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 document.getElementById("quickStudents").addEventListener("click", () => document.getElementById("openStudentsManagement").click());
 document.getElementById("quickBranches").addEventListener("click", () => document.getElementById("openBranchManagement").click());
 
@@ -3102,6 +3125,23 @@ document
   .addEventListener("click", () => runStudentExport("word"));
 
 // ==============================
+// Keep a horizontal scrollbar fixed at the bottom of the screen for long student tables.
+(function setupStudentsFloatingScrollbar(){
+  const wrap = document.getElementById("studentTableWrap");
+  const bar = document.getElementById("studentsFloatingScroll");
+  const inner = document.getElementById("studentsFloatingScrollInner");
+  if (!wrap || !bar || !inner) return;
+  let syncing = false;
+  function updateWidth(){ inner.style.width = Math.max(wrap.scrollWidth, wrap.clientWidth) + "px"; }
+  wrap.addEventListener("scroll", () => { if(syncing) return; syncing=true; bar.scrollLeft=wrap.scrollLeft; syncing=false; });
+  bar.addEventListener("scroll", () => { if(syncing) return; syncing=true; wrap.scrollLeft=bar.scrollLeft; syncing=false; });
+  window.addEventListener("resize", updateWidth);
+  const body = document.getElementById("studentList");
+  if (body && window.MutationObserver) new MutationObserver(updateWidth).observe(body,{childList:true,subtree:true});
+  setTimeout(updateWidth,250);
+  document.getElementById("openStudentsManagement").addEventListener("click",()=>setTimeout(updateWidth,100));
+})();
+
 // STUDENT SEARCH
 // ==============================
 
