@@ -795,10 +795,12 @@ body.staff-view #editSection{
       <a class="nav-item" href="#branchProfile"><span class="nav-icon">◉</span>Branch Profile</a>
     </nav>
     <div class="sidebar-bottom">
-      <button class="sidebar-logout" id="sidebarLogoutBtn" type="button">
-      <p>Learn. Grow. Achieve. Repeat.</p>
-      <span>LEARN • PRACTICE • GROW</span>
-    </div>
+  <button class="sidebar-logout" id="sidebarLogoutBtn" type="button">
+    Logout
+  </button>
+  <p>Learn. Grow. Achieve. Repeat.</p>
+  <span>LEARN • PRACTICE • GROW</span>
+</div>
   </aside>
 
   <div class="dashboard-main">
@@ -1045,30 +1047,6 @@ const siteFooter = document.getElementById("siteFooter");
 let currentStudents = [];
 let editingStudentId = null;
 let currentBranchId = null;
-
-function showLogin(){
-
-  document.body.classList.remove("staff-view","students-view");
-  document.body.classList.add("login-mode");
-
-  siteHeader.style.display = "none";
-  siteFooter.style.display = "none";
-  loginSection.style.display = "grid";
-  dashboard.style.display = "none";
-  editSection.style.display = "none";
-  logoutBtn.style.display = "none";
-  backHomeBtn.style.display = "block";
-}
-
-function showDashboard(){
- document.body.classList.remove("login-mode","students-view");
- siteHeader.style.display = "flex";
- siteFooter.style.display = "flex";
- loginSection.style.display = "none";
- dashboard.style.display = "grid";
- logoutBtn.style.display = "inline-block";
- backHomeBtn.style.display = "none";
-}
 
 function escapeHTML(value){
 return String(value ?? "").replace(/[&<>"']/g,function(char){
@@ -1795,20 +1773,6 @@ async function checkSession(){
 
   await loadBranchInfo();
   await loadStudents();
-}
-
-  const session = data.session;
-
-  if(session){
-
-    await loadBranchInfo();
-    await loadStudents();
-
-  }else{
-
-    currentBranchId = null;
-    showLogin();
-  }
 }
 
 function showDashboardView(view){
