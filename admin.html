@@ -845,7 +845,11 @@ body.dashboard-mode { margin:0; padding:0; min-height:100vh; display:block; back
 body.dashboard-mode .container { width:100%; max-width:none; margin:0; padding:0; border-radius:0; box-shadow:none; background:#f1f4f8; }
 body.dashboard-mode #academyHeader, body.dashboard-mode #mainHeading { display:none !important; }
 body.dashboard-mode #message { display:none; }
-#dashboard.mca-dashboard { display:none; min-height:100vh; width:100%; background:#f2f4f8; color:#263449; }
+/* Strict screen switching: never show login and dashboard together */
+body.login-mode #loginScreen { display:grid !important; }
+body.login-mode #dashboard { display:none !important; }
+body.dashboard-mode #loginScreen { display:none !important; }
+body.dashboard-mode #dashboard.mca-dashboard { display:block !important; min-height:100vh; width:100%; background:#f2f4f8; color:#263449; }
 .mca-topbar { height:78px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 28px; border-bottom:1px solid #e7eaf0; }
 .mca-brand { display:flex; align-items:center; gap:13px; min-width:260px; }
 .mca-brand img { width:48px; height:48px; object-fit:contain; }
@@ -1595,6 +1599,8 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
   currentProfile = profile;
 
+  // Switch to the dashboard as a separate screen after successful authentication.
+  document.getElementById("loginScreen").style.display = "none";
   document.getElementById("login").style.display = "none";
   document.body.classList.remove("login-mode");
   document.body.classList.add("dashboard-mode");
