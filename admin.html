@@ -852,7 +852,7 @@ body.dashboard-mode #loginScreen { display:none !important; }
 body.dashboard-mode #dashboard.mca-dashboard { display:block !important; min-height:100vh; width:100%; background:#f2f4f8; color:#263449; }
 .mca-topbar { height:78px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 28px; border-bottom:1px solid #e7eaf0; }
 .mca-brand { display:flex; align-items:center; gap:13px; min-width:260px; }
-.mca-brand img { width:48px; height:48px; object-fit:contain; }
+.mca-brand img { display:block !important; visibility:visible !important; opacity:1 !important; flex:0 0 54px; width:54px; height:54px; object-fit:contain; background:#fff; border-radius:8px; padding:2px; }
 .mca-brand strong { display:block; color:#b00020; font-size:16px; letter-spacing:.45px; }
 .mca-brand small { display:block; color:#8b95a5; font-size:10px; letter-spacing:1.5px; margin-top:5px; }
 .mca-user-area { display:flex; align-items:center; gap:11px; }
@@ -912,9 +912,50 @@ body.dashboard-mode #dashboard.mca-dashboard { display:block !important; min-hei
 #branchManagementSection,#studentsManagementSection { background:#fff; border:1px solid #e8edf2; border-radius:10px; padding:20px; margin:0; }
 #studentsManagementSection h3 { color:#263449; background:#f2f8f8; border-left:4px solid #08aaa4; border-radius:6px; padding:12px; }
 #branchManagementSection h3 { color:#263449; background:#fff7e5; border-left:4px solid #e5a800; }
-#backToDashboard1,#backToDashboard2 { margin-bottom:15px; background:#64748b; }
+
 @media(max-width:1050px) { .mca-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .mca-dashboard-layout { grid-template-columns:205px minmax(0,1fr); } .mca-dashboard-main { padding:22px; } }
 @media(max-width:720px) { body.dashboard-mode { padding:0; } .mca-topbar { height:auto; min-height:70px; padding:10px 14px; } .mca-brand { min-width:0; } .mca-brand img { width:39px;height:39px; } .mca-brand strong { font-size:11px; } .mca-brand small { font-size:8px; } .mca-user-copy { display:none; } .mca-logout { margin-left:2px; padding:8px 11px; } .mca-tealbar { padding:0 12px; gap:10px; min-height:56px; } .mca-toolbar-icons { display:none; } .mca-page-heading { display:block; } .mca-page-heading strong { display:block; font-size:17px; } .mca-page-heading small { display:block; margin-top:3px; font-size:10px; } .mca-toolbar-date { padding:7px 8px; font-size:10px; } .mca-dashboard-layout { display:block; } .mca-sidebar { display:flex; gap:5px; overflow-x:auto; padding:9px; border-right:0; border-bottom:1px solid #e7eaf0; } .mca-sidebar-caption,.mca-sidebar-lower,.mca-side-note { display:none; } .mca-side-link { width:auto; min-width:max-content; padding:10px 11px; margin:0; font-size:11px; } .mca-side-link span { width:auto; font-size:14px; } .mca-dashboard-main { padding:18px 13px 25px; } .mca-welcome-row h2 { font-size:20px; } .mca-stat-grid { gap:9px; } .mca-stat-card { padding:13px; min-height:135px; } .mca-stat-card>strong { font-size:24px; } .mca-quick-grid { grid-template-columns:1fr; } .mca-bottom-tag { display:none; } }
+
+
+/* FULL-WIDTH STUDENT RECORDS VIEW: hide the left menu while managing records */
+body.dashboard-mode.student-management-mode .mca-dashboard-layout { grid-template-columns:minmax(0,1fr) !important; }
+body.dashboard-mode.student-management-mode .mca-sidebar { display:none !important; }
+body.dashboard-mode.student-management-mode .mca-dashboard-main { width:100%; max-width:none; padding:26px clamp(18px,3vw,48px) 40px; overflow:visible; }
+body.dashboard-mode.student-management-mode #studentsManagementSection { width:100%; max-width:none; }
+body.dashboard-mode.student-management-mode #studentTableWrap { width:100%; overflow-x:auto; }
+body.dashboard-mode.student-management-mode #studentTableWrap table { min-width:1200px; }
+@media(max-width:720px) {
+  body.dashboard-mode.student-management-mode .mca-dashboard-main { padding:16px 10px 28px; }
+}
+
+/* STUDENTS MANAGEMENT — refined records workspace */
+#studentsManagementSection.mca-students-page { background:#f5f7fa; border:0; border-radius:0; padding:0; margin:0; }
+.students-page-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 0 22px; }
+.students-eyebrow { margin:0 0 5px; color:#08aaa4; font-size:10px; font-weight:800; letter-spacing:1.5px; }
+.students-page-heading h2 { margin:0; color:#263449; font-size:25px; }
+.students-subtitle { margin:7px 0 0; color:#8b95a5; font-size:12px; }
+.students-refresh-btn { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:10px 15px; border:0; border-radius:7px; background:#08aaa4; color:#fff; font-weight:700; box-shadow:0 4px 10px rgba(8,170,164,.15); }
+.students-refresh-btn:hover { background:#078e89; }
+.students-welcome { margin:0 0 12px; color:#687588; font-size:12px; }
+.students-stats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:22px; }
+.students-stat-card { min-width:0; display:flex; align-items:center; gap:13px; padding:17px 15px; background:#fff; border:1px solid #e9edf2; border-radius:9px; box-shadow:0 3px 12px rgba(35,50,75,.035); }
+.students-stat-icon { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border-radius:10px; background:#e5f7f6; color:#08aaa4; font-size:22px; font-weight:800; }
+.students-stat-card div { min-width:0; } .students-stat-card small,.students-stat-card strong,.students-stat-card em { display:block; }
+.students-stat-card small { color:#8792a2; font-size:11px; font-weight:600; } .students-stat-card strong { margin:4px 0 2px; color:#263449; font-size:26px; line-height:1.1; } .students-stat-card em { color:#a0a8b5; font-size:9px; font-style:normal; }
+.students-stat-card.approved .students-stat-icon { background:#e7f7ee; color:#279568; } .students-stat-card.fresh .students-stat-icon { background:#fff4d9; color:#bd8518; } .students-stat-card.rejected .students-stat-icon { background:#ffebed; color:#d05260; }
+.students-records-panel { padding:20px; background:#fff; border:1px solid #e8edf2; border-radius:10px; box-shadow:0 3px 14px rgba(35,50,75,.035); }
+.students-records-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.students-records-heading h3,#studentsManagementSection .students-records-heading h3 { margin:0; padding:0; border:0; background:none; color:#263449; font-size:17px; } .students-records-heading p { margin:5px 0 0; color:#9aa3b0; font-size:11px; }
+.students-live-label { display:flex; align-items:center; gap:6px; color:#279568; font-size:10px; font-weight:700; white-space:nowrap; } .students-live-label i { width:7px; height:7px; border-radius:50%; background:#36b98b; }
+.students-tools-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:13px; background:#f7f9fb; border:1px solid #edf0f4; border-radius:8px; }
+.students-search-wrap { position:relative; flex:1 1 280px; max-width:440px; } .students-search-wrap>span { position:absolute; left:12px; top:7px; color:#8d98a8; font-size:22px; }
+#studentSearch { width:100%; max-width:none; height:39px; margin:0; padding:8px 12px 8px 38px; border:1px solid #e1e6ed; border-radius:6px; background:#fff; color:#263449; font-size:12px; }
+.students-export-controls { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0; padding:0; background:none; border:0; } .students-export-controls strong { margin-right:3px; color:#657185; font-size:10px; }
+.students-export-controls button { padding:8px 12px; border:0; border-radius:5px; color:#fff; font-size:10px; font-weight:700; } .students-export-controls .export-excel { background:#279568 !important; } .students-export-controls .export-pdf { background:#c73543 !important; } .students-export-controls .export-word { background:#64748b !important; } .students-export-controls span { color:#687588; font-size:10px; }
+.students-table-caption { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 9px; color:#39475b; font-size:11px; } .students-table-caption span { color:#a0a8b5; font-size:10px; }
+#studentTableWrap { border:1px solid #e8edf2; border-radius:8px; background:#fff; } #studentTableWrap table { width:100%; } #studentTableWrap thead th { position:sticky; top:0; background:#f1f7f7; color:#435268; border-bottom:1px solid #e4ebef; font-size:10px; font-weight:800; } #studentTableWrap tbody td { color:#596579; border-bottom:1px solid #edf0f3; font-size:10px; } #studentTableWrap tbody tr:hover { background:#fbfdfd; }
+@media(max-width:1000px) { .students-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .students-page-heading { align-items:flex-start; flex-direction:column; } .students-page-heading h2 { font-size:21px; } .students-refresh-btn { align-self:flex-end; } .students-stats-grid { gap:8px; } .students-stat-card { gap:8px; padding:12px 9px; } .students-stat-icon { flex-basis:34px; width:34px; height:34px; font-size:17px; } .students-stat-card strong { font-size:22px; } .students-records-panel { padding:12px; } .students-records-heading { align-items:flex-start; } .students-export-controls { width:100%; } .students-export-controls strong { width:100%; } .students-table-caption span { display:none; } }
 
 </style>
 </head>
@@ -995,7 +1036,7 @@ body.dashboard-mode #dashboard.mca-dashboard { display:block !important; min-hei
   <div id="dashboard" class="mca-dashboard">
     <header class="mca-topbar">
       <div class="mca-brand">
-        <img src="logo%20original.jpg" alt="Master Computer Academy Logo">
+        <img src="./logo%20original.jpg" alt="Master Computer Academy Logo" width="54" height="54" style="display:block;visibility:visible;opacity:1;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterbegin','<span style=\'display:grid;place-items:center;width:54px;height:54px;border-radius:8px;background:#b00020;color:#fff;font-weight:800;font-size:13px;\'>MCA</span>');">
         <div><strong>MASTER COMPUTER ACADEMY</strong><small>LEARN • PRACTICE • GROW</small></div>
       </div>
       <div class="mca-user-area"><span class="mca-avatar">MCA</span><div class="mca-user-copy"><strong id="topbarUserName">Administrator</strong><small id="topbarUserRole">Admin Portal</small></div><button id="logout" class="mca-logout">Logout</button></div>
@@ -1186,61 +1227,45 @@ body.dashboard-mode #dashboard.mca-dashboard { display:block !important; min-hei
 <!-- END STUDENT LOGIN MODAL -->
     <!-- STUDENTS MANAGEMENT -->
 
-    <div id="studentsManagementSection">
+    <div id="studentsManagementSection" class="mca-students-page">
 
-      <button id="backToDashboard1">Back to Dashboard</button>
-
-      <p id="welcome"></p>
-
-      <button id="refresh">Refresh Students</button>
-
-      <h3>Student Registrations</h3>
-
-      <div style="background:#f5f7fa;padding:12px;border-radius:8px;">
-
-        <table style="width:100%;border-collapse:collapse;margin:10px 0;">
-          <thead>
-            <tr>
-              <th>Details</th>
-              <th>Count</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>Total Students</td>
-              <td id="totalStudents">0</td>
-            </tr>
-            <tr>
-              <td>Approved</td>
-              <td id="approvedStudents">0</td>
-            </tr>
-            <tr>
-              <td>New</td>
-              <td id="newStudents">0</td>
-            </tr>
-            <tr>
-              <td>Rejected</td>
-              <td id="rejectedStudents">0</td>
-            </tr>
-          </tbody>
-        </table>
-
+      <div class="students-page-heading">
+        <div>
+          <p class="students-eyebrow">ACADEMY RECORDS</p>
+          <h2>Students Management</h2>
+          <p class="students-subtitle">Manage registrations, review student details and update admission status</p>
+        </div>
+        <button type="button" id="refresh" class="students-refresh-btn">↻ <span>Refresh Students</span></button>
       </div>
 
-      <input type="search"
-             id="studentSearch"
-             placeholder="Search by student name, mobile, course or enrollment number...">
+      <p id="welcome" class="students-welcome"></p>
 
-      <div id="studentExportControls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 15px;padding:12px;background:#fff8e6;border:1px solid #f0dfaa;border-radius:9px;">
-        <strong style="color:#805500;margin-right:5px;">Download Student Records:</strong>
-        <button type="button" id="exportStudentsExcel" style="background:#247443;">Download Excel (.xlsx)</button>
-        <button type="button" id="exportStudentsPDF" style="background:#b00020;">Download PDF</button>
-        <button type="button" id="exportStudentsWord" style="background:#2456a6;">Download Word (.docx)</button>
-        <span id="exportMessage" style="font-size:13px;color:#555;"></span>
+      <div class="students-stats-grid">
+        <div class="students-stat-card total"><span class="students-stat-icon">♙</span><div><small>Total Students</small><strong id="totalStudents">0</strong><em>All registered students</em></div></div>
+        <div class="students-stat-card approved"><span class="students-stat-icon">✓</span><div><small>Approved</small><strong id="approvedStudents">0</strong><em>Approved admissions</em></div></div>
+        <div class="students-stat-card fresh"><span class="students-stat-icon">◷</span><div><small>New Applications</small><strong id="newStudents">0</strong><em>Awaiting review</em></div></div>
+        <div class="students-stat-card rejected"><span class="students-stat-icon">×</span><div><small>Rejected</small><strong id="rejectedStudents">0</strong><em>Declined applications</em></div></div>
       </div>
 
-      <div id="studentTableWrap">
+      <section class="students-records-panel">
+        <div class="students-records-heading">
+          <div><h3>Student Registrations</h3><p>Search, view and manage all student records</p></div>
+          <span class="students-live-label"><i></i> Live Records</span>
+        </div>
+
+        <div class="students-tools-row">
+          <div class="students-search-wrap"><span>⌕</span><input type="search" id="studentSearch" placeholder="Search name, mobile, course or enrollment no."></div>
+          <div id="studentExportControls" class="students-export-controls">
+            <strong>Export Records</strong>
+            <button type="button" id="exportStudentsExcel" class="export-excel">Excel</button>
+            <button type="button" id="exportStudentsPDF" class="export-pdf">PDF</button>
+            <button type="button" id="exportStudentsWord" class="export-word">Word</button>
+            <span id="exportMessage"></span>
+          </div>
+        </div>
+
+        <div class="students-table-caption"><strong>All Students</strong><span>Scroll horizontally to view all details</span></div>
+        <div id="studentTableWrap">
 
         <table>
           <thead>
@@ -1604,6 +1629,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   document.getElementById("login").style.display = "none";
   document.body.classList.remove("login-mode");
   document.body.classList.add("dashboard-mode");
+  document.body.classList.remove("student-management-mode");
   document.getElementById("dashboard").style.display = "block";
   document.getElementById("topbarUserName").textContent = profile.full_name || (profile.role === "admin" ? "Administrator" : "Branch User");
   document.getElementById("topbarUserRole").textContent = profile.role === "admin" ? "Admin Portal" : "Branch Portal";
@@ -1642,6 +1668,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 // ==============================
 
 document.getElementById("dashboardHomeButton").addEventListener("click", function () {
+  document.body.classList.remove("student-management-mode");
   document.getElementById("managementHome").style.display = "block";
   document.getElementById("studentsManagementSection").style.display = "none";
   document.getElementById("branchManagementSection").style.display = "none";
@@ -1653,6 +1680,7 @@ document.getElementById("quickBranches").addEventListener("click", () => documen
 
 document.getElementById("openStudentsManagement").addEventListener("click", function () {
 
+  document.body.classList.add("student-management-mode");
   document.getElementById("managementHome").style.display = "none";
   document.getElementById("branchManagementSection").style.display = "none";
   document.getElementById("studentsManagementSection").style.display = "block";
@@ -1664,6 +1692,7 @@ document.getElementById("openStudentsManagement").addEventListener("click", func
 
 document.getElementById("openBranchManagement").addEventListener("click", function () {
 
+  document.body.classList.remove("student-management-mode");
   document.getElementById("managementHome").style.display = "none";
   document.getElementById("studentsManagementSection").style.display = "none";
   document.getElementById("branchManagementSection").style.display = "block";
@@ -1671,14 +1700,6 @@ document.getElementById("openBranchManagement").addEventListener("click", functi
   document.querySelectorAll(".mca-side-link").forEach(btn => btn.classList.remove("active"));
   document.getElementById("openBranchManagement").classList.add("active");
   loadBranches();
-});
-
-document.getElementById("backToDashboard1").addEventListener("click", function () {
-
-  document.getElementById("studentsManagementSection").style.display = "none";
-  document.getElementById("managementHome").style.display = "block";
-  document.querySelectorAll(".mca-side-link").forEach(btn => btn.classList.remove("active"));
-  document.getElementById("dashboardHomeButton").classList.add("active");
 });
 
 document.getElementById("backToDashboard2").addEventListener("click", function () {
