@@ -562,12 +562,12 @@ body:not(.login-mode) #siteHeader,body:not(.login-mode) #siteFooter{display:none
 .quick-action strong,.quick-action small{display:block;overflow:hidden;text-overflow:ellipsis}
 .quick-action strong{font-size:11px}.quick-action small{margin-top:4px;color:#8992a0;font-size:9px;white-space:nowrap}
 .quick-action b{margin-left:auto;color:#d92332;font-size:18px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,.8fr);gap:15px;margin-top:19px;align-items:start}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-top:19px;align-items:start}
 .content-panel{min-width:0;padding:19px;background:#fff;border:1px solid #eceef2;border-radius:12px;box-shadow:0 4px 14px rgba(35,45,60,.035)}
 .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
 .panel-tag{padding:6px 9px;border-radius:20px;background:#fff0f0;color:#c92330;font-size:10px;font-weight:700}
 .dashboard-message{min-height:15px;margin:0 0 7px;color:#7a8493;font-size:11px}
-.right-panels{display:grid;gap:13px}
+.right-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .notice-symbol{color:#d92332;font-size:23px}
 .empty-state{text-align:center;padding:20px 8px 16px}
 .empty-icon{display:grid;place-items:center;width:39px;height:39px;margin:0 auto 9px;border-radius:12px;background:#fff0f0;color:#d92332;font-size:19px}
@@ -607,6 +607,18 @@ body.students-view .quick-actions,
 body.students-view .content-grid{display:none !important}
 body.students-view .student-management-page{display:block}
 body:not(.students-view) .student-management-page{display:none}
+.student-page-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.back-dashboard-btn{background:#fff;color:#c92330;border:1px solid #efc4c7;padding:9px 13px;font-size:12px}
+.back-dashboard-btn:hover{background:#fff3f3;color:#ad1c28}
+body.students-view .dashboard-main{min-height:100vh}
+body.students-view .student-management-page{min-height:calc(100vh - 90px)}
+body.students-view .students-panel{width:100%}
+
+@media(max-width:700px){
+ .student-page-heading{align-items:flex-start;flex-direction:column}
+ .student-page-actions{width:100%;justify-content:flex-start}
+ .student-page-actions button{flex:1 1 auto}
+}
 
 @media(max-width:1100px){
  .dashboard-layout{grid-template-columns:220px minmax(0,1fr)}
@@ -819,9 +831,12 @@ body:not(.students-view) .student-management-page{display:none}
     </div>
 
     <section class="student-management-page" id="studentManagement">
-      <div class="section-heading">
+      <div class="section-heading student-page-heading">
         <div><span class="section-kicker">BRANCH RECORDS</span><h2>Student Management</h2></div>
-        <button class="refresh-btn" type="button" onclick="loadStudents()">↻ &nbsp;Refresh Students</button>
+        <div class="student-page-actions">
+          <button class="refresh-btn" type="button" onclick="loadStudents()">↻ &nbsp;Refresh Students</button>
+          <button class="back-dashboard-btn" type="button" onclick="showDashboardView('dashboard')">← &nbsp;Back to Dashboard</button>
+        </div>
       </div>
       <section class="content-panel students-panel">
         <div class="panel-heading">
@@ -1276,6 +1291,7 @@ async function checkSession(){
     currentBranchId = profile.branch_id;
 
     showDashboard();
+    await loadBranchInfo();
     await loadStudents();
 
   }else{
@@ -1286,19 +1302,39 @@ async function checkSession(){
 
 
 function showDashboardView(view){
+  const targets = {
+    dashboard:"dashboardHome",
+    students:"studentManagement",
+    reports:"branchReports",
+    notices:"branchNotices",
+    downloads:"branchDownloads",
+    profile:"branchProfile"
+  };
+  const targetId = targets[view] || "dashboardHome";
   document.body.classList.toggle("students-view", view === "students");
-  document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>item.classList.remove("active"));
-  const active = document.querySelector(view === "students" ? '.sidebar-nav a[href="#studentManagement"]' : '.sidebar-nav a[href="#dashboardHome"]');
-  if(active) active.classList.add("active");
-  if(view === "students") document.getElementById("studentManagement").scrollIntoView({behavior:"smooth",block:"start"});
-  else window.scrollTo({top:0,behavior:"smooth"});
+  document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>{
+    item.classList.toggle("active", item.getAttribute("href") === "#" + targetId);
+  });
+  const target = document.getElementById(targetId);
+  if(target){
+    if(view === "dashboard") window.scrollTo({top:0,behavior:"smooth"});
+    else target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
 }
 
 document.querySelectorAll(".sidebar-nav .nav-item").forEach(link=>{
   link.addEventListener("click",function(event){
     event.preventDefault();
-    if(this.getAttribute("href") === "#studentManagement") showDashboardView("students");
-    else showDashboardView("dashboard");
+    const href = this.getAttribute("href");
+    const views = {
+      "#dashboardHome":"dashboard",
+      "#studentManagement":"students",
+      "#branchReports":"reports",
+      "#branchNotices":"notices",
+      "#branchDownloads":"downloads",
+      "#branchProfile":"profile"
+    };
+    showDashboardView(views[href] || "dashboard");
   });
 });
 
