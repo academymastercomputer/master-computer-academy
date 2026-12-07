@@ -284,9 +284,24 @@ input:focus{
 const SUPABASE_URL = "https://qzzrmmefdpckwblicaod.supabase.co";
 const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYQJJxfMdg_R_5b-596";
 
+// Clear any stale staff-login session before creating the client.
+ // This login page always asks the staff member to sign in again.
+try{
+  localStorage.removeItem("sb-qzzrmmefdpckwblicaod-auth-token");
+}catch(storageError){
+  console.warn("Unable to clear previous staff session:",storageError);
+}
+
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:false
+    }
+  }
 );
 
 const messageBox = document.getElementById("message");
@@ -434,11 +449,6 @@ changePasswordForm.addEventListener("submit",async function(e){
       throw new Error(data.error);
     }
 
-    // Refresh session to receive updated app_metadata
-    const {error:refreshError} = await db.auth.refreshSession();
-
-    if(refreshError) throw refreshError;
-
     showMessage(
       "Password changed successfully. Opening your dashboard...",
       "success"
@@ -456,19 +466,8 @@ changePasswordForm.addEventListener("submit",async function(e){
   }
 });
 
-// If an already logged-in staff member opens this page
-(async function checkExistingSession(){
-  const {data} = await db.auth.getSession();
-
-  if(data?.session){
-    const user = data.session.user;
-    if(user?.app_metadata?.role === "staff"){
-      if(user.app_metadata.must_change_password !== true){
-        window.location.href = "staff-dashboard.html";
-      }
-    }
-  }
-})();
+// This page intentionally starts with a clean login session.
+ // After successful sign-in, the new session is saved for staff-dashboard.html.
 </script>
 
 </body>
