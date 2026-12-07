@@ -662,6 +662,40 @@ body.students-view .students-panel{width:100%}
  .today-date,.portal-pill{font-size:10px;padding:8px}
 }
 
+.staff-management-page{display:none}
+body.staff-view #dashboardHome,
+body.staff-view #branchReports,
+body.staff-view .overview-cards,
+body.staff-view .quick-heading,
+body.staff-view .quick-actions,
+body.staff-view .content-grid,
+body.staff-view .student-management-page{
+  display:none!important;
+}
+body.staff-view .staff-management-page{display:block}
+body.staff-view .dashboard-main{min-height:100vh}
+.staff-panel{width:100%;margin-bottom:18px}
+.staff-table{min-width:900px!important}
+.staff-table th,.staff-table td{font-size:12px}
+.staff-photo{
+  width:48px;height:48px;object-fit:cover;
+  border-radius:9px;border:2px solid #ffe0a0;
+}
+.staff-action{
+  padding:7px 9px;margin:2px;font-size:11px;
+  white-space:nowrap;
+}
+.staff-edit{background:#16834b}
+.staff-reset{background:#bd8410}
+.staff-delete{background:#687588}
+.staff-toggle{background:#c92330}
+.staff-login-on{color:#16834b;font-weight:800}
+.staff-login-off{color:#c92330;font-weight:800}
+.staff-password-result{
+  padding:12px;margin-top:12px;border-radius:9px;
+  background:#fff7df;border:1px solid #f2d68c;
+  color:#59420b;overflow-wrap:anywhere;
+}
 </style>
 </head>
 
@@ -1350,35 +1384,379 @@ currentBranchId = null;
 showLogin();
 });
 
-async function checkSession(){
+// ================= STAFF MANAGEMENT =================
+
+let currentStaff = [];
+
+const staffForm = document.getElementById("staffForm");
+const staffRows = document.getElementById("staffRows");
+const staffFormMessage = document.getElementById("staffFormMessage");
+const staffListMessage = document.getElementById("staffListMessage");
+
+function showStaffMessage(message, isError = false) {
+  staffFormMessage.textContent = message;
+  staffFormMessage.style.color = isError ? "#c92330" : "#16834b";
+}
+
+document.getElementById("staffPhoto").addEventListener("change", function () {
+  const file = this.files[0];
+  const preview = document.getElementById("staffPhotoPreview");
+
+  if (!file) {
+    preview.innerHTML = "";
+    return;
+  }
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    this.value = "";
+    preview.textContent = "Please select JPG, PNG or WEBP image.";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    this.value = "";
+    preview.textContent = "Photo size must be below 2 MB.";
+    return;
+  }
+
+  const imageUrl = URL.createObjectURL(file);
+  preview.innerHTML = `
+    <img src="${imageUrl}" class="staff-photo" alt="Staff photo preview">
+  `;
+});
+
+async function callStaffFunction(body) {
+  const { data, error } = await db.functions.invoke(
+    "staff-user-management",
+    { body }
+  );
+
+  if (error) {
+    throw new Error(error.message || "Staff service request failed.");
+  }
+
+  if (!data || data.error) {
+    throw new Error(data?.error || "Staff operation failed.");
+  }
+
+  return data;
+}
+
+async function loadStaff() {
+  if (!currentBranchId) return;
+
+  staffListMessage.textContent = "Loading staff...";
+  staffRows.innerHTML = '<tr><td colspan="7">Loading...</td></tr>';
+
+  try {
+    const result = await callStaffFunction({ action: "list" });
+    currentStaff = result.staff || [];
+
+    await Promise.all(currentStaff.map(async (staff) => {
+      staff.photoUrl = null;
+
+      if (staff.photo_path) {
+        const { data, error } = await db.storage
+          .from("staff-photos")
+          .createSignedUrl(staff.photo_path, 3600);
+
+        if (!error && data) staff.photoUrl = data.signedUrl;
+      }
+    }));
+
+    document.getElementById("staffCount").textContent =
+      `${currentStaff.length} Staff`;
+
+    if (!currentStaff.length) {
+      staffRows.innerHTML =
+        '<tr><td colspan="7">No staff records found.</td></tr>';
+    } else {
+      staffRows.innerHTML = currentStaff.map(staff => `
+        <tr>
+          <td>
+            ${staff.photoUrl
+              ? `<img src="${staff.photoUrl}" class="staff-photo" alt="Staff photo">`
+              : "No Photo"}
+          </td>
+          <td><strong>${escapeHTML(staff.staff_id)}</strong></td>
+          <td>${escapeHTML(staff.full_name)}</td>
+          <td>${escapeHTML(staff.mobile || "-")}</td>
+          <td>${escapeHTML(staff.designation || "-")}</td>
+          <td class="${staff.login_enabled ? "staff-login-on" : "staff-login-off"}">
+            ${staff.login_enabled ? "Enabled" : "Disabled"}
+          </td>
+          <td>
+            <button class="staff-action staff-edit"
+              data-staff-action="edit" data-staff-id="${escapeHTML(staff.id)}">
+              Edit
+            </button>
+            <button class="staff-action staff-toggle"
+              data-staff-action="toggle" data-staff-id="${escapeHTML(staff.id)}">
+              ${staff.login_enabled ? "Disable Login" : "Enable Login"}
+            </button>
+            <button class="staff-action staff-reset"
+              data-staff-action="reset" data-staff-id="${escapeHTML(staff.id)}">
+              Reset Password
+            </button>
+            <button class="staff-action staff-delete"
+              data-staff-action="delete" data-staff-id="${escapeHTML(staff.id)}">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    staffListMessage.textContent = "Staff records loaded successfully.";
+  } catch (error) {
+    staffRows.innerHTML =
+      '<tr><td colspan="7">Unable to load staff records.</td></tr>';
+    staffListMessage.textContent = error.message;
+  }
+}
+
+staffForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const fullName = document.getElementById("staffName").value.trim();
+  const mobile = document.getElementById("staffMobile").value.trim();
+  const designation = document.getElementById("staffDesignation").value.trim();
+  const enableLogin = document.getElementById("staffEnableLogin").checked;
+  const photoFile = document.getElementById("staffPhoto").files[0];
+  const addButton = document.getElementById("addStaffBtn");
+
+  if (!fullName) {
+    showStaffMessage("Please enter staff name.", true);
+    return;
+  }
+
+  if (photoFile && photoFile.size > 2 * 1024 * 1024) {
+    showStaffMessage("Photo size must be below 2 MB.", true);
+    return;
+  }
+
+  addButton.disabled = true;
+  addButton.textContent = "Adding Staff...";
+  showStaffMessage("Please wait...");
+
+  try {
+    const result = await callStaffFunction({
+      action: "create",
+      full_name: fullName,
+      mobile,
+      designation,
+      enable_login: enableLogin
+    });
+
+    const staff = result.staff;
+    let photoMessage = "";
+
+    if (photoFile) {
+      const extension = photoFile.type === "image/png"
+        ? "png"
+        : photoFile.type === "image/webp" ? "webp" : "jpg";
+
+      const photoPath =
+        `${currentBranchId}/${staff.staff_id}/${Date.now()}.${extension}`;
+
+      const { error: uploadError } = await db.storage
+        .from("staff-photos")
+        .upload(photoPath, photoFile, {
+          contentType: photoFile.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        photoMessage = " Staff created, but photo upload failed: " +
+          uploadError.message;
+      } else {
+        const { error: savePhotoError } = await db
+          .from("staff")
+          .update({ photo_path: photoPath })
+          .eq("id", staff.id)
+          .eq("branch_id", currentBranchId);
+
+        if (savePhotoError) {
+          photoMessage = " Photo uploaded, but photo record could not be saved: " +
+            savePhotoError.message;
+        }
+      }
+    }
+
+    staffForm.reset();
+    document.getElementById("staffPhotoPreview").innerHTML = "";
+
+    let message = `Staff created successfully. Staff ID: ${staff.staff_id}`;
+
+    if (result.temporary_password) {
+      message += ` | Temporary Password: ${result.temporary_password}`;
+    }
+
+    showStaffMessage(message + photoMessage, Boolean(photoMessage));
+    await loadStaff();
+
+  } catch (error) {
+    showStaffMessage(error.message, true);
+  } finally {
+    addButton.disabled = false;
+    addButton.textContent = "Add Staff";
+  }
+});
+
+staffRows.addEventListener("click", async function (event) {
+  const button = event.target.closest("[data-staff-action]");
+  if (!button) return;
+
+  const staff = currentStaff.find(
+    item => String(item.id) === button.dataset.staffId
+  );
+  if (!staff) return;
+
+  const action = button.dataset.staffAction;
+  button.disabled = true;
+
+  try {
+    if (action === "edit") {
+      const fullName = prompt("Staff Name:", staff.full_name);
+      if (fullName === null) return;
+
+      const mobile = prompt("Mobile Number:", staff.mobile || "");
+      if (mobile === null) return;
+
+      const designation = prompt("Designation:", staff.designation || "");
+      if (designation === null) return;
+
+      if (!fullName.trim()) {
+        alert("Staff name is required.");
+        return;
+      }
+
+      await callStaffFunction({
+        action: "update",
+        id: staff.id,
+        full_name: fullName.trim(),
+        mobile: mobile.trim(),
+        designation: designation.trim()
+      });
+
+      alert("Staff details updated successfully.");
+    }
+
+    if (action === "toggle") {
+      const enabled = !staff.login_enabled;
+
+      if (!confirm(
+        enabled
+          ? `Enable login for ${staff.full_name}?`
+          : `Disable login for ${staff.full_name}?`
+      )) return;
+
+      const result = await callStaffFunction({
+        action: "set_login",
+        id: staff.id,
+        enabled
+      });
+
+      if (result.temporary_password) {
+        alert(
+          `Login enabled successfully.\nStaff ID: ${staff.staff_id}\nTemporary Password: ${result.temporary_password}\n\nPlease share this password securely with the staff member.`
+        );
+      } else {
+        alert(enabled ? "Staff login enabled." : "Staff login disabled.");
+      }
+    }
+
+    if (action === "reset") {
+      if (!staff.login_enabled) {
+        alert("Please enable Staff Login first.");
+        return;
+      }
+
+      if (!confirm(`Reset password for ${staff.full_name}?`)) return;
+
+      const result = await callStaffFunction({
+        action: "reset_password",
+        id: staff.id
+      });
+
+      alert(
+        `New temporary password:\n${result.temporary_password}\n\nStaff ID: ${staff.staff_id}\n\nPlease share it securely with the staff member.`
+      );
+    }
+
+    if (action === "delete") {
+      if (!confirm(
+        `Permanently delete ${staff.full_name} (${staff.staff_id})?`
+      )) return;
+
+      await callStaffFunction({
+        action: "delete",
+        id: staff.id
+      });
+
+      alert("Staff record deleted successfully.");
+    }
+
+    await loadStaff();
+
+  } catch (error) {
+    alert("Staff operation failed: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// ================= END STAFF MANAGEMENT =================
+  async function checkSession(){
 
   const {data,error} = await db.auth.getSession();
 
   if(error){
-    showLogin();
-    loginMessage.textContent = error.message;
-    return;
-  }
+    function showLogin(){
+ document.body.classList.remove("staff-view","students-view");
+ document.body.classList.add("login-mode");
 
-  if(data.session){
+ siteHeader.style.display = "none";
+ siteFooter.style.display = "none";
+ loginSection.style.display = "grid";
+ dashboard.style.display = "none";
+ editSection.style.display = "none";
+ logoutBtn.style.display = "none";
+ backHomeBtn.style.display = "block";
+}
 
-    const {data: profile, error: profileError} = await db
-      .from("profiles")
-      .select("role, branch_id")
-      .eq("id", data.session.user.id)
-      .single();
+function showDashboard(){
+ document.body.classList.remove(
+   "login-mode",
+   "students-view",
+   "staff-view"
+ );
 
-    if(profileError || !profile || profile.role !== "branch" || !profile.branch_id){
-      await db.auth.signOut();
-      currentBranchId = null;
-      showLogin();
-      loginMessage.textContent = "Branch account ya Branch ID nahi mili. Admin se sampark karein.";
-      return;
-    }
+ siteHeader.style.display = "flex";
+ siteFooter.style.display = "flex";
+ loginSection.style.display = "none";
+ dashboard.style.display = "grid";
+ logoutBtn.style.display = "inline-block";
+ backHomeBtn.style.display = "none";
+}
 
-    currentBranchId = profile.branch_id;
 
-    showDashboard();
+2. Staff Management की CSS ठीक करें
+अपने <style> के अंदर, आखिरी </style> से ठीक पहले यह CSS जोड़ें:
+/* Staff Management view fixes */
+body.staff-view #editSection{
+  display:none!important;
+}
+
+.staff-table{
+  min-width:900px!important;
+  table-layout:auto!important;
+}
+
+.staff-table th,
+.staff-table td{
+  width:auto!important;
+}
     await loadBranchInfo();
     await loadStudents();
 
@@ -1390,44 +1768,69 @@ async function checkSession(){
 
 
 function showDashboardView(view){
+
   const targets = {
     dashboard:"dashboardHome",
     students:"studentManagement",
+    staff:"staffManagement",
     reports:"branchReports",
     notices:"branchNotices",
     downloads:"branchDownloads",
     profile:"branchProfile"
   };
+
   const targetId = targets[view] || "dashboardHome";
+
   document.body.classList.toggle("students-view", view === "students");
+  document.body.classList.toggle("staff-view", view === "staff");
+
   document.querySelectorAll(".sidebar-nav .nav-item").forEach(item=>{
-    item.classList.toggle("active", item.getAttribute("href") === "#" + targetId);
+    item.classList.toggle(
+      "active",
+      item.getAttribute("href") === "#" + targetId
+    );
   });
+
   const target = document.getElementById(targetId);
+
   if(target){
-    if(view === "dashboard") window.scrollTo({top:0,behavior:"smooth"});
-    else target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(view === "dashboard"){
+      window.scrollTo({top:0,behavior:"smooth"});
+    }else{
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+
+  if(view === "staff"){
+    loadStaff();
   }
 }
 
 document.querySelectorAll(".sidebar-nav .nav-item").forEach(link=>{
   link.addEventListener("click",function(event){
     event.preventDefault();
+
     const href = this.getAttribute("href");
+
     const views = {
-      "#dashboardHome":"dashboard",
-      "#studentManagement":"students",
-      "#branchReports":"reports",
-      "#branchNotices":"notices",
-      "#branchDownloads":"downloads",
-      "#branchProfile":"profile"
-    };
+  "#dashboardHome":"dashboard",
+  "#studentManagement":"students",
+  "#staffManagement":"staff",
+  "#branchReports":"reports",
+  "#branchNotices":"notices",
+  "#branchDownloads":"downloads",
+  "#branchProfile":"profile"
+};
+
     showDashboardView(views[href] || "dashboard");
   });
 });
 
 document.querySelectorAll('.quick-action[href="#studentManagement"]').forEach(link=>{
-  link.addEventListener("click",function(event){event.preventDefault();showDashboardView("students");});
+  link.addEventListener("click",function(event){
+    event.preventDefault();
+    showDashboardView("students");
+  });
 });
 
 checkSession();
