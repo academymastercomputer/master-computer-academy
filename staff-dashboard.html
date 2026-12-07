@@ -607,9 +607,6 @@ document.getElementById("passwordForm").addEventListener("submit",async function
     if(error) throw error;
     if(data?.error) throw new Error(data.error);
 
-    const {error:refreshError} = await db.auth.refreshSession();
-    if(refreshError) throw refreshError;
-
     document.getElementById("passwordForm").reset();
 
     showPasswordMessage(
