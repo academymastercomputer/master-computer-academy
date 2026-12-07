@@ -558,14 +558,295 @@ hr {
     padding: 12px;
   }
 }
+
+/* IMAGE-INSPIRED ADMIN LOGIN SCREEN */
+body.login-mode {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffe0a0 0%, #ffc0a0 48%, #e83d68 100%);
+}
+body.login-mode .container {
+  width: min(1094px, 100%);
+  max-width: 1094px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.login-mode #academyHeader,
+body.login-mode #mainHeading { display: none !important; }
+#loginScreen {
+  width: 100%;
+  height: 665px;
+  min-height: 665px;
+  display: grid;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  grid-auto-flow: column;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #e9ebf5;
+  box-shadow: 0 18px 55px rgba(89, 24, 48, .18);
+}
+.login-art-panel {
+  position: relative;
+  min-height: 665px;
+  display: flex;
+  align-items: center;
+  padding: 70px 58px 70px 11%;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(255,255,255,.12) 0 2px, transparent 3px 100%),
+    radial-gradient(ellipse at 75% 70%, rgba(255,255,255,.09) 0 3px, transparent 4px 100%),
+    linear-gradient(135deg, #c51d60 0%, #ad1554 60%, #941247 100%);
+}
+.login-art-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10%;
+  opacity: .22;
+  background:
+    repeating-radial-gradient(ellipse at 25% 30%, transparent 0 15px, rgba(255,255,255,.16) 16px 17px, transparent 18px 31px),
+    repeating-radial-gradient(ellipse at 70% 65%, transparent 0 20px, rgba(255,255,255,.12) 21px 22px, transparent 23px 39px);
+  transform: rotate(-18deg) scale(1.15);
+}
+.login-art-panel::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -14%;
+  right: -27%;
+  width: 55%;
+  height: 130%;
+  border-radius: 50%;
+  background: #e9ebf5;
+}
+/* Reference-image top navigation on the magenta panel */
+.login-reference-nav {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
+  left: 5.5%;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.45vw, 22px);
+  white-space: nowrap;
+  color: rgba(255,255,255,.96);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15px;
+}
+.login-reference-nav .hamburger {
+  width: 28px;
+  height: 22px;
+  display: inline-flex;
+  flex: 0 0 28px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  margin-right: 5px;
+}
+.login-reference-nav .hamburger i {
+  display: block;
+  width: 25px;
+  height: 1px;
+  background: #fff;
+}
+.login-reference-nav .book-link { margin-left: 12px; }
+.login-panel-copy, .login-panel-bottom { position: relative; z-index: 1; }
+.login-panel-copy { margin-top: 10px; }
+.login-panel-copy span {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .5px;
+  margin-bottom: 3px;
+}
+.login-panel-copy h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+.login-panel-copy p {
+  margin: 15px 0 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: .8;
+}
+.login-panel-bottom {
+  position: absolute;
+  left: 11%;
+  bottom: 34px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: .85;
+}
+.login-form-panel {
+  min-width: 0;
+  background: #e9ebf5;
+  padding: 48px clamp(28px, 5vw, 62px) 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+}
+.login-brand { margin: 0 auto 68px; }
+.login-brand img {
+  width: 170px;
+  height: 78px;
+  object-fit: contain;
+  display: block;
+}
+.login-form-panel > h2 {
+  color: #33343a;
+  font-size: clamp(27px, 3vw, 34px);
+  letter-spacing: .4px;
+  margin: 0 0 2px;
+  font-weight: 500;
+}
+.login-intro { margin: 0 0 28px; color: #33343a; font-size: 14px; font-weight: 600; }
+#login {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+#loginForm { display: flex; flex-direction: column; gap: 12px; }
+#loginForm > input,
+.login-password-wrap input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #a72b60;
+  border-radius: 2px;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  box-shadow: none;
+}
+#loginForm > input:focus, .login-password-wrap input:focus {
+  outline: none;
+  border-color: #bd1e5d;
+  box-shadow: 0 0 0 2px rgba(189,30,93,.1);
+}
+.login-password-wrap { position: relative; display: flex; align-items: center; }
+.login-password-wrap input { padding-right: 62px; }
+.password-eye {
+  position: absolute;
+  right: 5px;
+  margin: 0;
+  padding: 6px 8px;
+  background: transparent;
+  color: #8e2851;
+  font-size: 11px;
+}
+.password-eye:hover { background: rgba(176,0,32,.08); color: #8e2851; }
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 15px;
+  font-size: 12px;
+  color: #666;
+}
+.remember-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.remember-option input { width: 17px; height: 17px; margin: 0; accent-color: #b51d59; }
+.forgot-note { text-align: right; color: #686873; font-weight: 600; }
+.admin-login-button {
+  align-self: center;
+  width: 136px;
+  min-height: 42px;
+  margin: 8px 0 0;
+  border-radius: 0;
+  background: #b51d59;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .4px;
+  box-shadow: 0 5px 12px rgba(181,29,89,.2);
+}
+.admin-login-button:hover { background: #951548; }
+.login-terms {
+  margin: 23px 0 0;
+  color: #999aa4;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: left;
+}
+body.login-mode #message {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 10px;
+  text-align: center;
+  color: #8c123f;
+  z-index: 5;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 520px) {
+  body.login-mode { padding: 14px; align-items: flex-start; }
+  body.login-mode .container { margin: auto; }
+  #loginScreen { min-height: 0; grid-template-columns: 1fr; border-radius: 16px; }
+  .login-art-panel {
+    min-height: 185px;
+    padding: 34px 28px;
+    align-items: center;
+  }
+  .login-art-panel::after { top: auto; bottom: -58%; right: -8%; width: 116%; height: 75%; }
+  .login-reference-nav { top: 16px; left: 24px; right: 20px; gap: 12px; font-size: 9px; overflow: hidden; }
+  .login-reference-nav .hamburger { margin-right: 0; }
+  .login-reference-nav span:nth-of-type(n+4) { display: none; }
+  .login-reference-nav .book-link { margin-left: auto; }
+  .login-panel-copy { margin: 25px 0 0; }
+  .login-panel-copy span { font-size: 13px; }
+  .login-panel-copy h1 { font-size: 26px; }
+  .login-panel-copy p, .login-panel-bottom { display: none; }
+  .login-form-panel { padding: 26px 22px 24px; }
+  .login-brand { margin-bottom: 24px; }
+  .login-brand img { width: 145px; height: 72px; }
+  .login-form-panel > h2 { font-size: 27px; }
+  .login-intro { margin-bottom: 20px; }
+}
+@media (max-width: 380px) {
+  body.login-mode { padding: 8px; }
+  .login-form-panel { padding-left: 15px; padding-right: 15px; }
+  .login-options { font-size: 11px; }
+}
+
 </style>
 </head>
 
-<body>
+<body class="login-mode">
 
 <div class="container">
 
-  <div style="display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap;background:#fff;padding:22px 15px;border-radius:12px;border-top:5px solid #b00000;border-bottom:3px solid #ffcc33;margin-bottom:25px;box-shadow:0 3px 12px rgba(0,0,0,0.08);">
+  <div id="academyHeader" style="display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap;background:#fff;padding:22px 15px;border-radius:12px;border-top:5px solid #b00000;border-bottom:3px solid #ffcc33;margin-bottom:25px;box-shadow:0 3px 12px rgba(0,0,0,0.08);">
 
     <img src="logo%20original.jpg"
          alt="Master Computer Academy Logo"
@@ -586,15 +867,51 @@ hr {
   </div>
 
   <h2 id="mainHeading">Master Computer Academy</h2>
-  <h3>Login</h3>
 
-  <div id="login">
-    <form id="loginForm">
-      <input type="email" id="email" placeholder="Admin Email" required>
-      <input type="password" id="password" placeholder="Password" required>
-      <button type="submit">Login</button>
-    </form>
-  </div>
+  <section id="loginScreen" aria-label="Admin login">
+    <div class="login-art-panel">
+      <nav class="login-reference-nav" aria-label="Decorative reference navigation">
+        <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>HOME</span><span>ABOUT</span><span>SERVICES</span><span>BLOG</span><span>CONTACT</span>
+        <span class="book-link">BOOK NOW</span>
+      </nav>
+      <div class="login-panel-copy">
+        <span>MY DASHBOARD</span>
+        <h1>ADMIN LOGIN</h1>
+        <p>MASTER COMPUTER ACADEMY</p>
+      </div>
+      <div class="login-panel-bottom">LEARN • PRACTICE • GROW</div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="login-brand">
+        <img src="logo%20original.jpg" alt="Master Computer Academy Logo">
+      </div>
+      <h2>WELCOME BACK!</h2>
+      <p class="login-intro">Please login to view your dashboard</p>
+
+      <div id="login">
+        <form id="loginForm">
+          <label class="sr-only" for="email">Admin Email</label>
+          <input type="email" id="email" placeholder="Admin Email" autocomplete="username" required>
+
+          <label class="sr-only" for="password">Password</label>
+          <div class="login-password-wrap">
+            <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+            <button type="button" id="toggleAdminPassword" class="password-eye" aria-label="Show password">Show</button>
+          </div>
+
+          <div class="login-options">
+            <label class="remember-option"><input type="checkbox" id="keepLoggedIn" checked> <span>Keep me logged in</span></label>
+            <span class="forgot-note">Forgot password? Contact Admin</span>
+          </div>
+
+          <button type="submit" class="admin-login-button">LOGIN</button>
+        </form>
+      </div>
+      <p class="login-terms">By signing in, you agree to use the Master Computer Academy administration portal responsibly.</p>
+    </div>
+  </section>
 
   <p id="message"></p>
 
@@ -862,8 +1179,24 @@ const SUPABASE_KEY = "sb_publishable_fdBsDqavTxcWkYQJJxfMdg_R_5b-596";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: document.getElementById("keepLoggedIn").checked,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
+
+// ADMIN LOGIN SCREEN: password visibility
+document.getElementById("toggleAdminPassword").addEventListener("click", function () {
+  const passwordInput = document.getElementById("password");
+  const isHidden = passwordInput.type === "password";
+  passwordInput.type = isHidden ? "text" : "password";
+  this.textContent = isHidden ? "Hide" : "Show";
+  this.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+});
 
 const message = document.getElementById("message");
 let currentProfile = null;
