@@ -696,6 +696,20 @@ body.staff-view .dashboard-main{min-height:100vh}
   background:#fff7df;border:1px solid #f2d68c;
   color:#59420b;overflow-wrap:anywhere;
 }
+/* Staff Management view fixes */
+body.staff-view #editSection{
+  display:none!important;
+}
+
+.staff-table{
+  min-width:900px!important;
+  table-layout:auto!important;
+}
+
+.staff-table th,
+.staff-table td{
+  width:auto!important;
+}
 </style>
 </head>
 
@@ -1741,8 +1755,6 @@ function showDashboard(){
 }
 
 
-2. Staff Management की CSS ठीक करें
-अपने <style> के अंदर, आखिरी </style> से ठीक पहले यह CSS जोड़ें:
 /* Staff Management view fixes */
 body.staff-view #editSection{
   display:none!important;
