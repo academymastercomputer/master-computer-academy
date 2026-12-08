@@ -964,10 +964,19 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
 .students-export-controls { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0; padding:0; background:none; border:0; } .students-export-controls strong { margin-right:3px; color:#657185; font-size:10px; }
 .students-export-controls button { padding:8px 12px; border:0; border-radius:5px; color:#fff; font-size:10px; font-weight:700; } .students-export-controls .export-excel { background:#279568 !important; } .students-export-controls .export-pdf { background:#c73543 !important; } .students-export-controls .export-word { background:#64748b !important; } .students-export-controls span { color:#687588; font-size:10px; }
 .students-table-caption { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 9px; color:#39475b; font-size:11px; } .students-table-caption span { color:#a0a8b5; font-size:10px; }
-#studentTableWrap { border:1px solid #e8edf2; border-radius:8px; background:#fff; } #studentTableWrap table { width:100%; } #studentTableWrap thead th { position:sticky; top:0; background:#f1f7f7; color:#435268; border-bottom:1px solid #e4ebef; font-size:10px; font-weight:800; } #studentTableWrap tbody td { color:#596579; border-bottom:1px solid #edf0f3; font-size:10px; } #studentTableWrap tbody tr:hover { background:#fbfdfd; }
+#studentTableWrap { border:1px solid #e8edf2; border-radius:8px; background:#fff; } #studentTableWrap table { width:100%; } #studentTableWrap thead th { position:sticky; top:0; background:#f1f7f7; color:#435268; border-bottom:1px solid #e4ebef; font-size:12px; font-weight:800; } #studentTableWrap tbody td { color:#596579; border-bottom:1px solid #edf0f3; font-size:13px; padding:12px 8px; } #studentTableWrap tbody tr:hover { background:#fbfdfd; }
 @media(max-width:1000px) { .students-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .students-page-heading { align-items:flex-start; flex-direction:column; } .students-page-heading h2 { font-size:21px; } .students-refresh-btn { align-self:flex-end; } .students-stats-grid { gap:8px; } .students-stat-card { gap:8px; padding:12px 9px; } .students-stat-icon { flex-basis:34px; width:34px; height:34px; font-size:17px; } .students-stat-card strong { font-size:22px; } .students-records-panel { padding:12px; } .students-records-heading { align-items:flex-start; } .students-export-controls { width:100%; } .students-export-controls strong { width:100%; } .students-table-caption span { display:none; } }
 
+#studentTableWrap {
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+}
+#studentTableWrap table {
+  width:100%;
+  min-width:900px;
+}
 
 /* ADMIN / BRANCH STAFF MANAGEMENT */
 #staffManagementSection{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
