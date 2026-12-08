@@ -2095,8 +2095,12 @@ document.getElementById("addBranch").onclick = async () => {
 // LOAD STUDENTS
 // ==============================
 
-async function loadStudents() {
+  let studentsLoading = false;
+  async function loadStudents() {
+  if (studentsLoading) return;
+studentsLoading = true;
 
+try {
   message.textContent = "Loading students...";
 
   const studentFields = currentProfile?.role === "admin"
@@ -2814,6 +2818,10 @@ list.appendChild(tr);
 }
 
 message.textContent = "Total Students: " + students.length;
+
+} finally {
+  studentsLoading = false;
+}
 }
 
 // ==============================
