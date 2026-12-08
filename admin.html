@@ -968,6 +968,25 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
 @media(max-width:1000px) { .students-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .students-page-heading { align-items:flex-start; flex-direction:column; } .students-page-heading h2 { font-size:21px; } .students-refresh-btn { align-self:flex-end; } .students-stats-grid { gap:8px; } .students-stat-card { gap:8px; padding:12px 9px; } .students-stat-icon { flex-basis:34px; width:34px; height:34px; font-size:17px; } .students-stat-card strong { font-size:22px; } .students-records-panel { padding:12px; } .students-records-heading { align-items:flex-start; } .students-export-controls { width:100%; } .students-export-controls strong { width:100%; } .students-table-caption span { display:none; } }
 
+
+/* ADMIN / BRANCH STAFF MANAGEMENT */
+#staffManagementSection{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.staff-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}
+.staff-toolbar input{max-width:340px;margin:0}
+.staff-toolbar select{max-width:260px;margin:0}
+.staff-table-wrap{overflow-x:auto;border:1px solid #edf0f4;border-radius:10px}
+#staffTable{min-width:1050px;margin:0}
+#staffTable th{background:#b00020}
+.staff-action{padding:7px 9px;margin:2px;font-size:11px;white-space:nowrap}
+.staff-edit{background:#e5f6eb;color:#247443}.staff-danger{background:#fde9eb;color:#b42335}.staff-neutral{background:#eef2f7;color:#344054}.staff-success{background:#247443;color:#fff}
+.staff-status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#fff4d6;color:#946200}
+.staff-status.active{background:#e5f6eb;color:#247443}
+#staffModal{display:none;position:fixed;inset:0;z-index:11000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:15px}
+#staffModal .staff-modal-box{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.staff-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.staff-form-grid label{display:block;font-size:13px;font-weight:700;color:#344054}.staff-form-grid input,.staff-form-grid select{margin:6px 0 10px}.staff-full{grid-column:1/-1}.staff-modal-actions{display:flex;gap:8px;margin-top:12px}.staff-modal-actions button{flex:1}
+#staffMessage{font-weight:600;color:#b00020;min-height:20px}
+@media(max-width:650px){#staffManagementSection{padding:13px}.staff-form-grid{grid-template-columns:1fr}.staff-full{grid-column:auto}.staff-toolbar input,.staff-toolbar select{max-width:none;width:100%}}
+
 </style>
 </head>
 
@@ -1065,6 +1084,7 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
         <button type="button" class="mca-side-link active" id="dashboardHomeButton"><span>▦</span> Dashboard</button>
         <button type="button" class="mca-side-link" id="openStudentsManagement"><span>♙</span> Students Management</button>
         <button type="button" class="mca-side-link" id="openBranchManagement"><span>⌂</span> Branch Management</button>
+        <button type="button" class="mca-side-link" id="openStaffManagement"><span>♙</span> Staff Management</button>
         <div class="mca-sidebar-caption mca-sidebar-lower">ACADEMY</div>
         <div class="mca-side-note"><span>✦</span><div><strong>Master Computer Academy</strong><small>Administration Panel</small></div></div>
       </aside>
@@ -1089,6 +1109,42 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
 
           <div class="mca-bottom-panel"><div><span class="mca-bottom-icon">✦</span><div><strong>Master Computer Academy</strong><p>Learn Today, Lead Tomorrow</p></div></div><span class="mca-bottom-tag">ADMINISTRATION</span></div>
         </div>
+
+    <!-- STAFF MANAGEMENT: ADMIN ALL BRANCHES / BRANCH OWN BRANCH -->
+    <section id="staffManagementSection">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><p style="margin:0;color:#b00020;font-size:11px;font-weight:800;letter-spacing:1px">ACADEMY TEAM</p><h2 style="margin:5px 0">Staff Management</h2><p style="margin:0;color:#7b8492;font-size:13px">View and manage staff accounts and records</p></div>
+        <div><button type="button" id="staffBackDashboard" class="staff-neutral">← Dashboard</button><button type="button" id="staffRefresh" class="staff-success">↻ Refresh</button></div>
+      </div>
+      <div class="staff-toolbar">
+        <input type="search" id="staffSearch" placeholder="Search Staff ID, name, mobile or designation">
+        <select id="staffBranchFilter" aria-label="Filter staff by branch"><option value="">All Branches</option></select>
+        <button type="button" id="addStaffButton">＋ Add New Staff</button>
+      </div>
+      <p id="staffMessage">Staff records will appear here.</p>
+      <div class="staff-table-wrap"><table id="staffTable"><thead><tr><th>Staff ID</th><th>Staff Name</th><th>Branch</th><th>Mobile</th><th>Designation</th><th>Login</th><th>Account</th><th>Actions</th></tr></thead><tbody id="staffList"><tr><td colspan="8">Open Staff Management to load records.</td></tr></tbody></table></div>
+      <p style="font-size:12px;color:#8993a2;line-height:1.6;margin-top:12px">Admin can view all branches and filter by branch. Branch users can view and manage only their own branch. Temporary passwords are shown only immediately after creation, enabling login or reset.</p>
+    </section>
+
+    <div id="staffModal">
+      <div class="staff-modal-box">
+        <h2 id="staffModalTitle" style="margin-top:0">Add Staff</h2>
+        <p id="staffModalMessage" style="font-size:13px;color:#b00020"></p>
+        <form id="staffForm">
+          <div class="staff-form-grid">
+            <label class="staff-full">Staff Name *<input id="staffFullName" required maxlength="120" placeholder="Enter full name"></label>
+            <label>Mobile Number<input id="staffMobile" inputmode="tel" maxlength="20" placeholder="Mobile number"></label>
+            <label>Designation<input id="staffDesignation" maxlength="100" placeholder="e.g. Computer Teacher"></label>
+            <label class="staff-full" id="staffBranchField">Branch *<select id="staffBranchSelect" required><option value="">Select Branch</option></select></label>
+            <label class="staff-full" id="staffLoginCreateField"><span><input type="checkbox" id="staffCreateLogin" style="width:auto;margin-right:7px"> Create and enable Staff Login now</span></label>
+          </div>
+          <div id="staffCredentialResult" style="display:none;background:#f0fff4;border:1px solid #b7e4c7;padding:12px;border-radius:8px;margin-top:12px;overflow-wrap:anywhere">
+            <strong>Staff Login Created</strong><p style="margin:7px 0">Staff ID: <b id="staffCreatedId"></b></p><p style="margin:7px 0">Temporary Password: <b id="staffCreatedPassword"></b></p><small>यह password अभी सुरक्षित करके Staff को दें। इसे बाद में दोबारा नहीं दिखाया जाएगा।</small>
+          </div>
+          <div class="staff-modal-actions"><button type="submit" id="saveStaffButton">Save Staff</button><button type="button" id="closeStaffModal" class="staff-neutral">Close</button></div>
+        </form>
+      </div>
+    </div>
 
     <!-- BRANCH MANAGEMENT -->
 
@@ -3163,6 +3219,167 @@ document.getElementById("studentSearch").addEventListener("input", (e) => {
 
 document.getElementById("refresh").onclick = loadStudents;
 
+
+// ==============================
+// STAFF MANAGEMENT (staff-user-management Edge Function)
+// ==============================
+let staffRecords = [];
+let staffBranches = [];
+let editingStaffRecord = null;
+
+function staffEscape(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function staffSetMessage(text,isError=false){
+  const el=document.getElementById("staffMessage");
+  if(el){el.textContent=text;el.style.color=isError?"#b00020":"#247443";}
+}
+function staffShowSection(){
+  document.body.classList.remove("student-management-mode");
+  ["managementHome","studentsManagementSection","branchManagementSection"].forEach(id=>document.getElementById(id).style.display="none");
+  document.getElementById("staffManagementSection").style.display="block";
+  document.querySelectorAll(".mca-side-link").forEach(btn=>btn.classList.remove("active"));
+  document.getElementById("openStaffManagement").classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  loadStaffManagement();
+}
+async function loadStaffManagement(){
+  if(!currentProfile || !["admin","branch"].includes(currentProfile.role)) return;
+  const tbody=document.getElementById("staffList");
+  const filter=document.getElementById("staffBranchFilter");
+  tbody.innerHTML='<tr><td colspan="8">Loading staff records...</td></tr>';
+  staffSetMessage("Loading staff records...");
+  try{
+    const {data:branchData,error:branchError}=await db.from("branches").select("id,name,code").order("name");
+    if(branchError) throw branchError;
+    staffBranches=branchData||[];
+    const previous=filter.value;
+    if(currentProfile.role==="admin"){
+      filter.innerHTML='<option value="">All Branches</option>'+staffBranches.map(b=>`<option value="${staffEscape(b.id)}">${staffEscape(b.name)}</option>`).join("");
+      filter.style.display="";
+    }else{
+      filter.innerHTML="";filter.style.display="none";
+    }
+    if(previous && currentProfile.role==="admin") filter.value=previous;
+    const branchId=currentProfile.role==="admin"?filter.value:currentProfile.branch_id;
+    const {data,error}=await db.functions.invoke("staff-user-management",{body:{action:"list",...(branchId?{branch_id:branchId}:{})}});
+    if(error) throw error;
+    if(data?.error || data?.success===false) throw new Error(data.error||"Unable to load staff");
+    staffRecords=Array.isArray(data?.staff)?data.staff:[];
+    renderStaffRows();
+    staffSetMessage(`Total Staff: ${staffRecords.length}`);
+  }catch(error){
+    console.error("Staff Management Load Error:",error);
+    tbody.innerHTML=`<tr><td colspan="8">${staffEscape(error.message||"Staff records could not be loaded")}</td></tr>`;
+    staffSetMessage(error.message||"Staff records could not be loaded",true);
+  }
+}
+function renderStaffRows(){
+  const term=document.getElementById("staffSearch").value.trim().toLowerCase();
+  const tbody=document.getElementById("staffList");
+  const filtered=staffRecords.filter(s=>[s.staff_id,s.full_name,s.mobile,s.designation,s.branches?.name].some(v=>String(v||"").toLowerCase().includes(term)));
+  tbody.replaceChildren();
+  if(!filtered.length){tbody.innerHTML='<tr><td colspan="8">No staff records found for this filter.</td></tr>';return;}
+  filtered.forEach(staff=>{
+    const tr=document.createElement("tr");
+    const login=staff.login_enabled===true && staff.auth_user_id;
+    const active=staff.is_active!==false;
+    tr.innerHTML=`<td><b>${staffEscape(staff.staff_id||"-")}</b></td><td>${staffEscape(staff.full_name||"-")}</td><td>${staffEscape(staff.branches?.name||staffBranches.find(b=>b.id===staff.branch_id)?.name||"-")}</td><td>${staffEscape(staff.mobile||"-")}</td><td>${staffEscape(staff.designation||"-")}</td><td><span class="staff-status ${login?"active":""}">${login?"Enabled":"Disabled"}</span></td><td><span class="staff-status ${active?"active":""}">${active?"Active":"Inactive"}</span></td><td></td>`;
+    const actions=tr.lastElementChild;
+    const edit=document.createElement("button");edit.className="staff-action staff-edit";edit.textContent="Edit";edit.onclick=()=>openStaffModal(staff);
+    const loginBtn=document.createElement("button");loginBtn.className="staff-action staff-neutral";loginBtn.textContent=login?"Disable Login":"Enable Login";loginBtn.onclick=()=>changeStaffLogin(staff,!login);
+    const reset=document.createElement("button");reset.className="staff-action staff-neutral";reset.textContent="Reset Password";reset.disabled=!login;reset.onclick=()=>resetStaffPassword(staff);
+    const del=document.createElement("button");del.className="staff-action staff-danger";del.textContent="Delete";del.onclick=()=>deleteStaffRecord(staff);
+    actions.append(edit,loginBtn,reset,del);tbody.appendChild(tr);
+  });
+}
+function openStaffModal(staff=null){
+  editingStaffRecord=staff;
+  document.getElementById("staffForm").reset();
+  document.getElementById("staffCredentialResult").style.display="none";
+  document.getElementById("staffModalMessage").textContent="";
+  document.getElementById("staffModalTitle").textContent=staff?"Edit Staff Details":"Add New Staff";
+  document.getElementById("staffFullName").value=staff?.full_name||"";
+  document.getElementById("staffMobile").value=staff?.mobile||"";
+  document.getElementById("staffDesignation").value=staff?.designation||"";
+  const branchSelect=document.getElementById("staffBranchSelect");
+  branchSelect.innerHTML='<option value="">Select Branch</option>'+staffBranches.map(b=>`<option value="${staffEscape(b.id)}">${staffEscape(b.name)}</option>`).join("");
+  if(currentProfile?.role==="admin"){
+    branchSelect.value=staff?.branch_id||"";
+    document.getElementById("staffBranchField").style.display="";
+  }else{
+    document.getElementById("staffBranchField").style.display="none";
+  }
+  document.getElementById("staffLoginCreateField").style.display=staff?"none":"";
+  document.getElementById("staffModal").style.display="flex";
+}
+function closeStaffModal(){document.getElementById("staffModal").style.display="none";editingStaffRecord=null;}
+async function callStaffAction(body){
+  const {data,error}=await db.functions.invoke("staff-user-management",{body});
+  if(error) throw error;
+  if(data?.error || data?.success===false) throw new Error(data.error||"Staff action failed");
+  return data||{};
+}
+document.getElementById("staffForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const button=document.getElementById("saveStaffButton");
+  const full_name=document.getElementById("staffFullName").value.trim();
+  const mobile=document.getElementById("staffMobile").value.trim();
+  const designation=document.getElementById("staffDesignation").value.trim();
+  const branch_id=currentProfile?.role==="admin"?document.getElementById("staffBranchSelect").value:currentProfile?.branch_id;
+  if(!full_name){document.getElementById("staffModalMessage").textContent="Staff Name is required.";return;}
+  if(currentProfile?.role==="admin"&&!branch_id){document.getElementById("staffModalMessage").textContent="Please select a Branch.";return;}
+  button.disabled=true;button.textContent="Saving...";
+  try{
+    let result;
+    if(editingStaffRecord){
+      result=await callStaffAction({action:"update",id:editingStaffRecord.id,full_name,mobile,designation,branch_id});
+      document.getElementById("staffModalMessage").style.color="#247443";
+      document.getElementById("staffModalMessage").textContent="Staff details updated successfully.";
+      await loadStaffManagement();
+      setTimeout(closeStaffModal,500);
+    }else{
+      result=await callStaffAction({action:"create",full_name,mobile,designation,branch_id,enable_login:document.getElementById("staffCreateLogin").checked});
+      document.getElementById("staffCreatedId").textContent=result.staff?.staff_id||"Generated";
+      document.getElementById("staffCreatedPassword").textContent=result.temporary_password||"Login not enabled during creation";
+      document.getElementById("staffCredentialResult").style.display="block";
+      document.getElementById("staffModalMessage").style.color="#247443";
+      document.getElementById("staffModalMessage").textContent=result.message||"Staff record created successfully.";
+      document.getElementById("staffFullName").value="";document.getElementById("staffMobile").value="";document.getElementById("staffDesignation").value="";
+      await loadStaffManagement();
+    }
+  }catch(error){document.getElementById("staffModalMessage").style.color="#b00020";document.getElementById("staffModalMessage").textContent=error.message||"Unable to save staff.";}
+  finally{button.disabled=false;button.textContent=editingStaffRecord?"Save Changes":"Save Staff";}
+});
+async function changeStaffLogin(staff,enabled){
+  const message=enabled?`Enable login for ${staff.full_name}?`:`Disable login for ${staff.full_name}?`;
+  if(!confirm(message)) return;
+  try{
+    const result=await callStaffAction({action:"set_login",id:staff.id,enabled});
+    if(result.temporary_password){alert(`Login enabled for ${staff.full_name}.\nStaff ID: ${staff.staff_id}\nTemporary Password: ${result.temporary_password}\n\nPlease copy and share it now.`);}
+    else alert(enabled?"Staff login enabled.":"Staff login disabled.");
+    await loadStaffManagement();
+  }catch(error){alert("Login update failed: "+(error.message||"Unknown error"));}
+}
+async function resetStaffPassword(staff){
+  if(!confirm(`Reset password for ${staff.full_name}? A new temporary password will be generated.`)) return;
+  try{
+    const result=await callStaffAction({action:"reset_password",id:staff.id});
+    alert(`Password reset successfully.\nStaff ID: ${staff.staff_id}\nTemporary Password: ${result.temporary_password||"Not returned"}\n\nPlease copy and share it now.`);
+  }catch(error){alert("Password reset failed: "+(error.message||"Unknown error"));}
+}
+async function deleteStaffRecord(staff){
+  if(!confirm(`Permanently delete staff record for ${staff.full_name} (${staff.staff_id})? This cannot be undone.`)) return;
+  try{await callStaffAction({action:"delete",id:staff.id});alert("Staff record deleted successfully.");await loadStaffManagement();}
+  catch(error){alert("Delete failed: "+(error.message||"Unknown error"));}
+}
+document.getElementById("openStaffManagement").addEventListener("click",staffShowSection);
+document.getElementById("staffBackDashboard").addEventListener("click",()=>{document.getElementById("staffManagementSection").style.display="none";document.getElementById("managementHome").style.display="block";document.querySelectorAll(".mca-side-link").forEach(b=>b.classList.remove("active"));document.getElementById("dashboardHomeButton").classList.add("active");window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("addStaffButton").addEventListener("click",()=>openStaffModal());
+document.getElementById("closeStaffModal").addEventListener("click",closeStaffModal);
+document.getElementById("staffRefresh").addEventListener("click",loadStaffManagement);
+document.getElementById("staffBranchFilter").addEventListener("change",loadStaffManagement);
+document.getElementById("staffSearch").addEventListener("input",renderStaffRows);
 
 // ==============================
 // LOGOUT
