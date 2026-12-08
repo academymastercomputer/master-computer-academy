@@ -978,6 +978,17 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
 #staffTable{min-width:1050px;margin:0}
 #staffTable th{background:#b00020}
 .staff-action{padding:7px 9px;margin:2px;font-size:11px;white-space:nowrap}
+.staff-submodal{display:none;position:fixed;inset:0;background:rgba(16,24,40,.62);z-index:10020;align-items:center;justify-content:center;padding:14px}
+.staff-submodal-box{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.staff-doc-table{width:100%;border-collapse:collapse;margin-top:14px;min-width:520px}
+.staff-doc-table th,.staff-doc-table td{padding:9px;border-bottom:1px solid #e8eaf0;text-align:left;font-size:12px}
+.staff-doc-scroll{overflow-x:auto}
+.staff-bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.staff-bank-grid label{font-size:13px;font-weight:700;color:#344054}
+.staff-bank-grid input{margin:6px 0 12px}
+.staff-tool-buttons{display:flex;flex-wrap:wrap;gap:3px}
+@media(max-width:650px){.staff-bank-grid{grid-template-columns:1fr}.staff-submodal-box{padding:16px}}
+
 .staff-edit{background:#e5f6eb;color:#247443}.staff-danger{background:#fde9eb;color:#b42335}.staff-neutral{background:#eef2f7;color:#344054}.staff-success{background:#247443;color:#fff}
 .staff-status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#fff4d6;color:#946200}
 .staff-status.active{background:#e5f6eb;color:#247443}
@@ -1143,6 +1154,52 @@ body.dashboard-mode.student-management-mode{padding-bottom:20px}
           </div>
           <div class="staff-modal-actions"><button type="submit" id="saveStaffButton">Save Staff</button><button type="button" id="closeStaffModal" class="staff-neutral">Close</button></div>
         </form>
+      </div>
+    </div>
+
+    <div id="staffBankModal" class="staff-submodal">
+      <div class="staff-submodal-box">
+        <h2 style="margin-top:0">Staff Bank Details</h2>
+        <p id="staffBankPerson" style="color:#667085;font-size:13px"></p>
+        <form id="staffBankForm">
+          <div class="staff-bank-grid">
+            <label>Bank Name<input id="staffBankName" maxlength="120" placeholder="Enter bank name"></label>
+            <label>Account Number<input id="staffBankAccount" inputmode="numeric" maxlength="34" placeholder="Enter account number"></label>
+            <label>IFSC Code<input id="staffBankIfsc" maxlength="11" autocapitalize="characters" placeholder="e.g. SBIN0001234"></label>
+          </div>
+          <p id="staffBankMessage" style="font-size:13px"></p>
+          <div class="staff-modal-actions"><button type="submit" id="saveStaffBankButton">Save Bank Details</button><button type="button" class="staff-neutral" id="closeStaffBankModal">Close</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="staffDocumentsModal" class="staff-submodal">
+      <div class="staff-submodal-box">
+        <h2 style="margin-top:0">Staff Documents</h2>
+        <p id="staffDocumentsPerson" style="color:#667085;font-size:13px"></p>
+        <form id="staffDocumentForm">
+          <div class="staff-form-grid">
+            <label>Document Type
+              <select id="staffDocumentType" required>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Educational Certificates">Educational Certificates</option>
+                <option value="Resume / CV">Resume / CV</option>
+                <option value="Experience Certificate">Experience Certificate</option>
+                <option value="Other Documents">Other Documents</option>
+              </select>
+            </label>
+            <label>Choose File (Max 10 MB)
+              <input type="file" id="staffDocumentFile" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx" required>
+            </label>
+          </div>
+          <p id="staffDocumentMessage" style="font-size:13px"></p>
+          <button type="submit" id="uploadStaffDocumentButton">Upload Document</button>
+        </form>
+        <div class="staff-doc-scroll">
+          <table class="staff-doc-table"><thead><tr><th>Document Type</th><th>File Name</th><th>Date</th><th>Actions</th></tr></thead><tbody id="staffDocumentsList"><tr><td colspan="4">Loading...</td></tr></tbody></table>
+        </div>
+        <div class="staff-modal-actions"><button type="button" class="staff-neutral" id="closeStaffDocumentsModal">Close</button></div>
       </div>
     </div>
 
@@ -3290,7 +3347,9 @@ function renderStaffRows(){
     const loginBtn=document.createElement("button");loginBtn.className="staff-action staff-neutral";loginBtn.textContent=login?"Disable Login":"Enable Login";loginBtn.onclick=()=>changeStaffLogin(staff,!login);
     const reset=document.createElement("button");reset.className="staff-action staff-neutral";reset.textContent="Reset Password";reset.disabled=!login;reset.onclick=()=>resetStaffPassword(staff);
     const del=document.createElement("button");del.className="staff-action staff-danger";del.textContent="Delete";del.onclick=()=>deleteStaffRecord(staff);
-    actions.append(edit,loginBtn,reset,del);tbody.appendChild(tr);
+    const docs=document.createElement("button");docs.className="staff-action staff-neutral";docs.textContent="Documents";docs.onclick=()=>openStaffDocuments(staff);
+    const bank=document.createElement("button");bank.className="staff-action staff-neutral";bank.textContent="Bank Details";bank.onclick=()=>openStaffBank(staff);
+    actions.append(edit,docs,bank,loginBtn,reset,del);tbody.appendChild(tr);
   });
 }
 function openStaffModal(staff=null){
@@ -3380,6 +3439,129 @@ document.getElementById("closeStaffModal").addEventListener("click",closeStaffMo
 document.getElementById("staffRefresh").addEventListener("click",loadStaffManagement);
 document.getElementById("staffBranchFilter").addEventListener("change",loadStaffManagement);
 document.getElementById("staffSearch").addEventListener("input",renderStaffRows);
+
+
+// ==============================
+// STAFF BANK DETAILS & DOCUMENTS
+// ==============================
+let activeStaffForTools = null;
+
+async function openStaffBank(staff){
+  activeStaffForTools=staff;
+  document.getElementById("staffBankPerson").textContent=`${staff.full_name} (${staff.staff_id})`;
+  document.getElementById("staffBankMessage").textContent="Loading bank details...";
+  document.getElementById("staffBankModal").style.display="flex";
+  document.getElementById("staffBankName").value="";
+  document.getElementById("staffBankAccount").value="";
+  document.getElementById("staffBankIfsc").value="";
+  try{
+    const result=await callStaffAction({action:"get_bank_details",id:staff.id});
+    const bank=result.bank_details||{};
+    document.getElementById("staffBankName").value=bank.bank_name||"";
+    document.getElementById("staffBankAccount").value=bank.bank_account_number||"";
+    document.getElementById("staffBankIfsc").value=bank.bank_ifsc_code||"";
+    document.getElementById("staffBankMessage").textContent="";
+  }catch(error){
+    document.getElementById("staffBankMessage").style.color="#b00020";
+    document.getElementById("staffBankMessage").textContent=error.message||"Bank details could not be loaded. Check bank columns in Supabase.";
+  }
+}
+document.getElementById("staffBankForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!activeStaffForTools)return;
+  const btn=document.getElementById("saveStaffBankButton");
+  btn.disabled=true;btn.textContent="Saving...";
+  const message=document.getElementById("staffBankMessage");
+  try{
+    await callStaffAction({
+      action:"save_bank_details",
+      id:activeStaffForTools.id,
+      bank_name:document.getElementById("staffBankName").value.trim(),
+      bank_account_number:document.getElementById("staffBankAccount").value.trim(),
+      bank_ifsc_code:document.getElementById("staffBankIfsc").value.trim().toUpperCase()
+    });
+    message.style.color="#247443";message.textContent="Bank details successfully saved.";
+  }catch(error){
+    message.style.color="#b00020";message.textContent=error.message||"Bank details could not be saved.";
+  }finally{btn.disabled=false;btn.textContent="Save Bank Details";}
+});
+document.getElementById("closeStaffBankModal").addEventListener("click",()=>document.getElementById("staffBankModal").style.display="none");
+
+async function openStaffDocuments(staff){
+  activeStaffForTools=staff;
+  document.getElementById("staffDocumentsPerson").textContent=`${staff.full_name} (${staff.staff_id})`;
+  document.getElementById("staffDocumentsModal").style.display="flex";
+  document.getElementById("staffDocumentMessage").textContent="";
+  document.getElementById("staffDocumentFile").value="";
+  await loadStaffDocuments();
+}
+async function loadStaffDocuments(){
+  const tbody=document.getElementById("staffDocumentsList");
+  tbody.innerHTML='<tr><td colspan="4">Loading documents...</td></tr>';
+  try{
+    const result=await callStaffAction({action:"list_documents",id:activeStaffForTools.id});
+    const docs=Array.isArray(result.documents)?result.documents:[];
+    tbody.replaceChildren();
+    if(!docs.length){tbody.innerHTML='<tr><td colspan="4">No documents uploaded yet.</td></tr>';return;}
+    docs.forEach(doc=>{
+      const tr=document.createElement("tr");
+      const date=doc.created_at?new Date(doc.created_at).toLocaleDateString("en-IN"):"-";
+      tr.innerHTML=`<td>${staffEscape(doc.document_type)}</td><td>${staffEscape(doc.file_name)}</td><td>${staffEscape(date)}</td><td></td>`;
+      const actions=tr.lastElementChild;
+      const view=document.createElement("button");view.className="staff-action staff-neutral";view.textContent="View / Download";view.onclick=()=>openStaffDocument(doc.id);
+      const del=document.createElement("button");del.className="staff-action staff-danger";del.textContent="Delete";del.onclick=()=>deleteStaffDocument(doc);
+      actions.append(view,del);tbody.appendChild(tr);
+    });
+  }catch(error){
+    tbody.innerHTML=`<tr><td colspan="4">${staffEscape(error.message||"Could not load documents. Check staff_documents table and bucket.")}</td></tr>`;
+  }
+}
+document.getElementById("staffDocumentForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!activeStaffForTools)return;
+  const file=document.getElementById("staffDocumentFile").files[0];
+  const message=document.getElementById("staffDocumentMessage");
+  const btn=document.getElementById("uploadStaffDocumentButton");
+  if(!file){message.style.color="#b00020";message.textContent="Please choose a document file.";return;}
+  if(file.size<=0||file.size>10*1024*1024){message.style.color="#b00020";message.textContent="File size must be 10 MB or less.";return;}
+  btn.disabled=true;btn.textContent="Uploading...";
+  try{
+    const document_type=document.getElementById("staffDocumentType").value;
+    const upload=await callStaffAction({
+      action:"create_document_upload",id:activeStaffForTools.id,
+      document_type,file_name:file.name,mime_type:file.type,file_size:file.size
+    });
+    const {data:uploaded,error:uploadError}=await db.storage
+      .from("staff-documents")
+      .uploadToSignedUrl(upload.path,upload.upload_token,file,{contentType:file.type,upsert:false});
+    if(uploadError)throw uploadError;
+    await callStaffAction({
+      action:"save_document",id:activeStaffForTools.id,
+      document_type,file_name:file.name,path:upload.path
+    });
+    message.style.color="#247443";message.textContent="Document uploaded successfully.";
+    document.getElementById("staffDocumentFile").value="";
+    await loadStaffDocuments();
+  }catch(error){
+    console.error("Staff document upload:",error);
+    message.style.color="#b00020";message.textContent=error.message||"Document upload failed.";
+  }finally{btn.disabled=false;btn.textContent="Upload Document";}
+});
+async function openStaffDocument(documentId){
+  try{
+    const result=await callStaffAction({action:"get_document_url",id:activeStaffForTools.id,document_id:documentId});
+    if(!result.signed_url)throw new Error("Secure document link was not returned.");
+    window.open(result.signed_url,"_blank","noopener");
+  }catch(error){alert("Document could not be opened: "+(error.message||"Unknown error"));}
+}
+async function deleteStaffDocument(doc){
+  if(!confirm(`Delete document "${doc.file_name}"?`))return;
+  try{
+    await callStaffAction({action:"delete_document",id:activeStaffForTools.id,document_id:doc.id});
+    await loadStaffDocuments();
+  }catch(error){alert("Document delete failed: "+(error.message||"Unknown error"));}
+}
+document.getElementById("closeStaffDocumentsModal").addEventListener("click",()=>document.getElementById("staffDocumentsModal").style.display="none");
 
 // ==============================
 // LOGOUT
