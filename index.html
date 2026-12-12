@@ -276,18 +276,13 @@ footer strong{color:var(--yellow)}
 @media(max-width:900px){
   .highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-wrap{grid-template-columns:1fr}
-  header{flex-direction:column;gap:12px}
-  nav{gap:14px}
   .hero{padding:48px 4% 62px;min-height:420px}
   .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  header{padding:10px 12px}
   .brand img{width:52px;height:52px}
   .brand-name{font-size:16px}
   .brand-name small{font-size:9px;letter-spacing:1.5px}
-  nav{gap:10px 14px}
-  nav a{font-size:12px}
   .topbar{justify-content:center;text-align:center;font-size:11px;padding:8px 10px}
   .topbar-left{justify-content:center;gap:5px 14px}
   .hero{padding:38px 17px 55px;min-height:440px;background-position:62% center}
@@ -318,6 +313,67 @@ footer strong{color:var(--yellow)}
   .whatsapp{right:12px;bottom:12px;padding:11px 14px;font-size:14px}
   .course-modal-content{padding:25px 20px}
 }
+/* Mobile Hamburger Menu */
+.menu-toggle{
+  display:none;
+  background:var(--red);
+  color:#fff;
+  border:0;
+  border-radius:7px;
+  padding:8px 13px;
+  font-size:25px;
+  cursor:pointer;
+  line-height:1.2;
+}
+
+@media(max-width:1100px){
+
+  header{
+    flex-direction:row;
+    position:sticky;
+    top:0;
+    padding:9px 12px;
+  }
+
+  .menu-toggle{
+    display:block;
+    flex-shrink:0;
+  }
+
+  header nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#fff;
+    padding:12px 16px 18px;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    max-height:calc(100vh - 85px);
+    overflow-y:auto;
+    box-shadow:0 8px 15px rgba(0,0,0,.12);
+    border-top:2px solid var(--red);
+  }
+
+  header nav.open{
+    display:flex;
+  }
+
+  header nav a{
+    display:block;
+    padding:11px 10px;
+    font-size:14px;
+    white-space:normal;
+    border-bottom:1px solid #eee;
+  }
+
+  header nav .nav-btn{
+    margin-top:7px;
+  }
+}
 </style>
 </head>
 
@@ -340,7 +396,15 @@ footer strong{color:var(--yellow)}
       <small>LEARN • PRACTICE • GROW</small>
     </div>
   </a>
-  <nav>
+ <button class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="mainNav">
+  ☰
+</button>
+ <nav id="mainNav">
     <a href="#home">Home</a>
     <a href="#courses">Courses</a>
     <a href="#about">About</a>
@@ -1261,5 +1325,29 @@ document.querySelectorAll(".feature-slider").forEach(function(slider) {
 });
 </script>
 
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function(){
+  const isOpen = mainNav.classList.toggle("open");
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close Menu" : "Open Menu"
+  );
+});
+
+mainNav.querySelectorAll("a").forEach(function(link){
+  link.addEventListener("click", function(){
+    mainNav.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open Menu");
+  });
+});
+</script>
 </body>
 </html>
