@@ -272,11 +272,15 @@ tr:hover {
 
 /* Action */
 #studentTableWrap th:nth-child(16),
-#studentTableWrap td:nth-child(16) { width: 310px; }
+#studentTableWrap td:nth-child(16) {
+  width: 430px;
+  min-width: 430px;
+}
 
 #studentList td:last-child {
   white-space: normal;
-  min-width: 310px;
+  min-width: 430px;
+  overflow: visible;
 }
 
 #studentList td:last-child button {
@@ -308,8 +312,15 @@ tr:hover {
 }
 
 .action-delete {
-  background: #fde9eb;
-  color: #b42335;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #fde9eb !important;
+  color: #b42335 !important;
+  border: 1px solid #f3b7bf;
+  padding: 7px 12px;
+  margin: 5px 3px 2px;
+  white-space: nowrap;
 }
 
 #dashboard > div[style*="background:#e3f2fd"] {
