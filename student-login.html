@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +13,6 @@ html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#292929}
 body{background:#f7f7f9}
 .page-wrapper{min-height:100vh;display:flex}
 
-/* LEFT: STUDENT WELCOME ARTWORK */
 .welcome-panel{
   width:48%;min-height:100vh;position:relative;overflow:hidden;
   background:#b90012;display:flex;align-items:stretch;justify-content:center
@@ -22,7 +22,6 @@ body{background:#f7f7f9}
   object-fit:cover;object-position:center;
 }
 
-/* RIGHT: LOGIN */
 .login-panel{
   width:52%;min-height:100vh;position:relative;
   display:flex;align-items:center;justify-content:center;
@@ -76,6 +75,12 @@ label{display:block;font-size:14px;font-weight:bold;margin:0 0 9px;color:#303030
   border:0;background:transparent;color:#b90012;font-size:12px;
   font-weight:bold;cursor:pointer;padding:8px
 }
+.forgot-password{
+  display:block;text-align:right;margin:-7px 0 19px;
+  color:#b90012;font-size:14px;font-weight:bold;
+  text-decoration:none
+}
+.forgot-password:hover{text-decoration:underline}
 .submit-btn{
   width:100%;padding:16px 14px;border:0;border-radius:10px;
   background:#c90016;color:#fff;font-size:16px;font-weight:bold;
@@ -100,7 +105,6 @@ footer{
   font-size:12px;line-height:1.5
 }
 
-/* FIRST-LOGIN PASSWORD CHANGE */
 #loginCard.password-change-card{max-width:455px}
 .password-note{
   background:#fff7df;border:1px solid #ffdf7d;color:#665000;
@@ -108,7 +112,6 @@ footer{
   margin-bottom:20px;text-align:center
 }
 
-/* RESPONSIVE */
 @media(max-width:900px){
   .login-card{padding:32px 26px}
   .login-card h1{font-size:28px}
@@ -173,6 +176,10 @@ footer{
           >
           <button type="button" class="password-toggle" onclick="togglePassword('password', this)">SHOW</button>
         </div>
+
+        <a href="student-forgot-password.html" class="forgot-password">
+          Forgot Password?
+        </a>
 
         <button type="submit" class="submit-btn">Login to Student Portal&nbsp; →</button>
       </form>
