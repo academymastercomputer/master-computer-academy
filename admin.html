@@ -2761,25 +2761,68 @@ try {
 
       statusSelect.disabled = true;
 
-      const { error } = await db
-        .from("students")
-        .update({ status: newStatus })
-        .eq("id", student.id);
+      try {
+        const { error } = await db
+          .from("students")
+          .update({ status: newStatus })
+          .eq("id", student.id);
 
-      if (error) {
-
-        message.textContent = "Status Update Failed: " + error.message;
-        statusSelect.value = oldStatus || "New";
-
-      } else {
+        if (error) {
+          message.textContent = "Status Update Failed: " + error.message;
+          statusSelect.value = oldStatus || "New";
+          return;
+        }
 
         student.status = newStatus;
-        message.textContent = "Student Status Updated Successfully!";
         statusCell.textContent = newStatus;
-      }
 
-      updateStatusColor();
-      statusSelect.disabled = false;
+        // Send admission confirmation only after a successful change to Approved.
+        // The Edge Function also prevents duplicate notifications server-side.
+        if (newStatus === "Approved" && oldStatus !== "Approved") {
+          message.textContent =
+            "Admission Approved. Sending WhatsApp Confirmation...";
+
+          try {
+            const { data, error: whatsappError } =
+              await db.functions.invoke(
+                "whatsapp-send-admission-confirmation",
+                {
+                  body: {
+                    student_id: student.id
+                  }
+                }
+              );
+
+            if (whatsappError) {
+              message.textContent =
+                "Admission Approved, but WhatsApp sending failed: " +
+                whatsappError.message;
+            } else if (data && data.success) {
+              message.textContent =
+                data.message ||
+                "Admission Approved & WhatsApp Confirmation Sent Successfully!";
+            } else {
+              message.textContent =
+                "Admission Approved, but WhatsApp was not sent: " +
+                (data?.error || data?.message || "Unknown error");
+            }
+          } catch (whatsappException) {
+            message.textContent =
+              "Admission Approved, but WhatsApp request failed: " +
+              (whatsappException?.message || String(whatsappException));
+          }
+        } else {
+          message.textContent = "Student Status Updated Successfully!";
+        }
+      } catch (statusException) {
+        message.textContent =
+          "Status Update Failed: " +
+          (statusException?.message || String(statusException));
+        statusSelect.value = oldStatus || "New";
+      } finally {
+        updateStatusColor();
+        statusSelect.disabled = false;
+      }
     };
 
     // DELETE BUTTON
